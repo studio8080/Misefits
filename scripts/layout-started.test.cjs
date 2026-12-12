@@ -11,6 +11,7 @@ function harness(options = {}) {
   const events = [], objects = [], saved = [];
   const storage = {};
   const ctx = {
+    sheetLoading: !!options.loading, historyLock: !!options.restoring,
     window: {gtag: (...args) => events.push(args), ...options.window},
     navigator: {...options.navigator},
     localStorage: {getItem: key => {if (options.storageDenied) throw Error('denied'); return storage[key] || null;}},
@@ -31,6 +32,15 @@ function harness(options = {}) {
   vm.runInContext(analytics + '\n' + addFixture, ctx);
   return {ctx, events, objects, storage, saved, add: key => ctx.addFixture(key || 'free')};
 }
+
+test('a placement during a sheet or undo restore cannot change the drawing or the metric', () => {
+  for(const options of [{loading:true},{restoring:true}]){
+    const h = harness(options); h.add();
+    assert.deepEqual(h.objects, []);
+    assert.deepEqual(h.saved, []);
+    assert.deepEqual(h.events, []);
+  }
+});
 
 test('successful placement counts once per page; later placements and save/history still work', () => {
   const h = harness(); h.add(); h.add();

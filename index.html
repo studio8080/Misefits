@@ -604,10 +604,10 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
   button, .btn, a, input, select, label{touch-action:manipulation;}
 
   /* 狭めのデスクトップ幅では、ヘッダーの操作ボタンが押せるようナビを段階的に畳む */
-  @media (max-width:1180px){
+  @media (max-width:1560px){
     .page-nav a:not(.guide):not(.pro){display:none;}
   }
-  @media (max-width:1000px){
+  @media (max-width:1280px){
     .page-nav{display:none;}
     .brand{min-width:0;}
   }
@@ -745,6 +745,131 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
 .compare-grid pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px}
 .compare-notice{background:#fff7ed;border-left:3px solid #c2410c;padding:12px;font-size:13px}
 @media(max-width:600px){#comparisonDialog{padding:12px}.compare-grid{gap:8px}.compare-grid article{padding:8px}.compare-grid img{height:170px}.compare-grid h3{font-size:14px}.compare-grid p{font-size:12px}}
+/* Drawing workspace: keep the plan clear of the status and view selector. */
+.drawing{flex:1;min-width:0;display:flex;flex-direction:column}
+#drawingBar:not([hidden]){display:flex;align-items:center;gap:10px;min-height:54px;padding:7px 15px;background:var(--panel);border-bottom:1px solid var(--line)}
+#drawingBar .work-status{position:static;flex:1;max-width:none;min-width:0;overflow:auto;box-shadow:none;padding:0;border:0;border-radius:0}
+#drawingBar .work-status b{font-size:14px;min-width:50px}
+#layoutSave{font-size:12px;color:var(--sub);white-space:nowrap}
+#layoutSave:not(:empty)::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--mint)}
+#layoutSave.pending::before{background:var(--sun)}
+#layoutSave.failed{color:#a4141f}
+#layoutSave.failed::before{background:currentColor}
+#drawingBar button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--accent2);padding:0 12px;min-height:36px;font:inherit;font-size:13px;font-weight:700;border-radius:var(--radius)}
+#drawingBar button:hover{background:var(--accent-soft)}
+#drawingBar button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#focusDrawing{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#drawingBar #focusDrawing[aria-pressed=true]{background:var(--accent);color:white}
+.drawing-focus :is(.sidebar,.page-foot,header){display:none}
+@media(min-width:861px) and (max-width:1070px){
+  .top-actions{gap:4px;flex-shrink:0}
+  .top-actions .hbtn{padding-inline:7px}
+  .brand{overflow:hidden}
+}
+@media(max-width:860px){
+  #drawingBar:not([hidden]){gap:6px;padding:4px 8px;min-height:49px}
+  #drawingBar button{font-size:12px;padding:0 8px;min-height:39px}
+  #drawingBar .work-status b{min-width:70px;max-width:none}
+  #drawingBar .status-pill{display:none}
+  #layoutSave{font-size:11px}
+  #drawingBar:has(.failed) .work-status{display:none}
+  #layoutSave.failed{margin-right:auto}
+}
+.starters{margin:12px 14px;border-radius:10px;background:#f3f8ff;color:var(--accent2);font-size:13px}
+.starters summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-weight:700;cursor:pointer;list-style:none}
+.starters summary::-webkit-details-marker{display:none}
+.starters summary::after{content:"＋";margin-left:auto}
+.starters[open] summary::after{content:"−"}
+.starters :is(summary,button,select):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.starters label{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:0 10px 10px;font-size:12px}
+.starters select{height:38px;width:53%;padding:0 6px;font:inherit;background:#fff;color:inherit;border:1px solid var(--line);border-radius:6px}
+.starters small{display:block;font-size:11px;line-height:1.55;padding:7px 12px 12px}
+#starterCards{display:grid;gap:6px;padding:0 10px}
+#starterCards button{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:#fff;border-radius:7px;font:inherit;font-weight:650;color:inherit;padding:7px 9px;cursor:pointer;text-align:left;min-height:46px}
+#starterCards button:hover{border-color:currentColor}
+#starterCards button::after{content:"＋";margin-left:auto}
+#starterCards svg{flex:none}
+#starterCards small{padding:0;font-weight:400}
+@media print{.starters{display:none}}
+#introToggle{display:none}
+.plan-open #introToggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:43px;background:#f6f9ff;border:0;border-bottom:1px solid var(--line);color:var(--accent2);font:inherit;font-size:12px;font-weight:700;padding:0 16px;cursor:pointer}
+#introToggle::after{content:"＋";font-size:16px}
+#introToggle[aria-expanded=true]::after{content:"−"}
+.sheet-item{padding:2px 6px}
+.sheet-item button{font:inherit;text-align:left;color:inherit;background:none;cursor:pointer;border:0;min-height:34px;padding:3px 6px}
+.sheet-item .x{min-width:32px;text-align:center}
+.sheet-item.active{box-shadow:inset 3px 0 var(--accent)}
+:is(#introToggle,.sheet-item button,.part):focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
+#drawingBar #gridView{display:grid;place-items:center;width:36px;padding:0;flex-shrink:0;color:var(--sub)}
+#drawingBar #gridView[aria-pressed=true]{color:var(--accent2);background:var(--accent-soft);border-color:#cfe4ff}
+.plan-open .page-foot{flex-wrap:nowrap;padding-block:6px}
+.plan-open .foot-text{flex-wrap:nowrap;overflow:hidden}
+.plan-open .foot-company{overflow-x:auto;white-space:nowrap;flex-wrap:nowrap;scrollbar-width:thin;padding:6px 1px}
+.plan-open .foot-share{flex:none;flex-wrap:nowrap}
+@media(max-width:860px){
+  .plan-open .foot-logo,.plan-open .foot-text b{display:none}
+  .plan-open .canvas-hint{top:58px;width:max-content;max-width:calc(100% - 24px);text-align:center}
+  #drawingBar .work-status b{min-width:0}
+}
+@media(max-width:440px){
+  #drawingBar:has(.failed) #gridView{display:none}
+  #drawingBar .work-status b{font-size:12px}
+}
+@media(max-height:520px) and (min-width:600px){
+  .plan-open .page-foot{display:none}
+  .plan-open .page-top{height:48px}
+  .plan-open .sidebar.open{top:48px;height:calc(100% - 48px)}
+  .plan-open #drawingBar{min-height:42px;padding-block:3px}
+  .plan-open .actionbar{left:8px;right:auto;top:auto;bottom:6px;width:auto;max-width:23%;flex-wrap:wrap}
+  .plan-open .quickparts,.plan-open .quick-sep,.plan-open .ab-lbl{display:none}
+  .plan-open .zoombar{bottom:6px;top:auto;right:8px;flex-direction:column}
+  .plan-open .canvas-hint{top:6px}
+}
+@media(max-width:860px){
+  .plan-open .sidebar:not(.open){visibility:hidden}
+  .plan-open .foot-company{max-width:100%}
+  .plan-open .foot-text{display:block}
+  .plan-open .sheet-item button,.plan-open .part{min-height:42px}
+}
+@media print{#drawingBar{display:none!important}}
+/* Interactive, read-only Pro sample */
+.fits-intro,#fitsDemo{--fg:#162d4f;--action:#075abc;--soft:#eaf4ff;--edge:#cfdef1;--quiet:#495e79;--paper:#fff}
+.fits-intro.food,#fitsDemo.food{--fg:#32291c;--action:#713c22;--soft:#fbf0e2;--edge:#e5d9c9;--quiet:#685742;--paper:#fffefa}
+.fits-intro{margin:0 14px 14px}
+.fits-intro.food{margin:-6px 0 14px}
+.fits-intro button,#fitsDemo button{font:inherit;cursor:pointer;border:0;color:inherit}
+.fits-intro button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 10px;border:1px solid var(--edge);background:var(--paper);color:var(--fg);border-radius:10px;text-align:left;line-height:1.45;font-weight:700;font-size:13px}
+.fits-intro small{display:block;color:var(--quiet);font-weight:500;font-size:11.5px}
+.fits-intro svg{flex:none;color:var(--action);width:36px;height:36px;background:var(--soft);border-radius:9px;padding:6px}
+.fits-intro button::after{margin-left:auto;content:'›';font-size:19px;color:var(--action)}
+.fits-intro button:hover{border-color:var(--action)}
+#fitsDemo{width:min(500px,calc(100% - 20px));margin:auto;border:1px solid var(--edge);background:var(--paper);border-radius:20px;padding:clamp(16px,4vw,26px);color:var(--fg);box-shadow:0 16px 72px #0d1e3138;line-height:1.55;font-size:14px;max-height:92dvh;overflow:auto;text-align:left;overscroll-behavior:contain}
+#fitsDemo::backdrop{background:#0e182a92}
+#fitsDemo .demo-head,#fitsDemo .demo-control,#fitsDemo .demo-actions{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#fitsDemo .demo-head{color:var(--action);font-weight:800;letter-spacing:.08em;font-size:12px}
+#fitsDemo button{min-height:42px;border-radius:9px;padding:6px 12px;font-weight:650;background:transparent}
+#fitsDemo button:hover{background:var(--soft)}
+#fitsDemo button:focus-visible,.fits-intro button:focus-visible{outline:3px solid var(--action);outline-offset:2px}
+#fitsDemo h2{color:var(--fg);font-size:clamp(19px,4vw,24px);line-height:1.4;margin:2px 0 7px;letter-spacing:.01em}
+#fitsDemo p{margin:3px 0 10px;font-size:13px;color:var(--quiet)}
+#fitsDemo .example{border-radius:13px;background:var(--soft);padding:14px;margin:14px 0;overflow:hidden;font-variant-numeric:tabular-nums}
+#fitsDemo .demo-control{gap:5px;margin-top:10px}
+#fitsDemo .demo-control button{flex:1;background:var(--paper);border:1px solid var(--edge);font-size:13px;padding:6px}
+#fitsDemo .demo-control button[aria-pressed=true]{background:var(--fg);color:white;border-color:transparent}
+#fitsDemo .demo-total{font-size:23px;font-weight:800;line-height:1.25}
+#fitsDemo .demo-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#fitsDemo .demo-price{border-bottom:1px solid var(--edge);padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px}
+#fitsDemo .demo-price b{color:var(--action)}
+#fitsDemo .demo-map{width:45%;max-height:136px}
+#fitsDemo .demo-list{margin:8px 0 16px;padding:0;list-style:none;font-size:13px}
+#fitsDemo .demo-list li{margin-top:6px}
+#fitsDemo .demo-list li:before{content:"✓";font-weight:800;color:var(--action);margin-right:7px}
+#fitsDemo .demo-actions{flex-wrap:wrap;justify-content:center;margin-top:10px}
+#fitsDemo #fitsBuy{background:var(--action);color:white;width:100%;padding:11px 8px}
+#fitsDemo #fitsBuy:hover{filter:brightness(.92)}
+#fitsDemo #fitsRestore{color:var(--action);text-decoration:underline}
+#fitsDemo [hidden],.fits-intro[hidden]{display:none!important}
+@media print{#fitsDemo,.fits-intro{display:none!important}}
 </style>
 </head>
 <body>
@@ -784,7 +909,8 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
 <div class="app">
   <!-- Sidebar -->
   <aside class="sidebar">
-    <div class="section sidebar-intro">
+    <button type="button" id="introToggle" aria-expanded="true" aria-controls="startInfo">ガイドと作成メニュー</button>
+    <div class="section sidebar-intro" id="startInfo">
       <div class="intro-label">MISEFITS WORKSPACE</div>
       <p>飲食店、美容室、教室、物販、クリニック、オフィスから、会議室、貸会場、宿泊、ギャラリー、イベントスペースまで、小さな現場のレイアウト検討に使えます。</p>
       <div class="start-cards">
@@ -796,6 +922,19 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
       <div class="industry-tags" aria-label="対応業種">
         <span>飲食</span><span>美容</span><span>教室</span><span>物販</span><span>医療</span><span>オフィス</span><span>会議室</span><span>貸会場</span><span>宿泊</span><span>ギャラリー</span><span>アパレル</span><span>イベント</span>
       </div>
+    </div>
+    <details class="starters"><summary><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"/><path d="M2 7h14M8 7v9"/></svg><span data-en="Layout starters">配置テンプレート</span></summary>
+      <label><span data-en="Plan labels">図面の表記</span><select id="starterLang"><option lang="ja" value="ja">日本語</option><option lang="en" value="en">English</option><option lang="ko" value="ko">한국어</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option></select></label>
+      <div id="starterCards"></div>
+      <small>既存の図面を残して新しいシートを追加します。</small>
+      </details>
+    <div class="fits-intro" id="fitsEntry" hidden>
+      <button type="button" id="fitsTry" aria-haspopup="dialog" aria-controls="fitsDemo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 3h18v9H12v9H3Z"/><path d="M6 17 17 6M6 11l5-5" />
+        </svg>
+        <span><span id="fitsLabel"></span><small id="fitsCaption"></small></span>
+      </button>
     </div>
     <!-- Sheets -->
     <div class="section">
@@ -969,11 +1108,24 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
     </div>
   </aside>
 
+  <div class="drawing">
+    <div id="drawingBar" hidden>
+      <div class="work-status" id="workStatus"></div>
+      <span id="layoutSave" role="status"></span>
+      <button type="button" id="layoutBackup" hidden onclick="saveProject()">JSON保存</button>
+      <button type="button" id="gridView" aria-label="グリッドを表示" title="グリッドを表示" aria-pressed="true">
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="2"/><path d="M6 1v16m6-16v16M1 6h16M1 12h16"/></svg>
+      </button>
+      <button type="button" id="focusDrawing" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+        <span>集中表示</span>
+      </button>
+    </div>
   <!-- Workspace -->
   <div class="workspace" id="workspace">
     <div class="workspace-watermark brand-name" aria-hidden="true"><span class="mise">Mise</span><span class="fit">Fits</span><span class="dot"></span></div>
     <div id="c-wrap"><canvas id="c" role="img" aria-label="図面とレイアウトのキャンバス"></canvas></div>
-    <div class="work-status" id="workStatus" aria-live="polite"></div>
+
 
     <div class="empty" id="emptyState">
       <div class="empty-panel">
@@ -1109,6 +1261,7 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
     </div>
   </div>
 </div>
+</div>
 <div class="loaderr" id="loadError" role="alert" aria-live="assertive">
   <div class="loaderr-box">
     <b>MiseFitsを起動できませんでした</b>
@@ -1235,6 +1388,7 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
       <li data-f="fixture">什器ライブラリ拡張（建築要素・設備など60点以上）</li>
     </ul>
     <div class="modal-actions">
+      <button type="button" id="fitsAreaDemo" class="btn ghost" hidden></button>
       <a class="btn ghost" href="pro.html" data-href-en="en/#pricing" target="_blank" rel="noopener" onclick="trackEvent('pro_detail_click',{feature:proModalFeature})">詳しく見る</a>
       <button class="btn pop" onclick="proceedToProPurchase()">¥1,480で購入する</button>
     </div>
@@ -1284,6 +1438,12 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
    %PRICE% は英語版の価格表示に置き換わる。 */
 const PRO_PRICE_EN = 'US$19';
 const I18N_EN = {
+"配置テンプレート":"Layout starters","図面の表記":"Plan labels",
+"既存の図面を残して新しいシートを追加します。":"Adds a new sheet and keeps your existing plans.",
+"ガイドと作成メニュー":"Guide & new plans", "シートを削除":"Delete sheet",
+"集中表示":"Focus", "通常表示":"Exit focus", "端末に保存済み":"Saved locally",
+"未保存":"Unsaved", "保存待ち":"Pending", "図面を読み込めませんでした":"Could not load this plan",
+"この端末に保存できません。JSONで控えを保存してください":"Local save failed. Download a JSON copy.",
 "A/B 案の比較":"Compare A/B options",
 "同じ図面から A/B 案を作る":"Create A/B from this drawing",
 "並べて比較・相談用PDF":"Compare / consultation PDF",
@@ -2274,6 +2434,7 @@ function hasWebLicense(){
   try{ return !!localStorage.getItem(WEB_LICENSE_STORAGE_KEY); }catch(e){ return false; }
 }
 function updateWebProUI(){
+  if(!document.documentElement.hasAttribute('data-fits-play')) document.getElementById('fitsEntry').hidden=isPro() || !!window.ReactNativeWebView;
   const section = document.getElementById('webProSection');
   if(!section) return;
   const isApp = !!(window.MiseFitsNative && window.MiseFitsNative.isApp);
@@ -2343,7 +2504,16 @@ window.addEventListener('load', ()=>{
   // タッチ既定は「移動モード」（ハンドル無効＝ドラッグは移動のみ、サイズ/角度は下パネルで変更）
   handleMode = !IS_TOUCH;
   resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
+  // Resizing the canvas alone keeps the previous viewport matrix and can crop a plan on rotation.
+  const workspace=document.getElementById('workspace');
+  function refitWorkspace(){
+    if(!workspace.clientWidth || !workspace.clientHeight) return;
+    if(canvas.width===workspace.clientWidth && canvas.height===workspace.clientHeight) return;
+    resizeCanvas();
+    if(!sheetLoading && activeSheet()) fitView();
+  }
+  if('ResizeObserver' in window) new ResizeObserver(refitWorkspace).observe(workspace);
+  else window.addEventListener('resize',refitWorkspace);
   buildLibrary();
   applyShareSupport();
   renderQuickParts();
@@ -2416,28 +2586,65 @@ function pickDrawingFile(){
 function filterLibrary(){
   const input=document.getElementById('librarySearch');
   const empty=document.getElementById('libraryEmpty');
-  const q=(input&&input.value||'').trim().toLowerCase();
+  const normalize=v=>v.normalize('NFKC').toLowerCase().replace(/[×✕]/g,'x');
+  const words=normalize(input?.value||'').trim().split(/\s+/).filter(Boolean);
+  const q=words.length>0;
   let shown=0;
   document.querySelectorAll('#library .cat').forEach(cat=>{
     let catShown=0;
     cat.querySelectorAll('.part').forEach(part=>{
-      const hit=!q || part.dataset.search.includes(q);
+      const terms=normalize(part.dataset.search);
+      const hit=words.every(word=>terms.includes(word));
       part.style.display=hit?'':'none';
       if(hit){ catShown++; shown++; }
     });
     cat.style.display=catShown?'':'none';
-    cat.classList.toggle('collapsed', !!q ? false : cat.classList.contains('collapsed'));
+    if(q && !('wasClosed' in cat.dataset)) cat.dataset.wasClosed=String(cat.classList.contains('collapsed'));
+    if('wasClosed' in cat.dataset){
+      const closed=!q && cat.dataset.wasClosed==='true';
+      cat.classList.toggle('collapsed',closed);
+      cat.querySelector('.cat-h').setAttribute('aria-expanded',String(!closed));
+      if(!q) delete cat.dataset.wasClosed;
+    }
   });
   if(empty) empty.classList.toggle('show', !!q && shown===0);
 }
 
 /* ================= シート管理 ================= */
+const introToggle=document.getElementById('introToggle');
+function setIntro(open){
+  document.getElementById('startInfo').hidden=!open;
+  introToggle.setAttribute('aria-expanded',String(open));
+}
+introToggle.onclick=()=>setIntro(introToggle.getAttribute('aria-expanded')!=='true');
+const drawingBar=document.getElementById('drawingBar');
+const focusDrawing=document.getElementById('focusDrawing');
+function setDrawingFocus(on){
+  if(on) closeDrawer();
+  document.body.classList.toggle('drawing-focus',on);
+  focusDrawing.setAttribute('aria-pressed',String(on));
+  focusDrawing.querySelector('span').textContent=t(on?'通常表示':'集中表示');
+  resizeCanvas();
+  if(!sheetLoading) fitView();
+}
+focusDrawing.onclick=()=>setDrawingFocus(!document.body.classList.contains('drawing-focus'));
 function renderSheetList(){
+  const empty=!activeSheet();
+  if(empty && document.body.classList.contains('drawing-focus')) setDrawingFocus(false);
+  if(drawingBar.hidden!==empty){
+    drawingBar.hidden=empty;
+    document.body.classList.toggle('plan-open',!empty);
+    setIntro(empty);
+    resizeCanvas();
+  }
   const el=document.getElementById('sheetList'); el.innerHTML='';
   project.sheets.forEach((s,i)=>{
     const d=document.createElement('div'); d.className='sheet-item'+(i===project.active?' active':'');
-    d.innerHTML=`<span class="nm" title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</span><span class="x" title="${t('削除')}">✕</span>`;
-    d.querySelector('.nm').onclick=()=>switchSheet(i);
+    d.innerHTML=`<button type="button" class="nm" aria-current="${i===project.active}" title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</button><button type="button" class="x" aria-label="${t('シートを削除')} ${escapeHtml(s.name)}" title="${t('削除')}">✕</button>`;
+    d.querySelector('.nm').onclick=()=>{
+      switchSheet(i);
+      el.querySelector('.active .nm')?.focus({preventScroll:true});
+    };
     d.querySelector('.x').onclick=(e)=>{e.stopPropagation();removeSheet(i);};
     el.appendChild(d);
   });
@@ -2458,8 +2665,7 @@ function updateWorkStatus(){
   const next=s.calibrated ? (count ? t('配置を調整できます') : t('次: パーツを追加')) : t('次: 縮尺を設定');
   const seats=computeSummary().seats;
   const seatPill=seats? `<span class="status-pill">${t('席 {n}',{n:seats})}</span>` : '';
-  const savePill=autosaveFailed? '<span class="status-pill danger" title="'+t('図面が大きく端末に自動保存できません。JSONで保存してください')+'">⚠ '+t('自動保存できません')+'</span>' : '';
-  box.innerHTML=`<b title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</b><span class="status-pill ${s.calibrated?'ok':'warn'}">${scaleLabel}</span><span class="status-pill">${t('パーツ {n}',{n:count})}</span>${seatPill}${savePill}<span class="status-next">${next}</span>`;
+  box.innerHTML=`<b title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</b><span class="status-pill ${s.calibrated?'ok':'warn'}">${scaleLabel}</span><span class="status-pill">${t('パーツ {n}',{n:count})}</span>${seatPill}<span class="status-next">${next}</span>`;
   box.classList.add('show');
   updateSummary();
   renderMemoList();   // メモ一覧もオブジェクトの増減に合わせて更新
@@ -2475,35 +2681,47 @@ function addSheet(sheet, switchTo=true){
   autosave();
 }
 
+let sheetEpoch=0;
+function cancelSheetLoad(){
+  ++sheetEpoch;
+  sheetLoading=historyLock=false;
+  clearTimeout(historyTimer); historyTimer=null;
+}
 function switchSheet(i){
-  if(project.active===i) return;
+  if(project.active===i || !project.sheets[i]) return;
+  if(!sheetLoading && historyTimer) historyCommit();
   syncActiveObjects();
+  cancelSheetLoad();
   project.active=i;
-  const s=project.sheets[i];
-  sheetLoading = true;   // 復元が終わるまで syncActiveObjects() を無効化（空キャンバスでの上書き防止）
+  const s=project.sheets[i], epoch=sheetEpoch;
+  const current=()=>epoch===sheetEpoch && activeSheet()===s;
+  sheetLoading=true;
   canvas.clear(); canvas.backgroundColor='#ffffff';
-  fabric.Image.fromURL(s.image, img=>{
+  renderSheetList(); updateScaleBox(); updateProps();
+  const finish=objs=>{
+    if(!current()) return;
+    objs.forEach(o=>{ applyObjMode(o); canvas.add(o); });
+    sheetLoading=false;
+    fitView(); historyInit(); updateWorkStatus();
+  };
+  fabric.Image.fromURL(s.image, (img,failed)=>{
+    if(!current()) return;
+    if(failed || !img){ goHome(); showHint(t('図面を読み込めませんでした')); return; }
     img.set({selectable:false,evented:false,originX:'left',originY:'top',left:0,top:0});
     s._imgW=img.width; s._imgH=img.height;
     canvas.setBackgroundImage(img, ()=>{
-      // load objects
-      if(s.objects && s.objects.length){
-        fabric.util.enlivenObjects(s.objects, objs=>{
-          objs.forEach(o=>{ applyObjMode(o); canvas.add(o); }); canvas.renderAll();
-          sheetLoading = false;
-        });
-      } else { canvas.renderAll(); sheetLoading = false; }
-      fitView();
-      historyInit();
+      if(!current()) return;
+      if(s.objects?.length) fabric.util.enlivenObjects(s.objects,finish);
+      else finish([]);
     });
   });
-  renderSheetList(); updateScaleBox(); updateProps();
-  setTimeout(updateWorkStatus,0);
 }
 
 function removeSheet(i){
   if(!confirm(t('このシートを削除しますか？（配置した什器も消えます）'))) return;
-  if(i===project.active){ syncActiveObjects(); }
+  syncActiveObjects();
+  cancelSheetLoad();
+  if(i<project.active) project.active--;
   project.sheets.splice(i,1);
   if(project.active>=project.sheets.length) project.active=project.sheets.length-1;
   if(project.active<0){ canvas.clear(); canvas.backgroundColor='#fff'; canvas.setBackgroundImage(null,canvas.renderAll.bind(canvas)); }
@@ -2516,7 +2734,7 @@ function syncActiveObjects(){
   // シートの実データを反映していない（空 or 一部欠け）。この状態で同期すると
   // 遅延保存（autosave の debounce）などがタイミング次第でシートの什器データを
   // 空配列で上書きしてしまう。復元完了までは何もしない。
-  if(sheetLoading) return;
+  if(sheetLoading || historyLock) return;
   const s=activeSheet(); if(!s) return;
   s.objects = canvas.toJSON(['data']).objects;
 }
@@ -2526,7 +2744,8 @@ function goHome(){
   if(project.active<0) return;           // 既にホーム画面
   if(measMode) endMeasure();
   if(calMode) endCalibration();
-  syncActiveObjects();                   // 作業中の内容を保存してから離れる
+  syncActiveObjects();
+  cancelSheetLoad();
   canvas.discardActiveObject();
   project.active=-1;
   canvas.clear(); canvas.backgroundColor='#ffffff';
@@ -2879,6 +3098,63 @@ function renderShapePreview(){
   }
   if(note) note.textContent = t('延べ床面積の目安：約 {a} m²',{a:areaNum(polygonAreaMm(verts),1)});
 }
+// Coordinates are fixture centres in mm. Tables/desks already include seats.
+const planLabels={
+  "ja":["カフェ","教室","雑貨店","レジ","2人席","4人席","収納","机","ボード","陳列台","壁面棚","ラック"],
+  "en":["Café","Classroom","Shop","Till","2 seats","4 seats","Storage","Desk","Board","Display","Shelf","Rack"],
+  "ko":["카페","교실","잡화점","계산대","2인석","4인석","수납장","책상","보드","진열대","선반","행거"],
+  "zh-Hans":["咖啡馆","教室","杂货店","收银台","双人桌","四人桌","储物柜","课桌","白板","陈列台","壁架","衣架"],
+  "zh-Hant":["咖啡館","教室","雜貨店","收銀台","雙人桌","四人桌","收納櫃","課桌","白板","展示桌","壁架","衣架"],
+  "fr":["Café","Classe","Boutique","Caisse","2 places","4 places","Armoire","Bureau","Tableau","Étal","Étagère","Portant"],
+  "de":["Café","Klasse","Laden","Kasse","2 Plätze","4 Plätze","Schrank","Tisch","Tafel","Auslage","Regal","Ständer"],
+  "es":["Café","Aula","Tienda","Caja","2 plazas","4 plazas","Armario","Pupitre","Pizarra","Expositor","Estante","Perchero"],
+  "it":["Caffè","Aula","Negozio","Cassa","2 posti","4 posti","Armadio","Banco","Lavagna","Espositore","Ripiano","Stand"],
+  "pt":["Café","Sala de aula","Loja","Caixa","2 lugares","4 lugares","Armário","Mesa","Quadro","Expositor","Estante","Cabideiro"]
+};
+const starterKeys=['cashier','table2','table4','storage','desk_pair','whiteboard','display_table','wall_shelf','rack'];
+const planStarters=[
+  {w:8000,h:6000,parts:[[0,900,850],[3,7100,850],[2,2000,2650],[2,5600,2650],[1,1300,4700],[1,3900,4700],[1,6500,4700]]},
+  {w:8000,h:6000,parts:[[5,4000,260],[4,4000,1100],...[2600,4050,5400].flatMap(y=>[1700,4500,6900].map(x=>[4,x,y]))]},
+  {w:8000,h:6000,parts:[[0,960,5100],[7,1600,340],[7,4000,340],[7,6400,340],[6,2500,2380],[6,5100,2380],[8,2600,3960],[8,5200,3960]]}
+];
+const planLang=document.getElementById('starterLang');
+planLang.value=MF_LANG==='en'?'en':'ja';
+function renderPlanStarters(){
+  const box=document.getElementById('starterCards');
+  const labels=planLabels[planLang.value];
+  box.replaceChildren();
+  planStarters.forEach(({w,h,parts},i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    const blocks=parts.map(([n,x,y])=>{
+      const item=ITEM_INDEX[starterKeys[n]];
+      return '<rect x="'+(x-item.w/2)+'" y="'+(y-item.d/2)+'" width="'+item.w+'" height="'+item.d+'" fill="'+item.color+'"/>';
+    });
+    button.innerHTML='<svg aria-hidden="true" width="57" height="43" viewBox="0 0 8000 6000" style="border:1px solid var(--line)">'+blocks.join('')+'</svg>';
+    const name=document.createElement('span');
+    name.textContent=labels[i]; name.lang=planLang.value;
+    const size=document.createElement('small'); size.textContent=(w/1000)+' × '+(h/1000)+' m';
+    name.append(size); button.append(name);
+    button.onclick=()=>{
+      const scale=10, cv=document.createElement('canvas');
+      cv.width=w/scale; cv.height=h/scale;
+      drawShapeRaster(cv.getContext('2d'),cv.width,cv.height,[[0,0],[cv.width,0],[cv.width,cv.height],[0,cv.height]],scale);
+      const objects=parts.map(([n,x,y])=>{
+        const item=ITEM_INDEX[starterKeys[n]];
+        const obj=makeFixture({...item,name:labels[n+3]},{scale});
+        obj.set({left:x/scale,top:y/scale});
+        return obj.toObject(['data']);
+      });
+      addSheet({name:labels[i],image:cv.toDataURL(),mmPerPixel:scale,calibrated:true,blank:true,
+        realW:w,realH:h,realArea:w*h,shape:'rect',shapeParams:{type:'rect',W:w,D:h},objects});
+      focusDrawing.focus({preventScroll:true});
+    };
+    box.append(button);
+  });
+}
+planLang.onchange=renderPlanStarters;
+renderPlanStarters();
+
 function confirmCreateBlankSheet(){
   const st=shapeState;
   if(st.type==='free'){
@@ -2939,7 +3215,7 @@ function askPositiveNumber(message, fallback){
 
 /* ================= 什器の追加 ================= */
 function makeFixture(item, opts){
-  const scale=mmpp();
+  const scale=opts.scale||mmpp();
   let obj;
   const common={ originX:'center', originY:'center', data:{ key:item.key, name:item.name, shape:item.shape,
     realW:item.w, realD:item.d, baseW:item.w/scale, baseH:item.d/scale } };
@@ -2962,6 +3238,7 @@ function makeFixture(item, opts){
       rx:3, ry:3, originX:'center', originY:'center' });
     const label=new fabric.Text(item.name,{ fontSize:Math.min(hpx*0.32, wpx*0.22, 14), fill:'#243',
       originX:'center', originY:'center', fontFamily:'inherit' });
+    if(label.width>wpx-6) label.scaleToWidth(Math.max(1,wpx-6));
     obj=new fabric.Group([rect,label],{ ...common });
   }
   return obj;
@@ -3098,6 +3375,7 @@ function renderMemoList(){
 }
 
 function addFixture(key, pos){
+  if(sheetLoading || historyLock){ showHint(t('図面の読み込み完了後に操作してください')); return; }
   const item=ITEM_INDEX[key]; if(!item) return;
   if(item.pro && !isPro()){
     requestProPurchase('fixture:' + key);
@@ -3879,10 +4157,13 @@ function zoomStep(dir){ let z=canvas.getZoom()*(dir>0?1.2:1/1.2); z=Math.min(Mat
   canvas.zoomToPoint({x:canvas.width/2,y:canvas.height/2},z); updateZoomLbl(); }
 function fitView(){
   const s=activeSheet(); if(!s||!s._imgW) return;
-  const pad=40; const zx=(canvas.width-pad)/s._imgW, zy=(canvas.height-pad)/s._imgH;
+  const pad=isMobile()?26:40;
+  const compact=canvas.height<360 && canvas.width>=550;
+  const reserve=compact?24:132;
+  const zx=Math.max(1,canvas.width-(compact?260:pad))/s._imgW, zy=Math.max(1,canvas.height-reserve)/s._imgH;
   const z=Math.min(zx,zy); canvas.setZoom(z);
   const vpt=canvas.viewportTransform;
-  vpt[4]=(canvas.width - s._imgW*z)/2; vpt[5]=(canvas.height - s._imgH*z)/2;
+  vpt[4]=(canvas.width - s._imgW*z)/2; vpt[5]=(canvas.height - s._imgH*z)/2-(isMobile() || compact?0:36);
   canvas.requestRenderAll(); updateZoomLbl();
 }
 
@@ -3979,6 +4260,9 @@ function loadProjectData(data){
   const raw = (data && Array.isArray(data.sheets)) ? data.sheets : [];
   const sheets = raw.map(sanitizeSheet).filter(s=>s.image);
   const dropped = raw.length - sheets.length;
+  flushLayout();
+  cancelSheetLoad();
+  if(!autosaveFailed) layoutStatus('');
   project.sheets = sheets;
   project.active=-1; renderSheetList();
   if(project.sheets.length){
@@ -4391,7 +4675,7 @@ function historyPush(){
 }
 function historyCommit(){
   clearTimeout(historyTimer); historyTimer=null;
-  if(historyLock) return;
+  if(historyLock || sheetLoading) return;
   const s=activeSheet(); if(!s) return;
   const snap=historySnapshot(); if(snap===null) return;
   if(!s._hist){ s._hist=[snap]; s._histIdx=0; updateHistoryBtns(); return; }
@@ -4412,6 +4696,7 @@ function historyInit(){
 function undo(){ historyGo(-1); }
 function redo(){ historyGo(1); }
 function historyGo(dir){
+  if(sheetLoading || historyLock) return;
   historyCommit();                               // 保留中の変更を確定してから移動
   const s=activeSheet();
   if(!s||!s._hist){ showHint(t('先に図面シートを読み込んでください')); return; }
@@ -4423,11 +4708,14 @@ function historyGo(dir){
 }
 function historyApply(state, msg){
   const s=activeSheet(); if(!s) return;
+  const epoch=++sheetEpoch;
+  s.objects=state.objects||[];
   historyLock=true;
   canvas.discardActiveObject();
   canvas.getObjects().slice().forEach(o=>canvas.remove(o));
   s.mmPerPixel=state.mmPerPixel; s.calibrated=state.calibrated;
   fabric.util.enlivenObjects(state.objects||[], objs=>{
+    if(epoch!==sheetEpoch || s!==activeSheet()) return;
     objs.forEach(o=>{ applyObjMode(o); canvas.add(o); });
     if(measMode||calMode) setObjectsInteractive(false);   // 計測/縮尺モード中は触れないまま維持
     canvas.requestRenderAll();
@@ -4449,26 +4737,41 @@ function updateHistoryBtns(){
 /* ================= autosave (localStorage) ================= */
 let saveTimer=null;
 let autosaveFailed=false, autosaveWarned=false;
+function layoutStatus(label){
+  const el=document.getElementById('layoutSave');
+  el.textContent=t(label);
+  el.classList.toggle('failed',autosaveFailed);
+  el.classList.toggle('pending',label==='保存待ち');
+  document.getElementById('layoutBackup').hidden=!autosaveFailed;
+}
+function flushLayout(){
+  if(saveTimer!==null && !suppressAutosave) persistProject();
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushLayout(); });
+window.addEventListener('pagehide',flushLayout);
 function autosave(){
   if(suppressAutosave) return;
   historyPush();                    // 変更のたびに編集履歴も更新
   clearTimeout(saveTimer);
+  if(!autosaveFailed && saveTimer===null) layoutStatus('保存待ち');
   saveTimer=setTimeout(persistProject,600);
 }
 // localStorage への実保存。成否の通知（⚠バッジとヒント）をここに集約する。
 // autosave の遅延保存と goHome の即時保存の両方から呼ぶこと。片方だけ素の
 // setItem を書くと、容量超過で失敗しても警告が出ず、⚠バッジも実態とずれる。
 function persistProject(){
+  clearTimeout(saveTimer); saveTimer=null;
   try{
     localStorage.setItem('layoutSim', JSON.stringify(serializeProject()));
-    if(autosaveFailed){ autosaveFailed=false; updateWorkStatus(); }
+    autosaveFailed=autosaveWarned=false;
+    layoutStatus('端末に保存済み');
   }catch(e){
     // 図面が大きいと localStorage の容量を超える。黙って失敗させず必ず知らせる
     autosaveFailed=true;
-    updateWorkStatus();
+    layoutStatus('未保存');
     if(!autosaveWarned){
       autosaveWarned=true;
-      showHint(t('図面が大きいため自動保存できません。💾 保存(JSON) でファイルに保存してください'), 7000);
+      showHint(t('この端末に保存できません。JSONで控えを保存してください'), 7000);
     }
   }
 }
@@ -4562,7 +4865,13 @@ function bindEvents(){
   ['pW','pD','pA'].forEach(id=>document.getElementById(id).addEventListener('change',applyProps));
   document.getElementById('pASlider').addEventListener('input',e=>setAngle(+e.target.value));
   document.getElementById('pColor').addEventListener('input',applyProps);
-  document.getElementById('gridOn').addEventListener('change',()=>canvas.requestRenderAll());
+  const grid=document.getElementById('gridOn'), gridView=document.getElementById('gridView');
+  gridView.setAttribute('aria-pressed',String(grid.checked));
+  gridView.onclick=()=>grid.click();
+  grid.addEventListener('change',()=>{
+    gridView.setAttribute('aria-pressed',String(grid.checked));
+    canvas.requestRenderAll();
+  });
   document.getElementById('gridMM').addEventListener('change',()=>{ updateScaleBox(); canvas.requestRenderAll(); });
   const librarySearch=document.getElementById('librarySearch');
   if(librarySearch) librarySearch.addEventListener('input',filterLibrary);
@@ -4577,6 +4886,14 @@ function bindEvents(){
     if(e.key==='Escape'&&shapeModalOpen){ closeShapeModal(); return; }
     // トレース中は Enter で確定できると手数が減る
     if(e.key==='Enter'&&traceMode&&tracePts.length>=3){ finishTrace(); return; }
+    if(e.isComposing || document.querySelector('dialog[open],.modal-backdrop.show')) return;
+    if(e.key==='Escape' && document.body.classList.contains('drawing-focus')){
+      setDrawingFocus(false); focusDrawing.focus(); return;
+    }
+    if((e.ctrlKey||e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase()==='s' && activeSheet()){
+      e.preventDefault(); if(!e.repeat) saveProject(); return;
+    }
+    if(e.code==='Space' && e.target.closest('button,[role="button"]')) return;
     const tag=document.activeElement.tagName;
     if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA') return;
     if(e.code==='Space'){ spaceDown=true; canvas.defaultCursor='grab'; canvas.setCursor('grab'); e.preventDefault(); }
@@ -4598,6 +4915,130 @@ function bindEvents(){
   });
   window.addEventListener('keyup',e=>{ if(e.code==='Space'){ spaceDown=false; canvas.defaultCursor='default'; canvas.setCursor('default'); } });
 }
+</script>
+<script>
+/* A read-only example. No editor objects, storage keys or user prices enter the demo. */
+(()=>{
+  const play=document.documentElement.hasAttribute('data-fits-play');
+  const en=document.documentElement.lang==='en';
+  const L=(ja,eng)=>en?eng:ja;
+  const el=id=>document.getElementById(id);
+  const entry=el('fitsEntry');
+  const feature='area_trace';
+  const dialog=document.createElement('dialog');
+  dialog.id='fitsDemo';
+  dialog.setAttribute('aria-labelledby','fitsTitle');
+  const sample='<div class="demo-line"><svg viewBox="-2 -2 164 124" class="demo-map" aria-hidden="true"><defs><pattern id="fitsGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#b4c8dd" fill="none"/></pattern></defs><rect width="160" height="120" fill="white"/><rect id="fitsZone" x="20" y="20" fill="#92c8ff" stroke="#124a88" stroke-width="2"/><rect width="160" height="120" fill="url(#fitsGrid)" stroke="#284967" stroke-width="3"/></svg><div aria-live="polite"><small>'+L('選んだ区画','Selected area')+'</small><div class="demo-total" id="fitsArea"></div><small>'+L('全体 48 m²','Total 48 m²')+'</small></div></div>';
+  const sizes=[[2,3],[3,4],[4,5]];
+  const choices=sizes.map(([a,b])=>a+' × '+b+' m');
+  function preview(i){
+    const [a,b]=sizes[i];
+    el('fitsZone').setAttribute('width',b*20);
+    el('fitsZone').setAttribute('height',a*20);
+    el('fitsArea').textContent=a*b+' m²';
+  }
+  const free=L('図面に家具を置いて配置を検討','Place furniture on a floor plan.');
+  const benefit=L('図面上で囲った範囲の面積計算・実寸印刷','Trace an area and print to scale.');
+  const example=L('客席に何㎡使える？','How much room for seating?');
+  const again=L('購入を復元','Restore purchase');
+  const back=L('編集に戻る','Back to editor');
+  dialog.innerHTML='<div class="demo-head"><span>MISEFITS PRO　/　'+L('体験見本','PREVIEW')+'</span><button id="fitsClose" aria-label="'+L('閉じる','Close')+'">✕</button></div>'+
+    '<p id="fitsSource" hidden></p><h2 id="fitsTitle">'+example+'</h2><p>'+L('見本で試せます。編集中の内容は変わりません。','Try the sample without changing your work.')+'</p>'+
+    '<div class="example">'+sample+'<div class="demo-control">'+choices.map(s=>'<button aria-pressed="false">'+s+'</button>').join('')+'</div></div>'+
+    '<ul class="demo-list"><li><b>'+L('無料　','Free · ')+'</b>'+free+'</li><li><b>Pro　</b>'+benefit+'</li></ul>'+
+    '<p role="status" id="fitsStatus"></p><div class="demo-actions"><button id="fitsBuy" hidden></button><button id="fitsRestore" hidden>'+again+'</button><button id="fitsBack">'+back+'</button></div>';
+  document.body.appendChild(dialog);
+  dialog.addEventListener('keydown',e=>e.stopPropagation());
+  const buy=el('fitsBuy'),restore=el('fitsRestore'),status=el('fitsStatus');
+  let source='sidebar',tried=false;
+  function event(name){
+    if(play || window.ReactNativeWebView || navigator.doNotTrack==='1' || window.doNotTrack==='1' || navigator.globalPrivacyControl===true)return;
+    try{
+      if(localStorage.getItem('misefitsAnalyticsOptOut')==='1')return;
+      trackEvent(name,{feature,location:source,language:en?'en':'ja'});
+    }catch(_){}
+  }
+  const buttons=dialog.querySelectorAll('.demo-control button');
+  function select(i){
+    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    preview(i);
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{
+    select(i);
+    if(!tried){tried=true;event('pro_demo_try');}
+  });
+  const states={
+    disabled:L('この開発版は購入・復元の設定前です。無料編集を続けられます。','Purchases and restore are not configured in this build. You can keep editing for free.'),
+    unavailable:L('現在、Google Play で購入できません。無料編集はそのまま使えます。','Purchases are unavailable. Free editing still works.'),
+    checking:L('購入状況を確認中…','Checking Google Play…'),
+    retry:L('Google Play に接続して購入状況を再確認してください。','Reconnect to Google Play and check again.'),
+    verification:L('購入を確認できません。再購入せず復元をお試しください。','Could not verify your purchase. Try restoring it.'),
+    pending:L('お支払いは保留中です。完了後に復元できます。','Payment pending. Restore once payment is complete.'),
+    owned:L('このアプリの Pro は有効です。','Pro is active in this app.'),
+    ack:L('購入の確認処理中です。','Confirming your purchase…'),
+    ackRetry:L('購入の確認が未完了です。接続後に復元してください。','Confirmation incomplete. Reconnect and restore.'),
+    ready:L('Android版の買い切りです。Web版のライセンスは含みません。','One-time purchase for Android. Web licence sold separately.'),
+    launching:L('Google Play を開いています…','Opening Google Play…'),
+    cancelled:L('購入をキャンセルしました。','Purchase cancelled.')
+  };
+  function label(){
+    entry.hidden=!play && (isPro() || !!window.ReactNativeWebView);
+    el('fitsLabel').textContent=isPro()?L('Pro を管理','Manage Pro'):L('区画の面積を比べる','Compare floor areas');
+    el('fitsCaption').textContent=isPro()?again:L('Pro の見本を試す','Try the Pro sample');
+  }
+  function send(action){
+    if(window.FitsHost)window.FitsHost.postMessage(JSON.stringify({action}));
+    else status.textContent=states.unavailable;
+  }
+  if(play){
+    window.fitsPlayUpdate=(state,price,owned)=>{
+      if(playPro!==(owned===true)){
+        playPro=owned===true;
+        updateWebProUI();
+      }
+      label();
+      const valid=state==='ready' && !isPro() && typeof price==='string' && price.trim();
+      status.textContent=(state==='ready'&&!valid?'':states[state])||states.unavailable;
+      buy.hidden=!valid;
+      buy.textContent=valid?L('Pro を購入 ・ ','Buy Pro · ')+price:'';
+      restore.hidden=['disabled','checking','launching','ack'].includes(state);
+      restore.textContent=state==='cancelled'?L('もう一度見る','Check again'):again;
+    };
+    restore.onclick=()=>send('playRefresh');
+    buy.onclick=()=>{if(!buy.hidden){buy.hidden=true;restore.hidden=true;send('playBuy');}};
+    status.textContent=states.unavailable;
+  }else{
+    status.textContent=L('Web版の買い切りです。月額料金はかかりません。','One-time Web licence. No subscription.');
+    const webPrice=en?PRO_PRICE_EN:'¥1,480';
+    buy.textContent=L('購入条件を見る ・ ','Review Pro · ')+webPrice;
+    buy.hidden=false;
+    buy.onclick=()=>{
+      dialog.close();
+      event('pro_demo_details');
+      if(!isPro())requestProPurchase(feature);
+    };
+  }
+  function open(from,locked){
+    if(dialog.open || (!play && isPro()))return;
+    source=from; tried=false;
+    el('fitsSource').hidden=!locked;
+    el('fitsSource').textContent=locked?locked+L(' は Pro の機能です。',' requires Pro.'):'';
+    select(1);dialog.showModal();dialog.scrollTop=0;
+    event('pro_demo_view');
+    if(play)send('playRefresh');
+  }
+  if(play)window.openFitsDemo=f=>open('lock',proFeatureLabel(f));
+  else if(!window.ReactNativeWebView){
+    const tryArea=el('fitsAreaDemo');
+    tryArea.textContent=L('面積計算を試す','Try area calculation');
+    tryArea.hidden=false;
+    tryArea.onclick=()=>{closeProModal();open('app_modal');};
+  }
+  el('fitsTry').onclick=()=>open('sidebar');
+  el('fitsClose').onclick=el('fitsBack').onclick=()=>dialog.close();
+  label();
+
+})();
 </script>
 <!-- koko-ask-chatgpt -->
 <script data-product="misefits">
