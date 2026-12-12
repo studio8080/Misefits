@@ -18,12 +18,15 @@
 <small>ここ企画　2026年12月12日制定</small>
 <p>ここ企画が提供する MiseFits のAndroid版に適用します。アプリ専用のアカウント登録は不要です。</p>
 <h3>編集内容は端末に保存します</h3>
-<p>図面、画像、家具の配置、寸法、メモなどの編集内容や設定は、再編集のためアプリ内で処理し、端末に保存します。ここ企画のサーバーへの自動送信や端末間の同期は行いません。アプリに広告やアクセス解析用のSDKは組み込んでいません。</p>
+<p>図面、画像、家具の配置、寸法、メモなどの編集内容や設定は、再編集のためアプリ内で処理し、端末に保存します。ここ企画のサーバーへの自動送信や端末間の同期は行いません。広告は表示せず、編集操作のアクセス解析も行いません。デモ用パスワードは端末内で照合します。</p>
 <h3>ファイルの読み込み・保存・印刷</h3>
 <p>利用者が選択したファイルを読み込み、指定した保存先に書き出します。クラウドや印刷サービスを選ぶと、そのサービスにファイルが渡る場合があります。各サービスの取り扱いをご確認ください。</p>
-<h3>Google Playでの購入と復元</h3>
-<p>Proの購入・確認・復元にはGoogle Playを使用します。アプリは商品ID、購入状態、購入トークン、署名付きの購入情報を使って利用権を確認し、購入の承認をGoogle Playに通知します。端末にProの有効状態を保存します。カード番号やGoogleアカウントのパスワードをアプリが取得することはありません。</p>
-<p>Google Playが処理する注文やお支払いの情報にはGoogleのプライバシーポリシーが適用されます。</p>
+<h3>Proの購入履歴と復元</h3>
+<p>通常画面の起動時や復帰時には、購入操作をしていなくても、このアプリのProの購入状況をGoogle Playに自動で問い合わせます。購入・復元時にもGoogle Playと通信します。</p>
+<p>アプリは商品ID、購入状態、購入トークン、署名付き購入情報を使って利用権を確認します。購入の承認が必要なときはトークンをGoogle Playに送り、端末にはProの有効状態を保存します。アプリがカード番号やGoogleアカウントのパスワードを取得することはありません。</p>
+<h3>課金に関する診断情報</h3>
+<p>Google Playの課金ライブラリは、処理結果や接続エラーなどの診断情報を自動的にGoogleに送信します。Googleはこれを記録し、障害の分析や課金機能の安定性の向上に利用します。</p>
+<p>購入状況の照会と診断情報の送信は、アプリ内で個別にオフにできません。Googleへの通信は暗号化されます。Googleが管理する購入履歴や診断情報の保存期間・削除については、Googleのプライバシーポリシーをご確認ください。端末のデータを消去しても、Googleの記録は削除されません。</p>
 <h3>保存期間と削除方法</h3>
 <p>アプリ内のデータは更新・削除するまで端末に残ります。全て消去する場合はAndroidの設定でアプリのストレージを消去するか、アプリをアンインストールしてください。必要な編集データは事前に書き出してください。書き出したファイルは保存先で削除します。Google Playの購入履歴は別に管理されます。</p>
 <h3>お問い合わせ</h3>
@@ -35,11 +38,15 @@
 <small>Studio Kokokikaku · Effective December 12, 2026</small>
 <p>This policy covers MiseFits for Android by Studio Kokokikaku (ここ企画). You do not need a separate app account.</p>
 <h3>Editing on your device</h3>
-<p>The app processes and stores your plans, images, furniture layouts, measurements and notes and settings locally so you can resume editing. It does not automatically send your work to our servers or sync it across devices. It contains no ads or analytics SDKs.</p>
+<p>The app processes and stores your plans, images, furniture layouts, measurements and notes and settings locally so you can resume editing. It does not automatically send your work to our servers or sync it across devices. We do not show ads or track editing activity. The app checks the demo password locally.</p>
 <h3>Files and printing</h3>
 <p>The app opens files you choose and exports to a destination you select. If you choose a cloud storage or printing provider, that provider may receive your file under its own policy.</p>
-<h3>Google Play purchases and restoration</h3>
-<p>The app uses Google Play for Pro purchases and restoration. It checks your entitlement using a product ID, purchase status, purchase token and signed purchase information, acknowledges purchases with Google Play and stores your Pro status on your device. The app does not receive your card number or Google account password. Google’s privacy policy applies to the order and payment data it processes.</p>
+<h3>Pro purchase history and restoration</h3>
+<p>When you open or return to the regular editor, the app automatically checks your Pro purchase status with Google Play, even if you have not started a purchase. It also contacts Google Play when you buy or restore Pro.</p>
+<p>The app verifies your access using the product ID, purchase status, purchase token and signed purchase information. It sends the token to Google Play when a purchase needs acknowledgement and saves your Pro status on this device. It does not receive your card number or Google Account password.</p>
+<h3>Billing diagnostics</h3>
+<p>The Google Play Billing Library automatically sends diagnostic information, including operation results and connection errors, to Google. Google logs this information to investigate problems and improve billing reliability.</p>
+<p>You cannot disable these automatic checks or diagnostics separately in the app. Data sent to Google is encrypted in transit. See the Google Privacy Policy for how Google retains and deletes purchase records and diagnostics. Clearing local app data does not delete Google's records.</p>
 <h3>Retention and deletion</h3>
 <p>Local data remains until changed or removed. Export any work you need before clearing app storage in Android settings or uninstalling. Delete exported copies separately at their destination. Google Play maintains its own purchase records.</p>
 <h3>Contact</h3>
