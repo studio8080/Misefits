@@ -548,6 +548,10 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
   .workflow-card b{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);margin-bottom:7px;}
   .workflow-card strong{display:block;color:var(--ink);font-size:13px;margin-bottom:5px;}
   .workflow-card span{display:block;color:var(--sub);font-size:11px;line-height:1.45;}
+  .play-store-download{display:flex;justify-content:center;padding:12px;margin-top:8px;}
+  .play-store-download a{display:block;border-radius:7px;}
+  .play-store-download img{display:block;width:auto;height:48px;}
+  .play-store-download a:focus-visible{outline:3px solid #0066cc;outline-offset:5px;}
   .empty-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
   .empty-preview{border:1px solid var(--line);border-radius:14px;background:#f8fafc;padding:14px;min-height:230px;
     display:grid;grid-template-rows:auto 1fr;gap:12px;}
@@ -1194,6 +1198,11 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
           <button class="hero-dot" type="button" onclick="showHeroSlide(1)">考え方</button>
           <button class="hero-dot" type="button" onclick="showHeroSlide(2)">使い方</button>
           </div>
+        <div class="play-store-download only-ja">
+          <a href="https://play.google.com/store/apps/details?id=com.kokokikaku.misefits&amp;gl=JP&amp;hl=ja" aria-label="MiseFitsをGoogle Playで見る">
+            <img src="assets/store-badges/google-play-ja.png" alt="Google Playで手に入れよう" width="270" height="80" decoding="async">
+          </a>
+        </div>
       </div>
     </div>
 
