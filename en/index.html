@@ -165,6 +165,30 @@
     section.blk{padding:18px 15px;border-radius:14px;}
     .cta{padding:20px 16px;}
   }
+a.koko-brand{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none;gap:7px;width:auto;min-height:46px;padding:3px 11px 3px 4px;background:#fff;border:1px solid #dbc598;border-radius:13px;box-shadow:0 2px 0 #704d1712;text-decoration:none}
+a.koko-brand img{display:block;object-fit:contain;max-width:none;margin:0}
+a.koko-brand img:first-child{width:40px;height:40px;border-radius:9px}
+a.koko-brand img:last-child{width:81px;height:auto}
+a.koko-brand:hover{border-color:#ad7815;box-shadow:0 2px 6px #704d1726}
+a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ a.koko-brand img:first-child{transition:transform .18s ease}
+ a.koko-brand:is(:hover,:focus-visible) img:first-child{transform:translateY(-2px) rotate(-6deg)}
+}
+@media print{a.koko-brand{display:none!important}}
+.latest-update{--news:#075baf;box-sizing:border-box;background:#fff;border:1px solid #0002;border-left:4px solid var(--news);border-radius:9px;text-align:left;max-width:760px;width:100%;margin:14px auto;color:#262831;font:14px/1.55 system-ui,sans-serif}
+.latest-update summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;list-style:none;cursor:pointer;min-height:44px;padding:8px 36px 8px 12px;position:relative}
+.latest-update summary::-webkit-details-marker{display:none}
+.latest-update summary::after{content:"";width:8px;height:8px;border:solid var(--news);border-width:0 2px 2px 0;position:absolute;right:16px;top:calc(50% - 6px);transform:rotate(45deg)}
+.latest-update[open] summary::after{transform:rotate(225deg);top:calc(50% - 2px)}
+.latest-update summary:focus-visible{outline:3px solid var(--news);outline-offset:2px}
+.latest-update summary span{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px;color:#505663}
+.latest-update summary b{background:var(--news);color:white;font-size:12px;padding:2px 7px;border-radius:4px}
+.latest-update strong{font-size:14px;line-height:1.5;letter-spacing:normal}
+.latest-update .update-info{padding:4px 14px 14px;line-height:1.7}
+.latest-update .update-info div+div{margin-top:6px}
+.latest-update a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;color:var(--news)}
+@media print{.latest-update{display:none!important}}
 </style>
 <script>
 /* アクセス解析（GA4）。日本語ページと同じローダー。オプトアウトと Do Not Track を尊重する。 */
@@ -220,6 +244,10 @@ function trackEvent(name, params){
       <a class="btn" href="../?lang=en" onclick="trackEvent('en_open_app',{location:'hero'})">Create a floor plan — free</a>
       <a class="btn outline" href="#how-to">How it works</a>
     </div>
+    <details class="latest-update">
+      <summary><span><b>Latest update</b><time datetime="2026-12-13">13 Dec 2026</time></span><strong>3 new Pro layouts and 9 fixtures</strong></summary>
+      <div class="update-info"><div>Open Layout starters to add a bakery, florist or takeaway shop on a new sheet. Find the bread rack, flower cooler and order pickup shelf under Retail, florist &amp; grocery.</div><div>Plans now save during continuous edits. An unreadable JSON file leaves your drawing intact.</div></div>
+    </details>
     <div class="ticks"><span>✓ Trace over your PDF plan</span><span>✓ Seat count</span><span>✓ Aisle width check</span><span>✓ m² and sq ft</span></div>
   </div>
 
@@ -321,7 +349,7 @@ function trackEvent(name, params){
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms &amp; refunds</a>
     <a href="../?lang=ja" hreflang="ja">日本語</a>
-    <span>Made by Koko Kikaku, Japan</span>
+    <a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener"><img src="../assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="../assets/brand/koko-wordmark.webp" alt="Koko Kikaku" width="81" height="33"></a>
   </div>
   <p class="legalnote">Sizes, seat counts and aisle colours in MiseFits are planning estimates, not design values. They do not confirm compliance with building, fire, accessibility or health regulations, which vary by country and city. Confirm your final layout with a qualified local professional.</p>
 

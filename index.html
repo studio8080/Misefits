@@ -794,6 +794,10 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
 #starterCards button:hover{border-color:currentColor}
 #starterCards button::after{content:"＋";margin-left:auto}
 #starterCards svg{flex:none}
+#starterCards button span{min-width:0;overflow-wrap:anywhere}
+#starterCards .starter-pro{font-size:10px;color:#714300;background:#ffefc6;padding:3px 5px;border-radius:4px}
+#starterCards button:has(.starter-pro)::after{display:none}
+#starterCards .starter-pro{margin-left:auto}
 #starterCards small{padding:0;font-weight:400}
 @media print{.starters{display:none}}
 #introToggle{display:none}
@@ -875,6 +879,37 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
 #fitsDemo #fitsRestore{color:var(--action);text-decoration:underline}
 #fitsDemo [hidden],.fits-intro[hidden]{display:none!important}
 @media print{#fitsDemo,.fits-intro{display:none!important}}
+a.koko-brand{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none;gap:7px;width:auto;min-height:46px;padding:3px 11px 3px 4px;background:#fff;border:1px solid #dbc598;border-radius:13px;box-shadow:0 2px 0 #704d1712;text-decoration:none}
+a.koko-brand img{display:block;object-fit:contain;max-width:none;margin:0}
+a.koko-brand img:first-child{width:40px;height:40px;border-radius:9px}
+a.koko-brand img:last-child{width:81px;height:auto}
+a.koko-brand:hover{border-color:#ad7815;box-shadow:0 2px 6px #704d1726}
+a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ a.koko-brand img:first-child{transition:transform .18s ease}
+ a.koko-brand:is(:hover,:focus-visible) img:first-child{transform:translateY(-2px) rotate(-6deg)}
+}
+@media print{a.koko-brand{display:none!important}}
+.latest-update{--news:#075baf;box-sizing:border-box;background:#fff;border:1px solid #0002;border-left:4px solid var(--news);border-radius:9px;text-align:left;max-width:760px;width:100%;margin:14px auto;color:#262831;font:14px/1.55 system-ui,sans-serif}
+.latest-update summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;list-style:none;cursor:pointer;min-height:44px;padding:8px 36px 8px 12px;position:relative}
+.latest-update summary::-webkit-details-marker{display:none}
+.latest-update summary::after{content:"";width:8px;height:8px;border:solid var(--news);border-width:0 2px 2px 0;position:absolute;right:16px;top:calc(50% - 6px);transform:rotate(45deg)}
+.latest-update[open] summary::after{transform:rotate(225deg);top:calc(50% - 2px)}
+.latest-update summary:focus-visible{outline:3px solid var(--news);outline-offset:2px}
+.latest-update summary span{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px;color:#505663}
+.latest-update summary b{background:var(--news);color:white;font-size:12px;padding:2px 7px;border-radius:4px}
+.latest-update strong{font-size:14px;line-height:1.5;letter-spacing:normal}
+.latest-update .update-info{padding:4px 14px 14px;line-height:1.7}
+.latest-update .update-info div+div{margin-top:6px}
+.latest-update a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;color:var(--news)}
+@media print{.latest-update{display:none!important}}
+ .empty-panel{margin-block:auto;grid-template-columns:minmax(0,1fr)}
+.empty-panel .latest-update{margin:0;max-width:none}
+body:not(.plan-open) .sidebar .latest-update{display:none}
+.sidebar .latest-update{width:calc(100% - 28px);margin:12px 14px}
+.foot-main .foot-company{overflow-x:auto}
+.foot-main .foot-text{min-width:0}
+@media(max-width:860px){.foot-main{flex:1}.foot-main .foot-text b{display:none}.foot-main a.koko-brand{gap:4px;padding:2px 6px 2px 2px}.foot-main a.koko-brand img:last-child{width:65px}}
 </style>
 </head>
 <body>
@@ -929,6 +964,7 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
         <span>飲食</span><span>美容</span><span>教室</span><span>物販</span><span>医療</span><span>オフィス</span><span>会議室</span><span>貸会場</span><span>宿泊</span><span>ギャラリー</span><span>アパレル</span><span>イベント</span>
       </div>
     </div>
+    <div id="editorUpdate"></div>
     <details class="starters"><summary><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"/><path d="M2 7h14M8 7v9"/></svg><span data-en="Layout starters">配置テンプレート</span></summary>
       <label><span data-en="Plan labels">図面の表記</span><select id="starterLang"><option lang="ja" value="ja">日本語</option><option lang="en" value="en">English</option><option lang="ko" value="ko">한국어</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option></select></label>
       <div id="starterCards"></div>
@@ -1135,6 +1171,10 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
 
     <div class="empty" id="emptyState">
       <div class="empty-panel">
+        <details class="latest-update">
+      <summary><span><b>最新の更新</b><time datetime="2026-12-13">2026年12月13日</time></span><strong>Proに配置例3種・什器9点を追加</strong></summary>
+      <div class="update-info"><div>「配置テンプレート」からパン店・花店・テイクアウト店を新しいシートに追加できます。パン陳列棚や生花冷蔵庫、注文品受取棚などは「物販・花・食料品」から個別に置けます。</div><div>連続編集の途中でも図面を保存し、読み込めないJSONを開いても作業中の図面を保持します。</div><a href="releases.html" target="_blank" rel="noopener">更新履歴を見る</a></div>
+    </details>
         <div class="hero-slider" aria-label="MiseFitsの概要">
           <div class="hero-bg-stack" aria-hidden="true">
             <div class="hero-brand-watermark brand-name"><span class="mise">Mise</span><span class="fit">Fits</span><span class="dot"></span></div>
@@ -1410,7 +1450,7 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
 
 <footer class="page-foot">
   <div class="foot-main">
-    <div class="foot-logo">MF</div>
+    <a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener"><img src="assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="assets/brand/koko-wordmark.webp" alt="ここ企画" width="81" height="33"></a>
     <div class="foot-text">
       <b>MiseFits</b>
       <div class="foot-company">
@@ -1427,7 +1467,6 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
         <a class="only-en" href="en/terms.html">Terms &amp; refunds</a>
         <a class="only-ja" href="https://menufits.kokokikaku.com/" target="_blank" rel="noopener">姉妹ツール MenuFits（メニュー表）</a>
         <a class="only-ja" href="https://zenginpon.kokokikaku.com/" target="_blank" rel="noopener">姉妹ツール 全銀ポン（振込データ変換）</a>
-        <a href="https://kokokikaku.com/" data-href-en="en/terms.html" target="_blank" rel="noopener">ここ企画</a>
         <a class="only-ja" href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">お問い合わせ</a>
         <a class="only-en" href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">Contact</a>
         <a href="?lang=en" data-href-en="?lang=ja">English</a>
@@ -1908,6 +1947,15 @@ const I18N_EN = {
 "ビールサーバー": "Beer tap",
 "POSレジ": "POS terminal",
 "子供椅子": "High chair",
+"パン陳列棚": "Bread display rack",
+"バゲットスタンド": "Baguette stand",
+"トレー・トング台": "Tray and tongs station",
+"生花冷蔵庫": "Flower cooler",
+"花の水揚げ台": "Flower conditioning sink",
+"ひな段花台": "Tiered flower stand",
+"注文品受取棚": "Order pickup shelf",
+"袋詰め作業台": "Bagging table",
+"トレー返却台": "Tray return station",
 "物販・花・食料品": "Retail, florist & grocery",
 "陳列テーブル": "Display table",
 "壁面棚": "Wall shelf",
@@ -2179,6 +2227,15 @@ const LIBRARY = [
     { key:"wall_shelf", name:"壁面棚", shape:"rect", w:1800, d:350, color:"#9ac2a6" },
     { key:"rack", name:"ハンガーラック", shape:"rect", w:1200, d:500, color:"#7eb6d9" },
     { key:"showcase", name:"ショーケース", shape:"rect", w:1200, d:600, color:"#a9c3d6" },
+    { key:"bread_rack", name:"パン陳列棚", shape:"rect", w:1500, d:500, color:"#d6a05a", pro:true },
+    { key:"baguette_bin", name:"バゲットスタンド", shape:"rect", w:600, d:500, color:"#c68848", pro:true },
+    { key:"tray_station", name:"トレー・トング台", shape:"rect", w:750, d:500, color:"#eac691", pro:true },
+    { key:"flower_cooler", name:"生花冷蔵庫", shape:"rect", w:2100, d:850, color:"#83bec0", pro:true },
+    { key:"flower_sink", name:"花の水揚げ台", shape:"rect", w:1500, d:700, color:"#8bb4a3", pro:true },
+    { key:"tiered_stand", name:"ひな段花台", shape:"rect", w:1200, d:750, color:"#e69ba7", pro:true },
+    { key:"pickup_shelf", name:"注文品受取棚", shape:"rect", w:1350, d:450, color:"#8faada", pro:true },
+    { key:"bagging_table", name:"袋詰め作業台", shape:"rect", w:1500, d:750, color:"#c1a3d8", pro:true },
+    { key:"return_station", name:"トレー返却台", shape:"rect", w:900, d:650, color:"#83b2a8", pro:true },
     { key:"flower_bucket", name:"花桶台", shape:"circle", w:500, d:500, color:"#ff8fab" },
     { key:"cold_case", name:"冷蔵ケース", shape:"rect", w:1800, d:800, color:"#8ecae6" },
     { key:"basket_stand", name:"カゴ置き", shape:"rect", w:700, d:500, color:"#c7b299" },
@@ -2351,7 +2408,7 @@ const PRO_PURCHASE_URL_EN = 'https://buy.stripe.com/3cI5kw8S68zO5zldSz9R606';
 const PRO_PURCHASE_URL = MF_LANG==='en' ? PRO_PURCHASE_URL_EN : PRO_PURCHASE_URL_JA;
 let proModalFeature = 'unknown';
 const PRO_FEATURE_LABELS = {
-  free_shape:t('自由形状エディタ'), area_trace:t('面積トレース'),
+  plan_starter:t('配置テンプレート'), free_shape:t('自由形状エディタ'), area_trace:t('面積トレース'),
   memo_add:t('メモ機能'), memo_edit:t('メモ機能'),
   export_scale:t('実寸スケール印刷・高解像度出力')
 };
@@ -3111,22 +3168,25 @@ function renderShapePreview(){
 }
 // Coordinates are fixture centres in mm. Tables/desks already include seats.
 const planLabels={
-  "ja":["カフェ","教室","雑貨店","レジ","2人席","4人席","収納","机","ボード","陳列台","壁面棚","ラック"],
-  "en":["Café","Classroom","Shop","Till","2 seats","4 seats","Storage","Desk","Board","Display","Shelf","Rack"],
-  "ko":["카페","교실","잡화점","계산대","2인석","4인석","수납장","책상","보드","진열대","선반","행거"],
-  "zh-Hans":["咖啡馆","教室","杂货店","收银台","双人桌","四人桌","储物柜","课桌","白板","陈列台","壁架","衣架"],
-  "zh-Hant":["咖啡館","教室","雜貨店","收銀台","雙人桌","四人桌","收納櫃","課桌","白板","展示桌","壁架","衣架"],
-  "fr":["Café","Classe","Boutique","Caisse","2 places","4 places","Armoire","Bureau","Tableau","Étal","Étagère","Portant"],
-  "de":["Café","Klasse","Laden","Kasse","2 Plätze","4 Plätze","Schrank","Tisch","Tafel","Auslage","Regal","Ständer"],
-  "es":["Café","Aula","Tienda","Caja","2 plazas","4 plazas","Armario","Pupitre","Pizarra","Expositor","Estante","Perchero"],
-  "it":["Caffè","Aula","Negozio","Cassa","2 posti","4 posti","Armadio","Banco","Lavagna","Espositore","Ripiano","Stand"],
-  "pt":["Café","Sala de aula","Loja","Caixa","2 lugares","4 lugares","Armário","Mesa","Quadro","Expositor","Estante","Cabideiro"]
+  "ja":["カフェ","教室","雑貨店","パン店","花店","テイクアウト店","レジ","2人席","4人席","収納","机","ボード","陳列台","壁面棚","ラック","パン棚","バゲット台","トレー台","花冷蔵庫","水揚げ台","段飾り","受取棚","袋詰台","返却台"],
+  "en":["Café","Classroom","Shop","Bakery","Florist","Takeaway","Till","2 seats","4 seats","Storage","Desk","Board","Display","Shelf","Rack","Bread rack","Baguettes","Trays","Cooler","Sink","Tiered stand","Pickup","Packing","Returns"],
+  "ko":["카페","교실","잡화점","빵집","꽃집","포장 전문점","계산대","2인석","4인석","수납장","책상","보드","진열대","선반","행거","빵 진열대","바게트","쟁반대","꽃 냉장고","물올림대","계단식 선반","수령대","포장대","반납대"],
+  "zh-Hans":["咖啡馆","教室","杂货店","面包店","花店","外带店","收银台","双人桌","四人桌","储物柜","课桌","白板","陈列台","壁架","衣架","面包架","法棍架","托盘架","鲜花冰柜","醒花台","阶梯架","取餐架","打包台","回收台"],
+  "zh-Hant":["咖啡館","教室","雜貨店","麵包店","花店","外帶店","收銀台","雙人桌","四人桌","收納櫃","課桌","白板","展示桌","壁架","衣架","麵包架","法棍架","托盤架","鮮花冷櫃","醒花台","階梯架","取餐架","打包台","回收台"],
+  "fr":["Café","Classe","Boutique","Boulangerie","Fleuriste","Vente à emporter","Caisse","2 places","4 places","Armoire","Bureau","Tableau","Étal","Étagère","Portant","Pain","Baguettes","Plateaux","Vitrine froide","Évier","Gradins","Retrait","Emballage","Retour"],
+  "de":["Café","Klasse","Laden","Bäckerei","Blumenladen","Imbiss","Kasse","2 Plätze","4 Plätze","Schrank","Tisch","Tafel","Auslage","Regal","Ständer","Brotregal","Baguettes","Tabletts","Kühlvitrine","Spüle","Stufenregal","Abholung","Packtisch","Rückgabe"],
+  "es":["Café","Aula","Tienda","Panadería","Floristería","Para llevar","Caja","2 plazas","4 plazas","Armario","Pupitre","Pizarra","Expositor","Estante","Perchero","Pan","Baguettes","Bandejas","Nevera","Fregadero","Gradas","Recogida","Embalaje","Devolución"],
+  "it":["Caffè","Aula","Negozio","Panetteria","Fiorista","Da asporto","Cassa","2 posti","4 posti","Armadio","Banco","Lavagna","Espositore","Ripiano","Stand","Pane","Baguette","Vassoi","Frigo","Lavello","Gradoni","Ritiro","Imballo","Resi"],
+  "pt":["Café","Sala de aula","Loja","Padaria","Floricultura","Para levar","Caixa","2 lugares","4 lugares","Armário","Mesa","Quadro","Expositor","Estante","Cabideiro","Pão","Baguetes","Bandejas","Frigorífico","Pia","Degraus","Retirada","Embalagem","Devolução"]
 };
-const starterKeys=['cashier','table2','table4','storage','desk_pair','whiteboard','display_table','wall_shelf','rack'];
+const starterKeys=['cashier','table2','table4','storage','desk_pair','whiteboard','display_table','wall_shelf','rack','bread_rack','baguette_bin','tray_station','flower_cooler','flower_sink','tiered_stand','pickup_shelf','bagging_table','return_station'];
 const planStarters=[
   {w:8000,h:6000,parts:[[0,900,850],[3,7100,850],[2,2000,2650],[2,5600,2650],[1,1300,4700],[1,3900,4700],[1,6500,4700]]},
   {w:8000,h:6000,parts:[[5,4000,260],[4,4000,1100],...[2600,4050,5400].flatMap(y=>[1700,4500,6900].map(x=>[4,x,y]))]},
-  {w:8000,h:6000,parts:[[0,960,5100],[7,1600,340],[7,4000,340],[7,6400,340],[6,2500,2380],[6,5100,2380],[8,2600,3960],[8,5200,3960]]}
+  {w:8000,h:6000,parts:[[0,960,5100],[7,1600,340],[7,4000,340],[7,6400,340],[6,2500,2380],[6,5100,2380],[8,2600,3960],[8,5200,3960]]},
+  {pro:true,w:8000,h:6000,parts:[[9,1100,400],[9,2900,400],[9,4700,400],[10,6400,400],[6,2400,2550],[6,5250,2550],[11,1000,5350],[0,6900,5300]]},
+  {pro:true,w:8000,h:6000,parts:[[12,1300,550],[12,3600,550],[13,6800,500],[14,1450,2750],[14,3500,2750],[6,6300,2750],[0,6850,5200],[14,1250,5300]]},
+  {pro:true,w:8000,h:6000,parts:[[3,690,420],[16,2600,530],[16,4500,530],[3,7050,420],[0,1000,2650],[15,3100,2650],[15,4750,2650],[17,7200,5200]]}
 ];
 const planLang=document.getElementById('starterLang');
 planLang.value=MF_LANG==='en'?'en':'ja';
@@ -3134,7 +3194,7 @@ function renderPlanStarters(){
   const box=document.getElementById('starterCards');
   const labels=planLabels[planLang.value];
   box.replaceChildren();
-  planStarters.forEach(({w,h,parts},i)=>{
+  planStarters.forEach(({w,h,parts,pro},i)=>{
     const button=document.createElement('button');
     button.type='button';
     const blocks=parts.map(([n,x,y])=>{
@@ -3146,13 +3206,19 @@ function renderPlanStarters(){
     name.textContent=labels[i]; name.lang=planLang.value;
     const size=document.createElement('small'); size.textContent=(w/1000)+' × '+(h/1000)+' m';
     name.append(size); button.append(name);
+    if(pro){
+      const tag=document.createElement('b');
+      tag.className='starter-pro'; tag.textContent='PRO';
+      button.append(tag);
+    }
     button.onclick=()=>{
+      if(pro && !isPro()){ requestProPurchase('plan_starter'); return; }
       const scale=10, cv=document.createElement('canvas');
       cv.width=w/scale; cv.height=h/scale;
       drawShapeRaster(cv.getContext('2d'),cv.width,cv.height,[[0,0],[cv.width,0],[cv.width,cv.height],[0,cv.height]],scale);
       const objects=parts.map(([n,x,y])=>{
         const item=ITEM_INDEX[starterKeys[n]];
-        const obj=makeFixture({...item,name:labels[n+3]},{scale});
+        const obj=makeFixture({...item,name:labels[n+planStarters.length]},{scale});
         obj.set({left:x/scale,top:y/scale});
         return obj.toObject(['data']);
       });
@@ -5323,6 +5389,30 @@ function bindEvents(){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
   else mount();
 })();
+</script>
+<script>
+{
+  const update=document.querySelector('.latest-update');
+  const copy=update.cloneNode(true);
+  if(document.documentElement.lang==='en'){
+    const summary=copy.querySelector('summary');
+    summary.querySelector('b').textContent='Latest update';
+    summary.querySelector('time').textContent='13 Dec 2026';
+    summary.querySelector('strong').textContent='3 new Pro layouts and 9 fixtures';
+    copy.querySelector('.update-info div').textContent='Open Layout starters to add a bakery, florist or takeaway shop on a new sheet. Find the bread rack, flower cooler and order pickup shelf under Retail, florist & grocery.';
+    copy.querySelector('.update-info div+div').textContent='Plans now save during continuous edits. An unreadable JSON file leaves your drawing intact.';
+    copy.querySelector('a')?.remove();
+    update.replaceWith(copy.cloneNode(true));
+  }
+  document.getElementById('editorUpdate').replaceWith(copy);
+  document.querySelectorAll('.latest-update').forEach(panel=>{
+    panel.addEventListener('keydown',event=>{
+      if(event.key==='Escape' && panel.open){
+        event.stopPropagation(); panel.open=false; panel.querySelector('summary').focus();
+      }
+    });
+  });
+}
 </script>
 </body>
 </html>
