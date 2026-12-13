@@ -632,7 +632,8 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
     .hbtn .ico{font-size:1.45em;margin-right:0;}
     .hbtn .lbl{display:none;}       /* アイコンのみ */
     .top-actions .hbtn:nth-child(n+3){display:none;}
-    .top-actions{max-width:96px;overflow:hidden;}
+    .top-actions label.hbtn:nth-child(n+3){display:inline-flex;} /* JSON restore must remain available on phones */
+    .top-actions{max-width:none;}
     .sidebar{position:fixed;top:58px;left:0;height:calc(100% - 58px);width:min(88vw,330px);
              transform:translateX(-100%);transition:transform .25s ease;z-index:30;
              box-shadow:4px 0 20px rgba(0,0,0,.18);}
@@ -4265,10 +4266,34 @@ function sanitizeVerts(v){
   }
   return out.length>=3 ? out.slice(0,500) : undefined;   // 頂点数にも上限を設ける
 }
-function loadProjectData(data){
-  const raw = (data && Array.isArray(data.sheets)) ? data.sheets : [];
+let projectImportEpoch=0;
+async function loadProjectData(data){
+  const importEpoch=++projectImportEpoch;
+  if(!data || !Array.isArray(data.sheets) || !data.sheets.length) throw new Error('Invalid project');
+  const raw = data.sheets;
   const sheets = raw.map(sanitizeSheet).filter(s=>s.image);
+  if(!sheets.length) throw new Error('No readable sheets');
   const dropped = raw.length - sheets.length;
+  // Decode the incoming backgrounds and fixtures before replacing the open project.
+  // A syntactically valid JSON file can still contain broken image or Fabric data.
+  for(const sheet of sheets){
+    await new Promise((resolve,reject)=>{
+      const image=new Image(), timer=setTimeout(()=>reject(new Error('Image timeout')),8000);
+      image.onload=()=>{clearTimeout(timer);image.naturalWidth>0?resolve():reject(new Error('Invalid image'));};
+      image.onerror=()=>{clearTimeout(timer);reject(new Error('Invalid image'));};
+      image.src=sheet.image;
+    });
+    await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error('Fixture timeout')),8000);
+      try{
+        fabric.util.enlivenObjects(sheet.objects,objects=>{
+          clearTimeout(timer);
+          objects.length===sheet.objects.length?resolve():reject(new Error('Invalid fixtures'));
+        });
+      }catch(error){clearTimeout(timer);reject(error);}
+    });
+    if(importEpoch!==projectImportEpoch) return;
+  }
   flushLayout();
   cancelSheetLoad();
   if(!autosaveFailed) layoutStatus('');
@@ -4282,6 +4307,7 @@ function loadProjectData(data){
     canvas.clear(); canvas.backgroundColor='#fff'; canvas.setBackgroundImage(null,canvas.renderAll.bind(canvas));
   }
   updateWorkStatus(); updateScaleBox();
+  persistProject();
   showHint(dropped ? t('プロジェクトを読み込みました（{n}件のシートは形式が不正なため除外）',{n:dropped}) : t('プロジェクトを読み込みました'));
 }
 // 現在のシート（図面＋什器、グリッド無し）を合成してPNGのdataURLを生成
@@ -4744,7 +4770,7 @@ function updateHistoryBtns(){
 }
 
 /* ================= autosave (localStorage) ================= */
-let saveTimer=null;
+let saveTimer=null, latestSaveTimer=null, layoutRecoveryRaw=null;
 let autosaveFailed=false, autosaveWarned=false;
 function layoutStatus(label){
   const el=document.getElementById('layoutSave');
@@ -4764,13 +4790,19 @@ function autosave(){
   clearTimeout(saveTimer);
   if(!autosaveFailed && saveTimer===null) layoutStatus('保存待ち');
   saveTimer=setTimeout(persistProject,600);
+  if(latestSaveTimer===null) latestSaveTimer=setTimeout(persistProject,1200);
 }
 // localStorage への実保存。成否の通知（⚠バッジとヒント）をここに集約する。
 // autosave の遅延保存と goHome の即時保存の両方から呼ぶこと。片方だけ素の
 // setItem を書くと、容量超過で失敗しても警告が出ず、⚠バッジも実態とずれる。
 function persistProject(){
-  clearTimeout(saveTimer); saveTimer=null;
+  clearTimeout(saveTimer); clearTimeout(latestSaveTimer);
+  saveTimer=latestSaveTimer=null;
   try{
+    if(layoutRecoveryRaw!==null){
+      localStorage.setItem('layoutSim-recovery',layoutRecoveryRaw);
+      layoutRecoveryRaw=null;
+    }
     localStorage.setItem('layoutSim', JSON.stringify(serializeProject()));
     autosaveFailed=autosaveWarned=false;
     layoutStatus('端末に保存済み');
@@ -4799,10 +4831,11 @@ function tryRestore(){
   let raw=null; try{ raw=localStorage.getItem('layoutSim'); }catch(e){}
   if(raw){
     try{ const data=JSON.parse(raw);
-      if(data.sheets&&data.sheets.length){
-        if(confirm(t('前回の作業データが見つかりました。復元しますか？'))){ loadProjectData(data); return; }
+      if(!data || !Array.isArray(data.sheets)) throw Error('Invalid saved project');
+      if(data.sheets.length){
+        if(confirm(t('前回の作業データが見つかりました。復元しますか？'))){ loadProjectData(data).catch(()=>{layoutRecoveryRaw=raw;alert(t('読み込みに失敗しました'));}); return; }
       }
-    }catch(e){}
+    }catch(e){layoutRecoveryRaw=raw;alert(t('読み込みに失敗しました'));}
   }
 }
 
@@ -4869,7 +4902,10 @@ function bindEvents(){
   document.getElementById('addPdf').addEventListener('change',e=>{ if(e.target.files[0]) handlePdfFile(e.target.files[0]); e.target.value=''; });
   document.getElementById('addImg').addEventListener('change',e=>{ if(e.target.files[0]) handleImageFile(e.target.files[0]); e.target.value=''; });
   document.getElementById('loadProj').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return;
-    const r=new FileReader(); r.onload=x=>{ try{ loadProjectData(JSON.parse(x.target.result)); }catch(err){ alert(t('読み込みに失敗しました')); } }; r.readAsText(f); e.target.value=''; });
+    const r=new FileReader();
+    r.onload=async x=>{ try{ await loadProjectData(JSON.parse(x.target.result)); }catch(err){ alert(t('読み込みに失敗しました')); } };
+    r.onerror=()=>alert(t('読み込みに失敗しました'));
+    r.readAsText(f); e.target.value=''; });
 
   ['pW','pD','pA'].forEach(id=>document.getElementById(id).addEventListener('change',applyProps));
   document.getElementById('pASlider').addEventListener('input',e=>setAngle(+e.target.value));
