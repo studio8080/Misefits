@@ -4267,9 +4267,9 @@ function sanitizeVerts(v){
   }
   return out.length>=3 ? out.slice(0,500) : undefined;   // 頂点数にも上限を設ける
 }
-let projectImportEpoch=0;
+let projectImportEpoch=0, projectEditRevision=0;
 async function loadProjectData(data){
-  const importEpoch=++projectImportEpoch;
+  const importEpoch=++projectImportEpoch, editRevision=projectEditRevision;
   if(!data || !Array.isArray(data.sheets) || !data.sheets.length) throw new Error('Invalid project');
   const raw = data.sheets;
   const sheets = raw.map(sanitizeSheet).filter(s=>s.image);
@@ -4295,6 +4295,7 @@ async function loadProjectData(data){
     });
     if(importEpoch!==projectImportEpoch) return;
   }
+  if(editRevision!==projectEditRevision) throw new Error('Project changed while validating import');
   flushLayout();
   cancelSheetLoad();
   if(!autosaveFailed) layoutStatus('');
@@ -4787,6 +4788,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushLayo
 window.addEventListener('pagehide',flushLayout);
 function autosave(){
   if(suppressAutosave) return;
+  ++projectEditRevision;
   historyPush();                    // 変更のたびに編集履歴も更新
   clearTimeout(saveTimer);
   if(!autosaveFailed && saveTimer===null) layoutStatus('保存待ち');
