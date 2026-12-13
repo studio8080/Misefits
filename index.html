@@ -632,7 +632,7 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
     .hbtn .ico{font-size:1.45em;margin-right:0;}
     .hbtn .lbl{display:none;}       /* アイコンのみ */
     .top-actions .hbtn:nth-child(n+3){display:none;}
-    .top-actions label.hbtn:nth-child(n+3){display:inline-flex;} /* JSON restore must remain available on phones */
+    .top-actions .hbtn.json-open{display:inline-flex;} /* JSON restore must remain available on phones */
     .top-actions{max-width:none;}
     .sidebar{position:fixed;top:58px;left:0;height:calc(100% - 58px);width:min(88vw,330px);
              transform:translateX(-100%);transition:transform .25s ease;z-index:30;
@@ -902,7 +902,8 @@ if(MF_LANG==='en') document.documentElement.lang = 'en';
   <div class="top-actions">
     <button class="btn hbtn share-file-btn" onclick="shareLayoutImage()" title="図面を画像で共有（写真・ドライブ・AirDrop など）" aria-label="図面を画像で共有"><span class="ico">📤</span><span class="lbl"> 共有</span></button>
     <button class="btn ghost hbtn" onclick="saveProject()" title="プロジェクトをJSONで保存" aria-label="プロジェクトをJSONで保存"><span class="ico">💾</span><span class="lbl"> 保存(JSON)</span></button>
-    <label class="btn ghost hbtn" style="cursor:pointer;" title="保存したJSONを読み込む" aria-label="保存したJSONを読み込む"><span class="ico">📂</span><span class="lbl"> 読込</span><input type="file" id="loadProj" accept="application/json"></label>
+    <button class="btn ghost hbtn json-open" type="button" onclick="document.getElementById('loadProj').click()" title="保存したJSONを読み込む" aria-label="保存したJSONを読み込む"><span class="ico">📂</span><span class="lbl"> 読込</span></button>
+    <input type="file" id="loadProj" accept="application/json" hidden>
     <button class="btn outline hbtn" onclick="exportPNG()" title="PNGを書き出す" aria-label="PNGを書き出す"><span class="ico text-ico"></span><span class="lbl"> PNG</span></button>
     <button class="btn outline hbtn" onclick="exportPDF()" title="PDFを書き出す" aria-label="PDFを書き出す"><span class="ico">📄</span><span class="lbl"> PDF</span></button>
     <button class="btn hbtn" onclick="printLayout()" title="印刷する" aria-label="印刷する"><span class="ico">🖨</span><span class="lbl"> 印刷</span></button>
