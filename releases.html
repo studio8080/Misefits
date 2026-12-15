@@ -191,7 +191,7 @@
   <div class="hero">
     <div class="kicker" id="historyKicker">リリースノート</div>
     <h1 id="historyTitle">MiseFitsの更新履歴</h1>
-    <p class="lead" id="historyLead">新機能の追加・改善・不具合修正をまとめています。MiseFitsはブラウザで開くだけで常に最新版が使えます（アップデート操作は不要です）。保存済みのデータは、アップデート後もそのまま引き継がれます。</p>
+    <p class="lead" id="historyLead">Web版とAndroid版の更新をまとめています。Web版に手動の更新操作は不要です。Android版はGoogle Playで更新をご確認ください。大事な図面はJSONファイルで控えを保存してください。</p>
     <p class="history-scope" id="historyScope" hidden></p>
   </div>
 
@@ -200,8 +200,8 @@
     <div class="rel" id="r2026-12-15-measurement-units">
       <div class="rel-head"><span class="rel-date">2026年12月15日</span><span class="rel-title">フィート・インチで図面を編集</span></div>
       <div class="rel-card"><ul>
-        <li><span class="tag new">NEW</span><span>「寸法の単位」でフィート・インチと平方フィートに切り替えられます。図面の保存はミリメートルのままです。</span></li>
-        <li><span class="tag imp">FIXED</span><span>不正な寸法では什器を変更せず、ブラウザ印刷にも選んだ用紙サイズを反映します。</span></li>
+        <li><span class="tag new">NEW</span><span>Web版の「寸法の単位」でフィート・インチと平方フィートに切り替えられます。図面の保存はミリメートルのままです。この切り替えはAndroid版 0.9.0にはありません。</span></li>
+        <li><span class="tag imp">FIXED</span><span>不正な寸法では什器を変更しません。Web版は印刷時に選んだ用紙サイズをブラウザに指定します。印刷画面でも用紙をご確認ください。</span></li>
       </ul></div>
     </div>
 
@@ -431,14 +431,14 @@
     "en": [
       "Release notes",
       "MiseFits release history",
-      "New features, improvements and fixes. The Web planner updates when you open it; there’s no manual update. Existing saved work carries over.",
+      "Updates for Web and Android. There is no manual update for the Web planner. Check Google Play for Android updates. Keep a JSON backup of important plans.",
       "Recent releases are shown in your language. Older releases are in Japanese.",
       "Older releases (Japanese)",
       "Open planner",
       "Guide (English)",
       "New", "Improved", "Fixed", "Notes", "Some help and Pro information remains in English. Switching display language does not translate or change your plans or labels.",
       [
-         ["Feet and inches in the planner","Switch Measurement units to feet, inches and square feet. Plans still save in millimetres.","Invalid dimensions no longer change a fixture. Browser printing now requests the selected paper size."],
+         ["Feet and inches in the planner","In the Web planner, switch Measurement units to feet, inches and square feet. Plans still save in millimetres. This switch is not available in the Android 0.9.0 release.","Invalid dimensions no longer change a fixture. The Web planner requests the selected paper size from the browser. Check the paper size in the print dialog."],
          ["Android 0.9.0 is available","{link}. Change the display language from the top bar without closing your plan. Eight languages beyond Japanese and English are available as editor previews. Some purchase and help text stays in Japanese or English.","Scale setup reads 4.5 m and 4,5 m as the same length. If a separator is ambiguous, the current scale is left unchanged.","Update on Google Play"],
          ["Ten display languages","Use Language in the Web planner header to preview Brazilian Portuguese, Korean, Simplified Chinese and Traditional Chinese. They join Japanese, English, French, Italian, Spanish and German.","Languages other than Japanese and English are previews. Some help and Pro information remains in English. Switching display language does not translate or change your plans or labels."],
          ["Pro: 3 new layouts and 9 fixtures","In Layout starters, add a bakery, florist or takeaway layout on a new sheet. Find bread racks, flower coolers and pickup shelves under Retail, florist & grocery.","See the latest changes on the start screen and in the editor sidebar."],
@@ -450,14 +450,14 @@
     "fr": [
       "Notes de version",
       "Historique de MiseFits",
-      "Nouveautés, améliorations et corrections. L’outil web se met à jour à l’ouverture. Vos plans enregistrés sont conservés.",
+      "Mises à jour des versions web et Android. Aucune mise à jour manuelle n’est nécessaire sur le web. Pour Android, consultez Google Play. Gardez une copie JSON de vos plans importants.",
       "Les nouveautés récentes sont traduites. Les anciennes notes sont en japonais.",
       "Anciennes versions (en japonais)",
       "Ouvrir l’outil",
       "Guide (en anglais)",
       "Nouveau", "Amélioré", "Corrigé", "À noter", "Certaines informations d’aide et sur Pro restent en anglais. Le changement de langue ne traduit ni ne modifie vos plans ou libellés.",
       [
-         ["Pieds et pouces dans le planificateur","Choisissez les pieds, pouces et pieds carrés dans Unités de mesure. Les plans restent enregistrés en millimètres.","Une dimension incorrecte ne modifie plus le mobilier. L’impression demande le format de papier choisi."],
+         ["Pieds et pouces dans le planificateur","Dans l’outil web, choisissez les pieds, pouces et pieds carrés dans Unités de mesure. Les plans restent enregistrés en millimètres. Cette option n’est pas disponible dans la version 0.9.0 pour Android.","Une dimension incorrecte ne modifie plus le mobilier. L’outil web transmet au navigateur le format de papier choisi. Vérifiez-le dans la boîte de dialogue d’impression."],
          ["La version Android 0.9.0 est disponible","{link}. Changez la langue depuis la barre supérieure sans fermer le plan. Huit langues, en plus du japonais et de l’anglais, sont disponibles en aperçu dans l’éditeur. Certaines informations d’achat et d’aide restent en japonais ou en anglais.","Lors du réglage de l’échelle, 4.5 m et 4,5 m représentent la même longueur. Une saisie ambiguë ne modifie pas l’échelle actuelle.","Mettre à jour sur Google Play"],
          ["Dix langues d’affichage","Dans l’en-tête de l’outil web, ouvrez Langue pour essayer le portugais du Brésil, le coréen et le chinois simplifié ou traditionnel, en plus du japonais, de l’anglais, du français, de l’italien, de l’espagnol et de l’allemand.","Les langues autres que le japonais et l’anglais sont proposées en aperçu. Certaines informations d’aide et sur Pro restent en anglais. Vos plans et libellés ne changent pas."],
          ["Pro : 3 modèles et 9 éléments en plus","Dans Modèles de plan, ajoutez une boulangerie, un fleuriste ou un commerce à emporter sur une nouvelle feuille. Les présentoirs à pain, vitrines réfrigérées pour fleurs et étagères de retrait se trouvent dans Commerce, fleurs et alimentation.","Les nouveautés sont indiquées sur l’accueil et dans le panneau latéral de l’éditeur."],
@@ -469,14 +469,14 @@
     "it": [
       "Note di rilascio",
       "Cronologia di MiseFits",
-      "Novità, miglioramenti e correzioni. L’editor web si aggiorna all’apertura. Le piante salvate vengono mantenute.",
+      "Aggiornamenti per web e Android. L’editor web non richiede aggiornamenti manuali. Per Android, controlla Google Play. Conserva un backup JSON delle planimetrie importanti.",
       "Le novità recenti sono tradotte. Le note precedenti sono in giapponese.",
       "Versioni precedenti (in giapponese)",
       "Apri l’editor",
       "Guida (in inglese)",
       "Novità", "Miglioria", "Corretto", "Nota", "Parte della guida e delle informazioni su Pro resta in inglese. Cambiare lingua non traduce né modifica piante o etichette.",
       [
-         ["Piedi e pollici nell’editor","In Unità di misura puoi scegliere piedi, pollici e piedi quadrati. Le planimetrie si salvano ancora in millimetri.","Una misura non valida non cambia più l’arredo. La stampa richiede il formato di carta selezionato."],
+         ["Piedi e pollici nell’editor","Nell’editor web, in Unità di misura puoi scegliere piedi, pollici e piedi quadrati. Le planimetrie si salvano ancora in millimetri. Questo selettore non è disponibile nella versione Android 0.9.0.","Una misura non valida non cambia più l’arredo. L’editor web chiede al browser di usare il formato di carta selezionato. Verificalo nella finestra di stampa."],
          ["Disponibile la versione Android 0.9.0","{link}. Puoi cambiare la lingua dalla barra in alto senza chiudere la pianta. Oltre al giapponese e all’inglese, nell’editor trovi otto lingue in anteprima. Parte delle informazioni su acquisti e assistenza resta in giapponese o in inglese.","Nella calibrazione della scala, 4.5 m e 4,5 m indicano la stessa lunghezza. Se il separatore è ambiguo, la scala non cambia.","Aggiorna su Google Play"],
          ["Dieci lingue per l’interfaccia","Apri Lingua nella barra in alto dell’editor web per provare portoghese brasiliano, coreano, cinese semplificato e cinese tradizionale, oltre a giapponese, inglese, francese, italiano, spagnolo e tedesco.","Le lingue diverse da giapponese e inglese sono in anteprima. Parte della guida e delle informazioni su Pro resta in inglese. Piante ed etichette non cambiano."],
          ["Pro: 3 nuovi modelli e 9 arredi","In Modelli di pianta, aggiungi un panificio, un fiorista o un locale da asporto su un foglio nuovo. In Negozio, fiori e alimentari trovi espositori per il pane, vetrine refrigerate per fiori e scaffali per il ritiro.","Controlla le novità dalla schermata iniziale e dalla barra laterale dell’editor."],
@@ -488,14 +488,14 @@
     "es": [
       "Notas de versión",
       "Historial de MiseFits",
-      "Novedades, mejoras y correcciones. El editor web se actualiza al abrirse. Tus planos guardados se conservan.",
+      "Actualizaciones para la web y Android. El editor web no requiere actualizaciones manuales. Para Android, consulta Google Play. Guarda una copia JSON de los planos importantes.",
       "Las novedades recientes están traducidas. Las versiones anteriores están en japonés.",
       "Versiones anteriores (en japonés)",
       "Abrir el editor",
       "Guía (en inglés)",
       "Nuevo", "Mejora", "Corregido", "Nota", "Parte de la ayuda y la información de Pro sigue en inglés. Cambiar el idioma no traduce ni modifica los planos ni sus rótulos.",
       [
-         ["Pies y pulgadas en el editor","En Unidades de medida puedes elegir pies, pulgadas y pies cuadrados. Los planos se siguen guardando en milímetros.","Una medida no válida ya no cambia el mobiliario. La impresión solicita el tamaño de papel elegido."],
+         ["Pies y pulgadas en el editor","En el editor web, elige pies, pulgadas y pies cuadrados en Unidades de medida. Los planos se siguen guardando en milímetros. Este selector no está disponible en Android 0.9.0.","Una medida no válida ya no cambia el mobiliario. El editor web solicita al navegador el tamaño de papel elegido. Compruébalo en el cuadro de impresión."],
          ["Disponible la versión 0.9.0 para Android","{link}. Cambia el idioma desde la barra superior sin cerrar el plano. El editor ofrece ocho idiomas en vista previa, además del japonés y el inglés. Parte de la información de compra y ayuda sigue en japonés o en inglés.","Al ajustar la escala, 4.5 m y 4,5 m equivalen a la misma longitud. Si el separador es ambiguo, se conserva la escala actual.","Actualizar en Google Play"],
          ["Diez idiomas de interfaz","Abre Idioma en la barra superior del editor web para probar portugués de Brasil, coreano, chino simplificado y chino tradicional, además de japonés, inglés, francés, italiano, español y alemán.","Salvo japonés e inglés, los idiomas están en vista previa. Parte de la ayuda y la información de Pro sigue en inglés. Los planos y rótulos no cambian."],
          ["Pro: 3 planos y 9 elementos nuevos","Desde Plantillas de plano, añade una panadería, una floristería o un local de comida para llevar en una hoja nueva. En Tiendas, flores y alimentación están los expositores de pan, las vitrinas de flores y los estantes de recogida.","Consulta las novedades en el inicio y en el panel lateral del editor."],
@@ -507,14 +507,14 @@
     "de": [
       "Versionshinweise",
       "Versionsverlauf von MiseFits",
-      "Neuerungen, Verbesserungen und Korrekturen. Der Webplaner aktualisiert sich beim Öffnen. Vorhandene Pläne bleiben erhalten.",
+      "Updates für Web und Android. Der Webplaner braucht kein manuelles Update. Updates für Android finden Sie bei Google Play. Sichern Sie wichtige Pläne als JSON-Datei.",
       "Aktuelle Änderungen sind übersetzt. Ältere Einträge stehen auf Japanisch.",
       "Ältere Versionen (Japanisch)",
       "Planer öffnen",
       "Anleitung (Englisch)",
       "Neu", "Verbessert", "Behoben", "Hinweis", "Einige Hilfe- und Pro-Informationen bleiben auf Englisch. Die Sprachwahl übersetzt oder ändert keine Pläne oder Beschriftungen.",
       [
-         ["Fuß und Zoll im Planer","Wähle Fuß, Zoll und Quadratfuß unter Maßeinheiten. Die Pläne werden weiter in Millimetern gespeichert.","Ungültige Maße ändern keine Einrichtung mehr. Der Browser fordert beim Drucken das gewählte Papierformat an."],
+         ["Fuß und Zoll im Planer","Wählen Sie im Webplaner unter Maßeinheiten Fuß, Zoll und Quadratfuß. Die Pläne werden weiter in Millimetern gespeichert. Diese Auswahl ist in der Android-Version 0.9.0 nicht verfügbar.","Ungültige Maße ändern keine Einrichtung mehr. Der Webplaner übergibt dem Browser das gewählte Papierformat. Prüfen Sie das Format im Druckdialog."],
          ["Android-Version 0.9.0 verfügbar","{link}. Wechseln Sie die Anzeigesprache in der oberen Leiste, ohne den Plan zu schließen. Zusätzlich zu Japanisch und Englisch gibt es acht Sprachen als Vorschau im Editor. Einige Kauf- und Hilfetexte bleiben auf Japanisch oder Englisch.","Beim Einstellen des Maßstabs stehen 4.5 m und 4,5 m für dieselbe Länge. Bei einem mehrdeutigen Trennzeichen bleibt der Maßstab unverändert.","Bei Google Play aktualisieren"],
          ["Zehn Anzeigesprachen","Wählen Sie im Webplaner oben „Sprache“, um brasilianisches Portugiesisch, Koreanisch sowie vereinfachtes oder traditionelles Chinesisch zu testen. Japanisch, Englisch, Französisch, Italienisch, Spanisch und Deutsch sind ebenfalls verfügbar.","Außer Japanisch und Englisch sind alle Sprachen Vorschauen. Einige Hilfe- und Pro-Informationen bleiben auf Englisch. Pläne und Beschriftungen bleiben unverändert."],
          ["Pro: 3 neue Pläne und 9 Elemente","Fügen Sie über „Grundrissvorlagen“ eine Bäckerei, einen Blumenladen oder einen Imbiss auf einer neuen Seite hinzu. Im Bereich „Einzelhandel, Blumen und Lebensmittel“ finden Sie Brotregale, Blumenkühlvitrinen und Abholregale.","Neuerungen stehen auf der Startseite und in der Seitenleiste des Planers."],
@@ -526,14 +526,14 @@
     "pt-BR": [
       "Notas de versão",
       "Histórico do MiseFits",
-      "Novidades, melhorias e correções. O editor web é atualizado ao abrir. Suas plantas salvas são mantidas.",
+      "Atualizações para web e Android. O editor web não exige atualização manual. No Android, confira as atualizações no Google Play. Guarde uma cópia em JSON das plantas importantes.",
       "As mudanças recentes estão traduzidas. As anteriores estão em japonês.",
       "Versões anteriores (em japonês)",
       "Abrir editor",
       "Guia (em inglês)",
       "Novo", "Melhoria", "Corrigido", "Nota", "Parte da ajuda e das informações sobre o Pro continua em inglês. Mudar o idioma não traduz nem altera plantas ou rótulos.",
       [
-         ["Pés e polegadas no editor","Escolha pés, polegadas e pés quadrados em Unidades de medida. As plantas continuam sendo salvas em milímetros.","Medidas inválidas não alteram mais o mobiliário. A impressão solicita o papel selecionado."],
+         ["Pés e polegadas no editor","No editor web, escolha pés, polegadas e pés quadrados em Unidades de medida. As plantas continuam sendo salvas em milímetros. O seletor não está disponível na versão 0.9.0 para Android.","Medidas inválidas não alteram mais o mobiliário. O editor web solicita ao navegador o tamanho de papel selecionado. Confira o tamanho na janela de impressão."],
          ["Versão 0.9.0 disponível no Android","{link}. Troque o idioma na barra superior sem fechar a planta. Além de japonês e inglês, o editor oferece oito idiomas em prévia. Parte da ajuda e das informações de compra continua em japonês ou inglês.","Ao definir a escala, 4.5 m e 4,5 m representam a mesma medida. Se o separador for ambíguo, a escala atual é mantida.","Atualizar no Google Play"],
          ["Dez idiomas de exibição","Abra Idioma na barra superior do editor web para testar português do Brasil, coreano e chinês simplificado ou tradicional, além de japonês, inglês, francês, italiano, espanhol e alemão.","Os demais idiomas, além do japonês e do inglês, estão em prévia. Parte da ajuda e das informações sobre o Pro continua em inglês. Plantas e rótulos não mudam."],
          ["Pro: 3 novos layouts e 9 itens","Em Modelos de layout, adicione uma padaria, floricultura ou loja de comida para viagem em uma nova folha. Em Varejo, flores e alimentos há expositores de pão, vitrines refrigeradas para flores e prateleiras de retirada.","Veja as novidades na tela inicial e na barra lateral do editor."],
@@ -545,14 +545,14 @@
     "ko": [
       "출시 노트",
       "MiseFits 업데이트 기록",
-      "새 기능, 개선 및 수정 사항입니다. 웹 편집기는 열 때 자동으로 업데이트되며 저장된 도면은 그대로 유지됩니다.",
+      "웹과 Android의 업데이트를 안내합니다. 웹 편집기는 수동 업데이트가 필요하지 않습니다. Android 업데이트는 Google Play에서 확인하세요. 중요한 도면은 JSON 파일로 백업하세요.",
       "최신 변경 내용은 선택한 언어로, 이전 기록은 일본어로 표시됩니다.",
       "이전 버전 기록(일본어)",
       "편집기 열기",
       "사용 안내(영어)",
       "새 기능", "개선", "수정", "안내", "도움말과 Pro 안내 일부는 영어로 표시됩니다. 표시 언어를 바꿔도 도면과 입력한 라벨이 번역되거나 달라지지 않습니다.",
       [
-         ["도면 편집에서 피트와 인치 지원","측정 단위에서 피트, 인치, 제곱피트로 바꿀 수 있습니다. 도면은 계속 밀리미터로 저장됩니다.","잘못된 치수는 집기를 변경하지 않습니다. 브라우저 인쇄가 선택한 용지 크기를 요청합니다."],
+         ["도면 편집에서 피트와 인치 지원","웹 편집기의 측정 단위에서 피트, 인치, 제곱피트로 바꿀 수 있습니다. 도면은 계속 밀리미터로 저장됩니다. Android 0.9.0에서는 이 단위 전환을 사용할 수 없습니다.","잘못된 치수는 집기를 변경하지 않습니다. 웹 편집기는 브라우저에 선택한 용지 크기를 전달합니다. 인쇄 창에서도 용지 크기를 확인하세요."],
          ["Android 0.9.0 출시","{link}할 수 있습니다. 도면을 닫지 않고 상단에서 표시 언어를 바꿀 수 있습니다. 일본어와 영어 외 8개 언어는 편집기 미리보기입니다. 구매 및 도움말 일부는 일본어 또는 영어로 표시됩니다.","축척을 설정할 때 4.5 m와 4,5 m를 같은 길이로 처리합니다. 구분 기호가 모호하면 현재 축척을 유지합니다.","Google Play에서 업데이트"],
          ["표시 언어 10개 지원","웹 편집기 상단의 언어 메뉴에서 브라질 포르투갈어, 한국어, 중국어 간체와 번체를 미리 사용해 보세요. 일본어, 영어, 프랑스어, 이탈리아어, 스페인어, 독일어도 선택할 수 있습니다.","일본어와 영어 이외 언어는 미리보기입니다. 도움말과 Pro 안내 일부는 영어로 표시되며 도면과 라벨은 바뀌지 않습니다."],
          ["새 Pro 배치도 3종과 집기 9종","배치 템플릿으로 빵집, 꽃집, 포장 전문점 도면을 새 시트에 만들 수 있습니다. 빵 진열대, 꽃 냉장고, 주문 수령대는 소매점·꽃집·식료품 분류에 있습니다.","시작 화면과 편집기 사이드바에서 최신 변경 사항을 볼 수 있습니다."],
@@ -564,14 +564,14 @@
     "zh-Hans": [
       "版本说明",
       "MiseFits 更新记录",
-      "了解新增功能、改进和修复。打开网页编辑器即使用最新版，无需手动更新，已保存的图纸会保留。",
+      "查看网页版和 Android 版的更新。网页编辑器无需手动更新。Android 版的更新请在 Google Play 查看。请将重要图纸备份为 JSON 文件。",
       "近期更新已翻译，更早的记录为日文。",
       "早期版本（日文）",
       "打开编辑器",
       "指南（英文）",
       "新增", "改进", "修复", "说明", "部分帮助和 Pro 说明仍为英文。切换语言不会翻译或改动图纸及已输入的标签。",
       [
-         ["图纸编辑支持英尺和英寸","在度量单位中切换英尺、英寸和平方英尺。图纸仍以毫米保存。","无效尺寸不再改变设施尺寸。浏览器打印时会请求所选纸张尺寸。"],
+         ["图纸编辑支持英尺和英寸","在网页编辑器的度量单位中，可切换为英尺、英寸和平方英尺。图纸仍以毫米保存。Android 0.9.0 版没有此切换选项。","无效尺寸不会修改设施尺寸。打印时，网页编辑器会将所选纸张大小传给浏览器。请在打印窗口确认纸张大小。"],
          ["Android 版 0.9.0 已发布","可在{link}。无需关闭图纸，即可在顶部切换界面语言。除日语和英语外，编辑器还提供 8 种预览语言。部分购买和帮助内容仍以日语或英语显示。","设置比例时，4.5 m 和 4,5 m 表示相同的长度。如果无法判断分隔符的用途，当前比例保持不变。","Google Play 更新"],
          ["支持 10 种界面语言","在网页编辑器顶部打开语言菜单，试用巴西葡萄牙语、韩语、简体中文和繁体中文，此外也可使用日语、英语、法语、意大利语、西班牙语、德语。","除日语和英语外，其余语言为预览。部分帮助和 Pro 说明仍为英文，图纸和标签不变。"],
          ["新增 3 款 Pro 布局和 9 种设施","从布局模板在新页面创建面包店、花店或外带店布局。在零售、花卉和食品分类中查找面包展架、鲜花冷藏柜和取餐架。","开始页面和编辑器侧栏会显示最新更新。"],
@@ -583,14 +583,14 @@
     "zh-Hant": [
       "版本說明",
       "MiseFits 更新紀錄",
-      "查看新功能、改進和修正。開啟網頁版編輯器即使用最新版，無需手動更新，已儲存的圖面會保留。",
+      "查看網頁版和 Android 版的更新。網頁版編輯器不需手動更新。Android 版的更新請到 Google Play 查看。請將重要圖面另存成 JSON 檔案備份。",
       "近期更新已翻譯，較早的紀錄為日文。",
       "較早版本（日文）",
       "開啟編輯器",
       "指南（英文）",
       "新增", "改進", "修正", "說明", "部分說明和 Pro 資訊仍為英文。切換語言不會翻譯或更改圖面及已輸入的標籤。",
       [
-         ["圖面編輯支援英呎與英吋","在度量單位中切換英呎、英吋和平方英呎。圖面仍以毫米儲存。","無效的尺寸不再改動設備。瀏覽器列印會要求使用選定的紙張尺寸。"],
+         ["圖面編輯支援英呎與英吋","在網頁版編輯器的度量單位中，可切換為英呎、英吋和平方英呎。圖面仍以毫米儲存。Android 0.9.0 版沒有這個切換選項。","無效的尺寸不會改動設備。列印時，網頁版編輯器會把選定的紙張大小傳給瀏覽器。請在列印視窗再確認紙張大小。"],
          ["Android 版 0.9.0 已推出","可在{link}。不必關閉圖面，即可在畫面上方切換顯示語言。除了日文和英文，編輯器另提供 8 種語言的預覽。部分購買與說明內容仍會以日文或英文顯示。","設定比例尺時，4.5 m 與 4,5 m 代表相同的長度。如果無法判斷分隔符號的用途，會保留目前的比例尺。","Google Play 更新"],
          ["支援 10 種介面語言","從網頁版編輯器頂端的語言選單，試用巴西葡萄牙語、韓語、簡體中文與繁體中文，也可選擇日語、英語、法語、義大利語、西班牙語、德語。","除日語與英語外，其他語言皆為預覽。部分說明和 Pro 資訊仍為英文，圖面與標籤不受影響。"],
          ["新增 3 款 Pro 配置與 9 種設備","從配置範本在新頁面建立麵包店、花店或外帶店配置。請在零售、花卉與食品分類查找麵包展示架、鮮花冷藏櫃和取餐架。","開始畫面和編輯器側欄會顯示最新更新。"],
