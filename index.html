@@ -1121,7 +1121,7 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
         <span><i style="background:#f0900f"></i>900mm未満</span>
         <span><i style="background:#1f8f7d"></i>900mm以上</span>
       </div>
-      <div class="muted" style="margin-top:7px;">2点をクリック（タップ）すると実寸の距離を表示します。<b>計測モード中に線をクリックすると、その1本だけ削除</b>できます。計測線は保存・出力には含まれません。</div>
+      <div class="muted" style="margin-top:7px;">2点をクリック（タップ）すると実寸の距離を表示します。<b>計測モード中に線をクリックすると、その1本だけ削除</b>できます。計測線はJSONに保存され、A/B比較と相談用PDFに表示されます。通常のPNG・PDF・印刷には含まれません。配置を変えたら、必要な幅を測り直してください。</div>
     </div>
 
     <!-- Pro: 面積トレース -->
@@ -1668,7 +1668,7 @@ const I18N_EN = {
 "900mm以上": "900 mm or more",
 "2点をクリック（タップ）すると実寸の距離を表示します。": "Click (tap) two points to show the real distance. ",
 "計測モード中に線をクリックすると、その1本だけ削除": "In measure mode, click a line to delete just that line",
-"できます。計測線は保存・出力には含まれません。": ". Measurement lines are not saved or exported.",
+"できます。計測線はJSONに保存され、A/B比較と相談用PDFに表示されます。通常のPNG・PDF・印刷には含まれません。配置を変えたら、必要な幅を測り直してください。": ". Measurement lines are saved in JSON and shown in A/B comparison and its consultation PDF, but not in standard PNG or PDF exports or prints. Measure the affected widths again after changing the layout.",
 "面積トレース": "Area trace",
 "✎ 輪郭をなぞる": "✎ Trace an outline",
 "確定": "Done",
@@ -2265,7 +2265,7 @@ const I18N_PREVIEW = {
   "900mm以上": ["900 mm ou plus","almeno 900 mm","900 mm o más","ab 900 mm","900 mm ou mais","900 mm 이상","900 mm 及以上","900 mm 以上"],
   "2点をクリック（タップ）すると実寸の距離を表示します。": ["Touchez deux points pour afficher la distance réelle. ","Tocca due punti per vedere la distanza reale. ","Toca dos puntos para ver la distancia real. ","Tippen Sie auf zwei Punkte, um den tatsächlichen Abstand zu sehen. ","Clique ou toque em dois pontos para ver a distância real. ","두 점을 클릭하거나 탭하면 실제 거리가 표시됩니다. ","点击两点即可查看实际距离。 ","點選兩點即可查看實際距離。 "],
   "計測モード中に線をクリックすると、その1本だけ削除": ["En mode mesure, cliquez sur un trait pour le supprimer","In modalità misura, tocca una linea per eliminarla","En modo de medición, toca una línea para borrar solo esa línea","Tippen Sie im Messmodus auf eine Linie, um nur diese zu löschen","No modo de medição, clique em uma linha para excluir só essa linha","측정 모드에서 선을 클릭하면 해당 선만 삭제됩니다","在测量模式下，点击一条线即可单独删除该线","在量測模式下，點選一條線即可單獨刪除該線"],
-  "できます。計測線は保存・出力には含まれません。": [". Les mesures ne figurent pas sur les sorties PNG et PDF ordinaires.",". Le misure non compaiono nelle esportazioni PNG e PDF standard.",". Las líneas de medida no aparecen en los archivos PNG y PDF normales.",". Im normalen PNG- oder PDF-Export fehlen die Maßlinien.",". As linhas de medição não aparecem nas exportações comuns em PNG/PDF.",". 일반 PNG/PDF 내보내기에는 측정선이 포함되지 않습니다.","。常规 PNG/PDF 导出不含测量线。","。一般 PNG/PDF 匯出不含量測線。"],
+  "できます。計測線はJSONに保存され、A/B比較と相談用PDFに表示されます。通常のPNG・PDF・印刷には含まれません。配置を変えたら、必要な幅を測り直してください。": [". Les lignes de mesure sont enregistrées dans le JSON et figurent dans la comparaison A/B et son PDF de consultation, mais pas dans les exports PNG ou PDF standard ni à l’impression. Après avoir modifié le plan, mesurez de nouveau les largeurs concernées.",". Le linee di misura vengono salvate nel JSON e mostrate nel confronto A/B e nel relativo PDF di consultazione, ma non nelle normali esportazioni PNG o PDF né nella stampa. Dopo aver modificato la disposizione, misura di nuovo le larghezze interessate.",". Las líneas de medida se guardan en el JSON y se ven en la comparación A/B y su PDF de consulta, pero no en las exportaciones PNG o PDF normales ni en la impresión. Si cambias la distribución, vuelve a medir las anchuras afectadas.",". Maßlinien werden in der JSON-Datei gespeichert und erscheinen im A/B-Vergleich und in dessen Beratungs-PDF, nicht aber im normalen PNG- oder PDF-Export oder beim Drucken. Messen Sie nach Änderungen am Layout die betroffenen Abstände erneut.",". As linhas de medição são salvas no JSON e aparecem na comparação A/B e no PDF de consulta, mas não nas exportações PNG ou PDF comuns nem na impressão. Após alterar a disposição, meça novamente as larguras afetadas.",". 측정선은 JSON에 저장되며 A/B 비교와 상담용 PDF에 표시됩니다. 일반 PNG·PDF 내보내기나 인쇄에는 포함되지 않습니다. 배치를 바꾼 뒤에는 변경된 곳의 폭을 다시 측정하세요.","。测量线会保存到 JSON，并显示在 A/B 对比及其咨询用 PDF 中。常规 PNG、PDF 导出和打印不包括测量线。调整布局后，请重新测量受影响的宽度。","。量測線會儲存在 JSON，並顯示於 A/B 比較及其諮詢用 PDF，但不會出現在一般 PNG、PDF 匯出或列印中。變更配置後，請重新量測受影響的寬度。"],
   "面積トレース": ["Tracé de surface","Traccia area","Delimitar superficie","Fläche umreißen","Traçar área","면적 그리기","勾勒区域","描繪區域"],
   "✎ 輪郭をなぞる": ["✎ Tracer un contour","✎ Traccia contorno","✎ Trazar contorno","✎ Umriss zeichnen","✎ Traçar contorno","✎ 윤곽선 그리기","✎ 勾勒轮廓","✎ 描繪輪廓"],
   "確定": ["Terminer","Fine","Listo","Fertig","Concluir","완료","完成","完成"],
