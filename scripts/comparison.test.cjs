@@ -27,3 +27,19 @@ test('pairs require both variants from the same drawing',()=>{
 test('measurement import only accepts finite numeric endpoints',()=>{
   const ctx=harness();assert.equal(ctx.sanitizeMeasures([{x1:0,y1:0,x2:90,y2:0},{x1:0,y1:0,x2:'90',y2:0},{x1:0,y1:0,x2:Infinity,y2:0}]).length,1);
 });
+
+test('measurement help distinguishes JSON and A/B output from ordinary exports in every UI language',()=>{
+  const old='できます。計測線は保存・出力には含まれません。';
+  assert.equal(html.includes(old),false);
+  const side=html.slice(html.indexOf('id="measBtnSide"'),html.indexOf('<!-- Pro: 面積トレース -->'));
+  const copy=side.match(/<\/b>(できます。計測線は[^<]+)<\/div>/u)?.[1];
+  assert.ok(copy);
+  assert.match(copy,/JSON.*A\/B比較と相談用PDF.*通常のPNG・PDF・印刷には含まれません.*測り直してください/u);
+  const escaped=JSON.stringify(copy);
+  const lines=html.split(/\r?\n/).map(s=>s.trim()).filter(s=>s.startsWith(escaped+': '));
+  assert.equal(lines.length,2);
+  const values=lines.map(line=>JSON.parse(line.slice(escaped.length+2).replace(/,$/,'')));
+  assert.match(values[0],/saved in JSON.*A\/B comparison.*not in standard PNG or PDF exports or prints.*Measure the affected widths again/);
+  assert.equal(values[1].length,8);
+  for(const text of values[1])assert.match(text,/JSON.*A\/B.*PNG.*PDF/);
+});
