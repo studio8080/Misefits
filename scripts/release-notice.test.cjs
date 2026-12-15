@@ -118,6 +118,7 @@ test('both home languages and the English landing page match the newest Web hist
     assert.equal(elements.releaseNoticeDetails.href, elements.releaseLatest.href);
     assert.ok(elements.releaseNoticeLabel.textContent.includes(elements.releaseLatestDate.textContent));
     assert.ok(elements.releaseLatestTitle.textContent);
+    assert.ok(elements.releaseNoticeLabel.textContent.includes(elements.releaseLatestTitle.textContent));
     assert.ok(id.startsWith('r' + elements.releaseLatestDate.dateTime));
   }
   assert.equal(ja.releaseLatestTitle.textContent, title);

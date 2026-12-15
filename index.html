@@ -5439,11 +5439,13 @@ function bindEvents(){
     year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
   });
   document.getElementById('releaseLatestLabel').textContent = label;
-  document.getElementById('releaseLatestTitle').textContent = en ? release.title.en : release.title.ja;
+  const releaseTitle = en ? release.title.en : release.title.ja;
+  document.getElementById('releaseLatestTitle').textContent = releaseTitle;
   document.getElementById('releaseLatestLink').textContent = en ? 'Notes (Japanese)' : '更新履歴を見る';
   latest.href = release.history;
   latest.hidden = false;
   document.getElementById('releaseNoticeLabel').textContent = label + ' · ' + date.textContent;
+  document.getElementById('releaseNoticeLabel').textContent += ' · ' + releaseTitle;
   document.getElementById('releaseNoticeText').textContent = en ? release.en : release.ja;
   details.textContent = en ? 'Release notes (Japanese)' : '更新履歴を見る';
   details.href = release.history;
