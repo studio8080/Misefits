@@ -10,8 +10,9 @@ const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m 
 const links = [...html.matchAll(/<a\b[^>]*href="\.\.\/\?lang=en"[^>]*>/g)].map(m => m[0]);
 const placements = ['header', 'hero', 'free_plan', 'related', 'cta', 'footer'];
 function harness(options = {}) {
-  const scripts = [], storage = {}, win = {...options.window};
+  const scripts = [], storage = options.noConsent ? {} : {'misefitsAnalyticsConsent:v1':'granted'}, win = {addEventListener(){},...options.window};
   const ctx = vm.createContext({window:win, navigator:options.navigator || {},
+    location:{origin:'https://misefits.kokokikaku.com',pathname:'/en/'},
     localStorage:{getItem:key => {if(options.storageError) throw Error('denied'); return storage[key] || null;}},
     Intl:{DateTimeFormat:() => ({resolvedOptions:() => ({timeZone:options.timeZone || 'Asia/Tokyo'})})},
     document:{createElement:() => ({}), head:{appendChild:s => scripts.push(s)}}});
@@ -46,18 +47,18 @@ test('repeated script initialization never installs duplicate click listeners', 
   for (let i=0; i<6; i++) h.click(i);
   assert.equal(h.events().length, 6);
   // This feature uses one existing inline handler per anchor, no added delegation.
-  assert.ok(!script.includes('addEventListener'));
+  assert.doesNotMatch(script,/addEventListener\(['"]click/);
 });
 for (const [name, options] of [
   ['DNT', {navigator:{doNotTrack:'1'}}], ['window DNT', {window:{doNotTrack:'1'}}],
-  ['GPC', {navigator:{globalPrivacyControl:true}}], ['European time zone', {timeZone:'Europe/London'}],
+  ['GPC', {navigator:{globalPrivacyControl:true}}], ['no consent in a European time zone', {timeZone:'Europe/London',noConsent:true}],
   ['GA disable', {window:{'ga-disable-G-W0Y7GMPVRK':true}}], ['storage denial', {storageError:true}]
 ]) test(name + ' blocks all six app events, even when gtag exists', () => {
   const h = harness(options), calls = [];
   h.win.gtag = (...args) => calls.push(args);
   for(let i=0; i<6; i++) assert.doesNotThrow(() => h.click(i));
   assert.equal(calls.length, 0);
-  if (['DNT','window DNT','GPC','European time zone'].includes(name)) assert.equal(h.scripts.length, 0);
+  if (['DNT','window DNT','GPC','no consent in a European time zone'].includes(name)) assert.equal(h.scripts.length, 0);
 });
 test('opt-out after initialization blocks all links and opting back in resumes existing handler', () => {
   const h = harness(); h.storage.misefitsAnalyticsOptOut = '1';

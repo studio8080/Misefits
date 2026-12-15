@@ -9,7 +9,7 @@ const addFixture = html.slice(html.indexOf('function addFixture(key, pos){'), ht
 
 function harness(options = {}) {
   const events = [], objects = [], saved = [];
-  const storage = {};
+  const storage = options.noConsent ? {} : {'misefitsAnalyticsConsent:v1':'granted'};
   const ctx = {
     sheetLoading: !!options.loading, historyLock: !!options.restoring,
     window: {gtag: (...args) => events.push(args), ...options.window},
@@ -74,7 +74,7 @@ test('a failed canvas add cannot count as a successful placement', () => {
 for (const [name, options] of [
   ['DNT', {navigator: {doNotTrack: '1'}}], ['window DNT', {window: {doNotTrack: '1'}}],
   ['GPC', {navigator: {globalPrivacyControl: true}}], ['opt-out access denied', {storageDenied: true}],
-  ['Europe rule', {zone: 'Europe/Paris'}], ['GA disabled', {window: {'ga-disable-G-W0Y7GMPVRK': true}}],
+  ['no consent', {noConsent:true}], ['GA disabled', {window: {'ga-disable-G-W0Y7GMPVRK': true}}],
   ['no analytics', {window: {gtag: undefined}}],
 ]) test(name + ' suppresses the metric without interrupting layout work', () => {
   const h = harness(options); assert.doesNotThrow(() => h.add());

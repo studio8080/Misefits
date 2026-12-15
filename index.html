@@ -74,18 +74,34 @@
 (function(){
   var GA_ID = 'G-W0Y7GMPVRK';   /* MiseFits プロパティの測定ID */
   if(!GA_ID) return;
-  try{ if(localStorage.getItem('misefitsAnalyticsOptOut')==='1'){ window['ga-disable-'+GA_ID]=true; return; } }catch(e){}
+  try{
+    if(localStorage.getItem('misefitsAnalyticsConsent:v1')!=='granted' || localStorage.getItem('misefitsAnalyticsOptOut')==='1'){
+      window['ga-disable-'+GA_ID]=true; return;
+    }
+  }catch(e){ return; }
   if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true) return;
-  try{ if(String(Intl.DateTimeFormat().resolvedOptions().timeZone).indexOf('Europe/')===0) return; }catch(e){}   /* EU/UK の同意バナー導入までは送らない */
   window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){window.dataLayer.push(arguments);};
+  window.gtag=function(){
+    try{
+      if(window['ga-disable-'+GA_ID] || navigator.doNotTrack==='1' || window.doNotTrack==='1' || navigator.globalPrivacyControl===true || localStorage.getItem('misefitsAnalyticsConsent:v1')!=='granted' || localStorage.getItem('misefitsAnalyticsOptOut')==='1') return;
+      window.dataLayer.push(arguments);
+    }catch(_){}
+  };
+  function disableAnalytics(){ window['ga-disable-'+GA_ID]=true; }
+  window.addEventListener('mise-analytics-disabled',disableAnalytics);
+  window.addEventListener('storage',function(event){
+    if(event.key!==null && event.key!=='misefitsAnalyticsConsent:v1' && event.key!=='misefitsAnalyticsOptOut') return;
+    try{
+      if(localStorage.getItem('misefitsAnalyticsConsent:v1')!=='granted' || localStorage.getItem('misefitsAnalyticsOptOut')==='1') disableAnalytics();
+    }catch(_){ disableAnalytics(); }
+  });
   window.gtag('js', new Date());
-  window.gtag('config', GA_ID, {anonymize_ip:true});
+  window.gtag('config', GA_ID, {anonymize_ip:true, allow_google_signals:false, allow_ad_personalization_signals:false, page_location:location.origin+location.pathname, page_referrer:''});
   var s=document.createElement('script');
   s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);
   document.head.appendChild(s);
 })();
-/* GA4のイベント送信ヘルパー。解析が無効（ID未設定・オプトアウト・DNT）のときは何もしない。 */
+/* GA4のイベント送信ヘルパー。解析が無効（未同意・オプトアウト・DNTなど）のときは何もしない。 */
 function trackEvent(name, params){
   try{ if(typeof window.gtag==='function') window.gtag('event', name, params||{}); }catch(e){}
 }
@@ -94,9 +110,8 @@ var layoutStartedTracked = false;
 function trackLayoutStarted(){
   try{
     if(layoutStartedTracked || window['ga-disable-G-W0Y7GMPVRK'] === true) return;
-    if(localStorage.getItem('misefitsAnalyticsOptOut')==='1') return;
+    if(localStorage.getItem('misefitsAnalyticsConsent:v1')!=='granted' || localStorage.getItem('misefitsAnalyticsOptOut')==='1') return;
     if(navigator.doNotTrack==='1' || window.doNotTrack==='1' || navigator.globalPrivacyControl===true) return;
-    if(String(Intl.DateTimeFormat().resolvedOptions().timeZone).indexOf('Europe/')===0) return;
     if(typeof window.gtag!=='function') return;
     window.gtag('event', 'layout_started', {
       action: 'fixture_added',
@@ -6232,7 +6247,7 @@ function bindEvents(){
   function event(name){
     if(play || window.ReactNativeWebView || navigator.doNotTrack==='1' || window.doNotTrack==='1' || navigator.globalPrivacyControl===true)return;
     try{
-      if(localStorage.getItem('misefitsAnalyticsOptOut')==='1')return;
+      if(localStorage.getItem('misefitsAnalyticsConsent:v1')!=='granted' || localStorage.getItem('misefitsAnalyticsOptOut')==='1')return;
       trackEvent(name,{feature,location:source,language:MF_LANG});
     }catch(_){}
   }
