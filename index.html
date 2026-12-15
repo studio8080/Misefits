@@ -2774,6 +2774,8 @@ const I18N_PREVIEW = {
   "¥1,480": ["%PRICE%","%PRICE%","%PRICE%","%PRICE%"]
 };
 const I18N_OTHER_LABELS = {
+  "Web: safer saving and clearer units": ["Web : sauvegarde plus sûre et unités plus claires","Web: salvataggio più sicuro e unità più chiare","Web: guardado más seguro y unidades más claras","Web: sichereres Speichern und klarere Maßeinheiten","Web: salvamento mais seguro e unidades mais claras","웹: 저장 보호 및 측정 단위 표시 개선","网页版：保护图纸并明确尺寸单位","網頁版：保護圖面並清楚標示尺寸單位"],
+  "Skipping restore keeps your previous plan. Dimension fields and grid spacing now show the units you chose.": ["Si vous ignorez la restauration, le plan précédent est conservé. Les champs de dimensions et le pas de la grille affichent les unités choisies.","Se salti il ripristino, la pianta precedente resta salvata. I campi delle dimensioni e il passo della griglia mostrano le unità scelte.","Si omites la restauración, se conserva el plano anterior. Los campos de dimensiones y el espaciado de la cuadrícula muestran las unidades elegidas.","Wenn du die Wiederherstellung überspringst, bleibt der vorige Plan erhalten. Maßfelder und Rasterabstand zeigen die gewählten Einheiten.","Ao pular a restauração, a planta anterior é mantida. Os campos de dimensões e o espaçamento da grade mostram as unidades escolhidas.","복원을 건너뛰어도 이전 도면은 유지됩니다. 치수 입력란과 격자 간격에 선택한 단위가 표시됩니다.","跳过恢复时，之前的图纸会保留。尺寸输入框和网格间距会显示所选单位。","略過還原時，先前的圖面會保留。尺寸輸入欄和格線間距會顯示選定的單位。"],
   "Selected area": ["Zone sélectionnée","Area selezionata","Superficie seleccionada","Ausgewählte Fläche","Área selecionada","선택한 영역","所选区域","所選區域"],
   "Total 48 m²": ["Total : 48 m²","Totale: 48 m²","Total: 48 m²","Gesamt: 48 m²","Total: 48 m²","총 48 m²","总计 48 m²","總計 48 m²"],
   "Place furniture on a floor plan.": ["Disposer le mobilier sur un plan.","Posiziona gli arredi sulla pianta.","Coloca los muebles en un plano.","Möbel im Grundriss platzieren.","Posicione os móveis na planta.","평면도에 가구를 배치하세요.","在平面图上摆放家具。","在平面圖上擺放家具。"],
@@ -6593,12 +6595,12 @@ function bindEvents(){
 (() => {
   // Latest major Web release: replace this single record and ensure the linked history entry exists.
   const release = {
-    version: '2026-12-15-measurement-units',
-    history: 'releases.html#r2026-12-15-measurement-units',
+    version: '2026-12-15-save-and-unit-labels',
+    history: 'releases.html#r2026-12-15-save-and-unit-labels',
     date: '2026-12-15',
-    title: { ja: 'フィート・インチで図面を編集', en: 'Feet and inches in the planner' },
-    ja: '「寸法の単位」でフィート・インチと平方フィートに切り替えられます。図面の保存はミリメートルのままです。',
-    en: 'Switch Measurement units to feet, inches and square feet. Plans still save in millimetres.'
+    title: { ja: 'Web版：図面の保存と寸法の表示を改善', en: 'Web: safer saving and clearer units' },
+    ja: '復元を見送っても前回の図面は残ります。寸法欄とグリッド間隔は選んだ単位で表示します。',
+    en: 'Skipping restore keeps your previous plan. Dimension fields and grid spacing now show the units you chose.'
   };
   if (!/^https?:$/.test(location.protocol) || window.MiseFitsNative?.isApp) return;
   const key = 'misefits-web:seen-release:' + release.version;
@@ -6635,7 +6637,7 @@ function bindEvents(){
     latest.hidden = false;
     document.getElementById('releaseNoticeLabel').textContent = label + ' · ' + date.textContent;
     document.getElementById('releaseNoticeLabel').textContent += ' · ' + releaseTitle;
-    document.getElementById('releaseNoticeText').textContent = en ? local(release.en) + ' ' + (displayLanguage==='en'?"Some help and Pro information remains in English. Switching display language does not translate or change your plans or labels.":local('Editor preview scope')) : release.ja;
+    document.getElementById('releaseNoticeText').textContent = en ? local(release.en) : release.ja;
     details.textContent = historyLabel;
     details.href = historyHref;
     dismiss.textContent = en ? local('Dismiss') : '閉じる';
