@@ -794,6 +794,8 @@ document.documentElement.lang=MF_UI_LANG;
   #layoutSave{font-size:11px}
   #drawingBar:has(.failed) .work-status{display:none}
   #layoutSave.failed{margin-right:auto}
+  #drawingBar:has(#layoutReplace:not([hidden])){flex-wrap:wrap}
+  #drawingBar:has(#layoutReplace:not([hidden])) #layoutSave{flex:1 0 100%;white-space:normal}
 }
 .starters{margin:12px 14px;border-radius:10px;background:#f3f8ff;color:var(--accent2);font-size:13px}
 .starters summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-weight:700;cursor:pointer;list-style:none}
@@ -1248,6 +1250,7 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
       <div class="work-status" id="workStatus"></div>
       <span id="layoutSave" role="status"></span>
       <button type="button" id="layoutBackup" hidden onclick="saveProject()">JSON保存</button>
+      <button type="button" id="layoutReplace" hidden onclick="replaceProtectedLayout()">この図面に置き換える</button>
       <button type="button" id="gridView" aria-label="グリッドを表示" title="グリッドを表示" aria-pressed="true">
         <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="2"/><path d="M6 1v16m6-16v16M1 6h16M1 12h16"/></svg>
       </button>
@@ -1479,6 +1482,7 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
       <div class="free-help">辺をクリックすると頂点が増えます。頂点はドラッグで移動、ダブルクリックで削除できます。</div>
     </div>
 
+    <p class="shape-note" id="shapeUnitHint" hidden></p>
     <div class="shape-preview-wrap"><canvas id="shapePreviewCanvas" width="260" height="170"></canvas></div>
     <div class="shape-note" id="shapeAreaNote">延べ床面積の目安：—</div>
 
@@ -1577,6 +1581,10 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
    %PRICE% は英語版の価格表示に置き換わる。 */
 const PRO_PRICE_EN = 'US$19';
 const I18N_EN = {
+  "この図面に置き換える":"Replace saved plan",
+  "前回の図面を保護中。現在の図面は未保存":"Previous plan protected. Current plan unsaved.",
+  "前回の図面を残しています。新しい作業は自動保存されません。再読み込みして復元するか、今の作業をJSONで保存できます。":"Your previous plan is safe. New work won’t auto-save. Reload to restore the previous plan, or save your current work as JSON.",
+  "端末に保存されている図面を、この図面で置き換えますか？":"Replace the plan saved on this device with the current plan?",
 "配置テンプレート":"Layout starters","図面の表記":"Plan labels",
 "既存の図面を残して新しいシートを追加します。":"Adds a new sheet and keeps your existing plans.",
 "ガイドと作成メニュー":"Guide & new plans", "シートを削除":"Delete sheet",
@@ -2168,6 +2176,10 @@ const I18N_EN = {
 Object.keys(I18N_EN).forEach(k=>{ I18N_EN[k] = I18N_EN[k].replace(/%PRICE%/g, PRO_PRICE_EN); });
 // Columns follow MF_PREVIEW_LANGUAGES. Four-column rows retain the English international text for the last four locales.
 const I18N_PREVIEW = {
+  "この図面に置き換える":["Remplacer le plan enregistré","Sostituisci la pianta salvata","Reemplazar plano guardado","Gespeicherten Plan ersetzen","Substituir planta salva","저장된 도면 교체","替换已保存图纸","替換已儲存圖面"],
+  "前回の図面を保護中。現在の図面は未保存":["Plan précédent protégé. Plan actuel non enregistré.","Pianta precedente protetta. Pianta attuale non salvata.","Plano anterior protegido. Plano actual sin guardar.","Voriger Plan geschützt. Aktueller Plan nicht gespeichert.","Planta anterior protegida. Planta atual não salva.","이전 도면이 보호되어 있습니다. 현재 도면은 저장되지 않았습니다.","上次的图纸已受到保护。当前图纸未保存。","上次的圖面已受到保護。目前圖面尚未儲存。"],
+  "前回の図面を残しています。新しい作業は自動保存されません。再読み込みして復元するか、今の作業をJSONで保存できます。":["Le plan précédent est conservé. Les modifications ne sont pas enregistrées automatiquement. Rechargez pour restaurer le plan précédent, ou enregistrez le plan actuel en JSON.","La pianta precedente è conservata. Le modifiche non vengono salvate automaticamente. Ricarica per ripristinarla o salva la pianta attuale in JSON.","Se conservó el plano anterior. Los cambios no se guardarán automáticamente. Recarga para recuperarlo o guarda el plano actual como JSON.","Der vorige Plan bleibt erhalten. Neue Arbeiten werden nicht automatisch gespeichert. Lade zum Wiederherstellen neu oder speichere den aktuellen Plan als JSON.","A planta anterior foi preservada. As alterações não serão salvas automaticamente. Recarregue para restaurá-la ou salve a planta atual em JSON.","이전 도면을 보관합니다. 새 작업은 자동 저장되지 않습니다. 새로고침하여 이전 도면을 복원하거나 현재 도면을 JSON으로 저장하세요.","已保留上次的图纸。新编辑不会自动保存。重新加载可恢复上次的图纸，也可以将当前图纸保存为 JSON。","已保留上次的圖面。新編輯不會自動儲存。重新載入可還原上次的圖面，也可將目前的圖面儲存為 JSON。"],
+  "端末に保存されている図面を、この図面で置き換えますか？":["Remplacer le plan enregistré sur cet appareil par le plan actuel ?","Sostituire il piano salvato su questo dispositivo con il piano attuale?","¿Reemplazar el plano guardado en este dispositivo por el actual?","Den auf diesem Gerät gespeicherten Plan durch den aktuellen ersetzen?","Substituir a planta salva neste dispositivo pela planta atual?","기기에 저장된 도면을 현재 도면으로 교체하시겠습니까?","要用当前图纸替换此设备上已保存的图纸吗？","要用目前圖面替換此裝置上已儲存的圖面嗎？"],
   "配置テンプレート": ["Modèles de plan","Modelli di pianta","Plantillas de plano","Grundrissvorlagen","Modelos de layout","배치 템플릿","布局模板","配置範本"],
   "図面の表記": ["Langue du plan","Lingua della pianta","Rótulos del plano","Planbeschriftung","Idioma das legendas da planta","도면 표기 언어","图纸标注语言","圖面標示語言"],
   "既存の図面を残して新しいシートを追加します。": ["Ajoute une feuille sans modifier les plans existants.","Aggiunge un foglio senza modificare le piante esistenti.","Se añade una hoja sin cambiar los planos existentes.","Eine neue Seite wird hinzugefügt. Vorhandene Pläne bleiben erhalten.","Adiciona uma folha sem alterar as plantas existentes.","기존 도면은 유지하고 새 시트를 추가합니다.","新增一张图页，保留现有图纸。","新增一張圖頁，保留現有圖面。"],
@@ -3067,6 +3079,11 @@ function scalePerPixel(mm,digits){
 function uiDimensions(w,d){
   return displayUnits==='imperial' ? uiLength(w)+' × '+uiLength(d) : w+' × '+d+' mm';
 }
+// Replace only the physical unit, preserving each translation’s punctuation.
+function lengthLabelForDisplay(label){
+  const unit=displayUnits==='imperial'?'ft/in':'mm';
+  return label.replace(/(\(|（)\s*(?:mm|ft\s*\/\s*in)\s*(\)|）)/gi,(_,open,close)=>open+unit+close);
+}
 function renderUnitFields(){
   const units=document.getElementById('displayUnits');
   units.value=displayUnits;
@@ -3075,10 +3092,18 @@ function renderUnitFields(){
   document.getElementById('displayUnitsLabel').textContent=unitsCopy()[0];
   document.getElementById('displayUnitsHelp').textContent=unitsCopy()[displayUnits==='imperial'?2:1];
   document.getElementById('calUnitHint').textContent=displayUnits==='imperial'?unitsCopy()[2]:t('図面上で長さの分かる2点（寸法線の端など）をクリックし、実寸(mm)を入力します。');
+  const shapeHint=document.getElementById('shapeUnitHint');
+  shapeHint.hidden=displayUnits!=='imperial';
+  shapeHint.textContent=shapeHint.hidden?'':unitsCopy()[2];
   document.querySelectorAll('#shapeModalBackdrop input[data-length-field],#pD').forEach(input=>{
     const label=input.parentElement.firstChild;
-    if(label?.nodeType===3) label.nodeValue=label.nodeValue.replace(/\((?:mm|ft\/in)\)/gi,displayUnits==='imperial'?'(ft/in)':'(mm)');
+    if(label?.nodeType===3) label.nodeValue=lengthLabelForDisplay(label.nodeValue);
+    if(input.id!=='pD'){
+      if(shapeHint.hidden) input.removeAttribute('aria-describedby');
+      else input.setAttribute('aria-describedby','shapeUnitHint');
+    }
   });
+  for(const option of document.getElementById('gridMM').options) option.textContent=uiLength(Number(option.value));
 }
 function setDisplayUnits(value){
   if(!window.MFUnits || !['metric','imperial'].includes(value) || value===displayUnits) return;
@@ -4581,7 +4606,7 @@ function updateProps(){
   const isCircle = d.shape==='circle';
   document.getElementById('pDwrap').style.display = (annot||isText||isCircle)?'none':'flex';
   const wl=document.getElementById('pW').parentElement;
-  if(!annot) wl.childNodes[0].nodeValue = (isCircle? t('直径 φ(mm)') : (isText?t('文字サイズ(px)'):t('幅 W(mm)'))).replace(/\(mm\)/gi,displayUnits==='imperial'?'(ft/in)':'(mm)');
+  if(!annot) wl.childNodes[0].nodeValue = lengthLabelForDisplay(isCircle?t('直径 φ(mm)'):(isText?t('文字サイズ(px)'):t('幅 W(mm)')));
   if(annot){ /* サイズ欄は使わない */ }
   else if(isText){ writeLengthField(document.getElementById('pW'),Math.round(o.fontSize)); document.getElementById('pW').value=Math.round(o.fontSize); }
   else { writeLengthField(document.getElementById('pW'),sz.w); writeLengthField(document.getElementById('pD'),sz.d); }
@@ -5957,24 +5982,31 @@ uiChoice.addEventListener('change',()=>{
 /* ================= autosave (localStorage) ================= */
 let saveTimer=null, latestSaveTimer=null, layoutRecoveryRaw=null;
 let autosaveFailed=false, autosaveWarned=false;
+let previousLayoutProtected=false;
+const PROTECTED_LAYOUT_STATUS='前回の図面を保護中。現在の図面は未保存';
 let currentLayoutStatus='';
 function layoutStatus(label){
   currentLayoutStatus=label;
   const el=document.getElementById('layoutSave');
   el.textContent=t(label);
-  el.classList.toggle('failed',autosaveFailed);
+  el.classList.toggle('failed',autosaveFailed || previousLayoutProtected);
   el.classList.toggle('pending',label==='保存待ち');
-  document.getElementById('layoutBackup').hidden=!autosaveFailed;
+  document.getElementById('layoutBackup').hidden=!(autosaveFailed || previousLayoutProtected);
+  document.getElementById('layoutReplace').hidden=!previousLayoutProtected;
 }
 function flushLayout(){
   if(saveTimer!==null && !suppressAutosave) persistProject();
 }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushLayout(); });
 window.addEventListener('pagehide',flushLayout);
+window.addEventListener('beforeunload',event=>{
+  if(previousLayoutProtected && project.sheets.length){ event.preventDefault(); event.returnValue=''; }
+});
 function autosave(){
   if(suppressAutosave) return;
   ++projectEditRevision;
   historyPush();                    // 変更のたびに編集履歴も更新
+  if(previousLayoutProtected){ layoutStatus(PROTECTED_LAYOUT_STATUS); return; }
   clearTimeout(saveTimer);
   if(!autosaveFailed && saveTimer===null) layoutStatus('保存待ち');
   saveTimer=setTimeout(persistProject,600);
@@ -5983,17 +6015,20 @@ function autosave(){
 // localStorage への実保存。成否の通知（⚠バッジとヒント）をここに集約する。
 // autosave の遅延保存と goHome の即時保存の両方から呼ぶこと。片方だけ素の
 // setItem を書くと、容量超過で失敗しても警告が出ず、⚠バッジも実態とずれる。
-function persistProject(){
+function persistProject(replaceProtected=false){
   clearTimeout(saveTimer); clearTimeout(latestSaveTimer);
   saveTimer=latestSaveTimer=null;
+  if(previousLayoutProtected && replaceProtected!==true){ layoutStatus(PROTECTED_LAYOUT_STATUS); return false; }
   try{
     if(layoutRecoveryRaw!==null){
       localStorage.setItem('layoutSim-recovery',layoutRecoveryRaw);
       layoutRecoveryRaw=null;
     }
     localStorage.setItem('layoutSim', JSON.stringify(serializeProject()));
+    previousLayoutProtected=false;
     autosaveFailed=autosaveWarned=false;
     layoutStatus('端末に保存済み');
+    return true;
   }catch(e){
     // 図面が大きいと localStorage の容量を超える。黙って失敗させず必ず知らせる
     autosaveFailed=true;
@@ -6002,7 +6037,12 @@ function persistProject(){
       autosaveWarned=true;
       showHint(t('この端末に保存できません。JSONで控えを保存してください'), 7000);
     }
+    return false;
   }
+}
+function replaceProtectedLayout(){
+  if(!previousLayoutProtected || !project.sheets.length) return;
+  if(confirm(t('端末に保存されている図面を、この図面で置き換えますか？'))) persistProject(true);
 }
 // 保存用の素データ（_hist などの内部プロパティは保存しない）
 function serializeProject(){
@@ -6022,6 +6062,9 @@ function tryRestore(){
       if(!data || !Array.isArray(data.sheets)) throw Error('Invalid saved project');
       if(data.sheets.length){
         if(confirm(t('前回の作業データが見つかりました。復元しますか？'))){ loadProjectData(data).catch(()=>{layoutRecoveryRaw=raw;alert(t('読み込みに失敗しました'));}); return; }
+        previousLayoutProtected=true;
+        layoutStatus(PROTECTED_LAYOUT_STATUS);
+        showHint(t('前回の図面を残しています。新しい作業は自動保存されません。再読み込みして復元するか、今の作業をJSONで保存できます。'),9000);
       }
     }catch(e){layoutRecoveryRaw=raw;alert(t('読み込みに失敗しました'));}
   }
