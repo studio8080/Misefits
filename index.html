@@ -1000,14 +1000,14 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
   </div>
 </header>
 <div class="ui-preview" role="note">
-  <span lang="fr">Aperçu en français · Aide et conditions en anglais, historique en japonais.</span>
-  <span lang="it">Anteprima in italiano · Guida e condizioni in inglese, cronologia in giapponese.</span>
-  <span lang="es">Vista previa en español · Ayuda y condiciones en inglés, historial en japonés.</span>
-  <span lang="de">Deutsche Vorschau · Hilfe und Bedingungen auf Englisch, Versionsverlauf auf Japanisch.</span>
-  <span lang="pt-BR">Prévia em português do Brasil · Parte do conteúdo, incluindo Pro e termos, está em inglês. Histórico em japonês.</span>
-  <span lang="ko">한국어 미리보기 · Pro와 약관 등 일부 안내는 영어, 변경 이력은 일본어입니다.</span>
-  <span lang="zh-Hans">简体中文预览 · 部分内容（包括 Pro 说明和条款）为英文，更新记录为日文。</span>
-  <span lang="zh-Hant">繁體中文預覽 · 部分內容（包括 Pro 說明與條款）為英文，更新紀錄為日文。</span>
+  <span lang="fr">Aperçu en français · Aide et conditions en anglais. Anciennes notes en japonais.</span>
+  <span lang="it">Anteprima in italiano · Guida e condizioni in inglese. Note meno recenti in giapponese.</span>
+  <span lang="es">Vista previa en español · Ayuda y condiciones en inglés. Notas antiguas en japonés.</span>
+  <span lang="de">Deutsche Vorschau · Hilfe und Bedingungen auf Englisch. Ältere Einträge auf Japanisch.</span>
+  <span lang="pt-BR">Prévia em português do Brasil · Parte do conteúdo, incluindo Pro e termos, está em inglês. Registros antigos em japonês.</span>
+  <span lang="ko">한국어 미리보기 · Pro와 약관 등 일부 안내는 영어, 이전 변경 이력은 일본어입니다.</span>
+  <span lang="zh-Hans">简体中文预览 · 部分内容（包括 Pro 说明和条款）为英文，早期更新记录为日文。</span>
+  <span lang="zh-Hant">繁體中文預覽 · 部分內容（包括 Pro 說明與條款）為英文，較早的更新紀錄為日文。</span>
 </div>
 <section class="release-notice" id="releaseNotice" aria-labelledby="releaseNoticeLabel" hidden>
   <div class="release-notice-copy"><strong id="releaseNoticeLabel"></strong><span id="releaseNoticeText"></span></div>
@@ -1042,7 +1042,7 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
       </div>
     </div>
     <a class="release-history only-ja" href="releases.html">更新履歴</a>
-    <a class="release-history only-en" href="releases.html">Release notes (Japanese)</a>
+    <a class="release-history only-en" href="releases.html?lang=en" data-release-history>Release notes</a>
     <details class="starters"><summary><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"/><path d="M2 7h14M8 7v9"/></svg><span data-en="Layout starters">配置テンプレート</span></summary>
       <label><span data-en="Plan labels">図面の表記</span><select id="starterLang"><option lang="ja" value="ja">日本語</option><option lang="en" value="en">English</option><option lang="ko" value="ko">한국어</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option></select></label>
       <div id="starterCards"></div>
@@ -1533,7 +1533,7 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
         <a class="only-ja" href="pro.html">Proガイド</a>
         <a class="only-ja" href="faq.html">FAQ</a>
         <a class="only-ja" href="releases.html">リリースノート</a>
-        <a class="only-en" href="releases.html">Release notes (Japanese)</a>
+        <a class="only-en" href="releases.html?lang=en" data-release-history>Release notes</a>
         <a class="only-en" href="en/restaurant-floor-plan.html">Restaurant floor plans</a>
         <a class="only-en" href="en/fixture-sizes.html">Fixture sizes</a>
         <a class="only-en" href="en/#pricing">Pricing</a>
@@ -2795,6 +2795,9 @@ const I18N_OTHER_LABELS = {
   "Not yet available in your region": ["Indisponible dans votre région","Non disponibile nella tua regione","Aún no disponible en tu región","In Ihrer Region noch nicht verfügbar"],
   "MiseFits Pro is not yet available in your region.": ["MiseFits Pro n’est pas encore disponible dans votre région.","MiseFits Pro non è ancora disponibile nella tua regione.","MiseFits Pro aún no está disponible en tu región.","MiseFits Pro ist in Ihrer Region noch nicht verfügbar."],
   "What's new": ["Nouveautés","Novità","Novedades","Neuigkeiten","Novidades","새 소식","更新内容","更新內容"],
+  "Ten display languages": ["Dix langues d’affichage","Dieci lingue per l’interfaccia","Diez idiomas de interfaz","Zehn Anzeigesprachen","Dez idiomas de exibição","표시 언어 10개 지원","支持 10 种界面语言","支援 10 種介面語言"],
+  "Editor preview scope": ["Certaines informations d’aide et sur Pro restent en anglais. Le changement de langue ne traduit ni ne modifie vos plans ou libellés.","Parte della guida e delle informazioni su Pro resta in inglese. Cambiare lingua non traduce né modifica piante o etichette.","Parte de la ayuda y la información de Pro sigue en inglés. Cambiar el idioma no traduce ni modifica los planos ni sus rótulos.","Einige Hilfe- und Pro-Informationen bleiben auf Englisch. Die Sprachwahl übersetzt oder ändert keine Pläne oder Beschriftungen.","Parte da ajuda e das informações sobre o Pro continua em inglês. Mudar o idioma não traduz nem altera plantas ou rótulos.","도움말과 Pro 안내 일부는 영어로 표시됩니다. 표시 언어를 바꿔도 도면과 입력한 라벨이 번역되거나 달라지지 않습니다.","部分帮助和 Pro 说明仍为英文。切换语言不会翻译或改动图纸及已输入的标签。","部分說明和 Pro 資訊仍為英文。切換語言不會翻譯或更改圖面及已輸入的標籤。"],
+  "Release notes": ["Notes de version","Note di rilascio","Notas de versión","Versionshinweise","Notas de versão","출시 노트","版本说明","版本說明"],
   "More display languages": ["Plus de langues d’affichage","Più lingue nell’interfaccia","Más idiomas de interfaz","Mehr Anzeigesprachen","Mais idiomas de interface","화면 표시 언어 추가","新增界面语言","新增介面語言"],
   "In the web planner, open Language to preview Brazilian Portuguese, Korean, Simplified Chinese and Traditional Chinese.": ["Dans le planificateur web, utilisez Langue pour découvrir le portugais du Brésil, le coréen et le chinois simplifié ou traditionnel.","Nell’editor web, scegli Lingua per provare il portoghese brasiliano, il coreano e il cinese semplificato o tradizionale.","En el editor web, abre Idioma para probar el portugués de Brasil, el coreano y el chino simplificado o tradicional.","Unter „Sprache“ kannst du im Web-Editor brasilianisches Portugiesisch, Koreanisch und vereinfachtes oder traditionelles Chinesisch testen.","No planejador web, abra Idioma para experimentar português do Brasil, coreano, chinês simplificado ou chinês tradicional.","웹 편집기의 언어 메뉴에서 브라질 포르투갈어, 한국어, 중국어 간체와 번체를 미리 써 볼 수 있습니다.","在网页版规划工具的“语言”菜单中，可试用巴西葡萄牙语、韩语、简体中文和繁体中文。","在網頁版規劃工具的「語言」選單中，可試用巴西葡萄牙語、韓語、簡體中文與繁體中文。"],
   "3 new Pro layouts and 9 fixtures": ["Pro : 3 modèles et 9 éléments en plus","Pro: 3 nuovi modelli e 9 arredi","Pro: 3 planos y 9 elementos nuevos","Pro: 3 neue Pläne und 9 Elemente","3 novos layouts Pro e 9 itens","새 Pro 배치도 3종과 집기 9종","新增 3 款 Pro 布局和 9 种设施","新增 3 款 Pro 配置與 9 種設備"],
@@ -6238,7 +6241,7 @@ function bindEvents(){
     version: '2026-12-15-display-languages',
     history: 'releases.html#r2026-12-15-display-languages',
     date: '2026-12-15',
-    title: { ja: '表示言語を10言語に拡充', en: 'More display languages' },
+    title: { ja: '表示言語を10言語に拡充', en: 'Ten display languages' },
     ja: 'Web版の「言語」から、ポルトガル語（ブラジル）・韓国語・中国語（簡体字・繁体字）をプレビューできます。',
     en: 'In the web planner, open Language to preview Brazilian Portuguese, Korean, Simplified Chinese and Traditional Chinese.'
   };
@@ -6247,6 +6250,12 @@ function bindEvents(){
   const notice = document.getElementById('releaseNotice');
   const details = document.getElementById('releaseNoticeDetails');
   const dismiss = document.getElementById('releaseNoticeDismiss');
+  function withReleaseLanguage(href) {
+    const lang = document.documentElement.lang;
+    if (lang === 'ja') return href;
+    const [path,hash] = href.split('#');
+    return path + '?lang=' + encodeURIComponent(lang) + (hash ? '#' + hash : '');
+  }
   function renderReleaseText(){
     const displayLanguage = document.documentElement.lang;
     const en = displayLanguage !== 'ja';
@@ -6260,14 +6269,20 @@ function bindEvents(){
     document.getElementById('releaseLatestLabel').textContent = label;
     const releaseTitle = en ? local(release.title.en) : release.title.ja;
     document.getElementById('releaseLatestTitle').textContent = releaseTitle;
-    document.getElementById('releaseLatestLink').textContent = en ? local('Notes (Japanese)') : '更新履歴を見る';
-    latest.href = release.history;
+    const historyHref = withReleaseLanguage(release.history);
+    const historyLabel = en ? local('Release notes') : '更新履歴を見る';
+    document.getElementById('releaseLatestLink').textContent = historyLabel;
+    latest.href = historyHref;
+    for (const link of document.querySelectorAll('[data-release-history]')) {
+      link.href = withReleaseLanguage('releases.html');
+      link.textContent = historyLabel;
+    }
     latest.hidden = false;
     document.getElementById('releaseNoticeLabel').textContent = label + ' · ' + date.textContent;
     document.getElementById('releaseNoticeLabel').textContent += ' · ' + releaseTitle;
-    document.getElementById('releaseNoticeText').textContent = en ? local(release.en) : release.ja;
-    details.textContent = en ? local('Release notes (Japanese)') : '更新履歴を見る';
-    details.href = release.history;
+    document.getElementById('releaseNoticeText').textContent = en ? local(release.en) + ' ' + (displayLanguage==='en'?"Some help and Pro information remains in English. Switching display language does not translate or change your plans or labels.":local('Editor preview scope')) : release.ja;
+    details.textContent = historyLabel;
+    details.href = historyHref;
     dismiss.textContent = en ? local('Dismiss') : '閉じる';
   }
   const latest = document.getElementById('releaseLatest');
