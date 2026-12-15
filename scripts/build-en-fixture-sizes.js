@@ -231,6 +231,7 @@ ${faqLd}
   document.head.appendChild(s);
 })();
 </script>
+<link rel="stylesheet" href="../assets/brand/koko-footer.css">
 </head>
 <body>
 <header class="page-top">
@@ -275,6 +276,7 @@ ${faqHtml}
 
 <footer>
   <div class="foot-in">
+    <a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener"><img src="../assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="../assets/brand/koko-wordmark.webp" alt="Koko Kikaku" width="81" height="33"></a>
     <b>MiseFits</b>
     <span class="sp"></span>
     <a href="./">Home</a>
