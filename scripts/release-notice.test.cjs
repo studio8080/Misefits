@@ -30,6 +30,7 @@ function setup({ values = new Map(), en = false, hidden = false, offscreen = fal
     documentElement: { lang: en ? 'en' : 'ja' },
     visibilityState: hidden ? 'hidden' : 'visible',
     getElementById: id => elements[id],
+    querySelectorAll: () => [],
     addEventListener: (type, handler) => callbacks.set(type, handler)
   };
   vm.runInNewContext(next ? script.replace(/version: '[^']+'/u, "version: 'test-next'") : script, {
@@ -93,7 +94,7 @@ test('unavailable storage or native mode stays quiet and has static history link
     assert.equal(a.elements.releaseLatest.hidden, !!config.native);
   }
   assert.match(html, /class="release-history only-ja" href="releases.html"/);
-  assert.match(html, /class="release-history only-en" href="releases.html"/);
+  assert.match(html, /class="release-history only-en" href="releases.html\?lang=en"/);
 });
 
 test('the notice does not leak keyboard activation to editor shortcuts', () => {
@@ -113,8 +114,8 @@ test('both home languages and the English landing page match the newest Web hist
   const landing = fs.readFileSync(path.join(__dirname, '../en/index.html'), 'utf8');
   const [, id, date, title] = history.match(/<div class="rel" id="([^"]+)">\s*<div class="rel-head"><span class="rel-date">([^<]+)<\/span><span class="rel-title">([^<]+)/);
   const ja = setup().elements, en = setup({ en: true }).elements;
-  for (const elements of [ja, en]) {
-    assert.equal(elements.releaseLatest.href, 'releases.html#' + id);
+  for (const [query,elements] of [['',ja],['?lang=en',en]]) {
+    assert.equal(elements.releaseLatest.href, 'releases.html' + query + '#' + id);
     assert.equal(elements.releaseNoticeDetails.href, elements.releaseLatest.href);
     assert.ok(elements.releaseNoticeLabel.textContent.includes(elements.releaseLatestDate.textContent));
     assert.ok(elements.releaseLatestTitle.textContent);

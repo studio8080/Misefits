@@ -7,6 +7,16 @@
 <meta name="description" content="MiseFitsの更新履歴。新機能の追加、改善、不具合修正をリリースごとにまとめています。">
 <meta name="keywords" content="MiseFits,リリースノート,更新履歴,アップデート,新機能">
 <meta name="robots" content="index,follow">
+<script>
+(() => {
+  const supported = ['en','fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'];
+  const query = new URLSearchParams(location.search);
+  if (!query.has('lang')) return;
+  const lang = query.get('lang');
+  if (supported.includes(lang)) document.documentElement.lang = lang;
+  document.querySelector('meta[name="robots"]').content = 'noindex,follow';
+})();
+</script>
 <link rel="canonical" href="https://misefits.kokokikaku.com/releases.html">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -119,6 +129,27 @@
     .rel-title{font-size:16px;}
     .rel-card{padding:13px 14px;}
   }
+  [hidden]{display:none!important}
+  .release-language{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0;color:#174274;font:600 12px/1.25 system-ui,sans-serif}
+  .release-language select{min-height:44px;max-width:100%;padding:0 6px;border:1px solid #b7cfee;border-radius:9px;color:#07539b;background:#f3f8ff;font:inherit}
+  .release-language select:focus-visible,.btn:focus-visible{outline:3px solid #07539b;outline-offset:2px}
+  .history-scope{margin-top:12px;font-size:13px;color:#3d4654}
+  .history-archive{margin:24px 0 12px;padding:4px 8px;border-left:3px solid #b7cfee;color:#385478;font-size:14px}
+  .rel-card li>span:last-child{min-width:0;overflow-wrap:anywhere}
+  .rel-card .tag{max-width:33%;flex-shrink:1;overflow-wrap:anywhere;text-align:center}
+  .rel:target .rel-card{outline:2px solid #92bdf0;outline-offset:3px}
+  @media(max-width:540px){
+    .page-top{gap:6px}
+    .brand{gap:4px}
+    .brand-name{font-size:17px}
+    .page-top .btn{padding-inline:8px;line-height:1.15;min-height:44px;white-space:normal}
+    .page-top .btn.outline{display:none}
+    .top-sp{min-width:0}
+    .release-language select{width:102px;font-size:11px}
+  }
+  @media(max-width:380px){.rel-card li{display:grid;gap:4px}.rel-card .tag{justify-self:start;max-width:none;white-space:nowrap}.rel-card li+li{margin-top:12px}}
+  @media(max-width:350px){.page-top .brand-icon{width:28px;height:28px}.page-top .brand-name{white-space:nowrap}.page-top .brand-name .dot{display:none}.page-top{padding-inline:7px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script>
 /* アクセス解析（GA4）。オプトアウト設定（privacy.html）と Do Not Track を尊重します。 */
@@ -141,7 +172,7 @@
 </head>
 <body>
 <header class="page-top">
-  <a class="brand" href="./" aria-label="MiseFits トップへ">
+  <a class="brand" href="./" aria-label="MiseFits" data-history-open>
     <img class="brand-icon" src="assets/misefits-icon.png" alt="" width="46" height="46">
     <span>
       <span class="brand-name"><span class="mise">Mise</span><span class="fit">Fits</span><span class="dot"></span></span>
@@ -149,17 +180,19 @@
     </span>
   </a>
   <span class="top-sp"></span>
-  <a class="btn outline" href="guide.html">使い方</a>
-  <a class="btn" href="./">アプリを開く</a>
+  <label class="release-language" translate="no" hidden><span>言語 / Language</span><select id="historyLanguage" aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="es" lang="es">Español</option><option value="de" lang="de">Deutsch</option><option value="pt-BR" lang="pt-BR">Português</option><option value="ko" lang="ko">한국어</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></select></label>
+  <a class="btn outline" id="historyGuide" href="guide.html" data-history-guide>使い方</a>
+  <a class="btn" id="historyOpen" href="./" data-history-open>アプリを開く</a>
 </header>
 
 <main>
-  <nav class="crumb" aria-label="パンくず"><a href="./">MiseFits</a> ／ リリースノート</nav>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="./" data-history-open>MiseFits</a> ／ <span id="historyCrumbs">リリースノート</span></nav>
 
   <div class="hero">
-    <div class="kicker">リリースノート</div>
-    <h1>MiseFitsの更新履歴</h1>
-    <p class="lead">新機能の追加・改善・不具合修正をまとめています。MiseFitsはブラウザで開くだけで常に最新版が使えます（アップデート操作は不要です）。保存済みのデータは、アップデート後もそのまま引き継がれます。</p>
+    <div class="kicker" id="historyKicker">リリースノート</div>
+    <h1 id="historyTitle">MiseFitsの更新履歴</h1>
+    <p class="lead" id="historyLead">新機能の追加・改善・不具合修正をまとめています。MiseFitsはブラウザで開くだけで常に最新版が使えます（アップデート操作は不要です）。保存済みのデータは、アップデート後もそのまま引き継がれます。</p>
+    <p class="history-scope" id="historyScope" hidden></p>
   </div>
 
   <div class="timeline">
@@ -168,7 +201,7 @@
       <div class="rel-head"><span class="rel-date">2026年12月15日</span><span class="rel-title">表示言語を10言語に拡充</span></div>
       <div class="rel-card"><ul>
         <li><span class="tag new">NEW</span><span>Web版のヘッダーにある「言語」から、ポルトガル語（ブラジル）・韓国語・中国語（簡体字・繁体字）を選べるようになりました。日本語・英語・フランス語・イタリア語・スペイン語・ドイツ語と合わせ、表示言語は10言語です。</span></li>
-        <li><span class="tag imp">IMPROVED</span><span>日本語・英語以外はプレビューです。Proの案内や規約など一部は英語、更新履歴は日本語のままです。表示言語を切り替えても、図面や入力したラベル・寸法は翻訳や変更をしません。</span></li>
+        <li><span class="tag imp">IMPROVED</span><span>日本語・英語以外はプレビューです。Proの案内や規約など一部は英語のままです。表示言語を切り替えても、図面や入力したラベル・寸法は翻訳や変更をしません。</span></li>
       </ul></div>
     </div>
 
@@ -209,6 +242,8 @@
       </div>
     </div>
 
+    <h2 id="historyArchiveLabel" class="history-archive">以前の更新</h2>
+    <section lang="ja" aria-labelledby="historyArchiveLabel">
     <div class="rel" id="r2026-10-25">
       <div class="rel-head">
         <span class="rel-date">2026年10月25日</span>
@@ -348,12 +383,13 @@
       </div>
     </div>
 
+    </section>
   </div>
 
-  <div class="note"><b>ご要望・不具合報告：</b><a href="https://kokokikaku.com/" target="_blank" rel="noopener">ここ企画のウェブサイト</a>からお寄せください。いただいた内容はこのページで反映状況をご確認いただけます。</div>
+  <div class="note" lang="ja"><b>ご要望・不具合報告：</b><a href="https://kokokikaku.com/" target="_blank" rel="noopener">ここ企画のウェブサイト</a>からお寄せください。いただいた内容はこのページで反映状況をご確認いただけます。</div>
 </main>
 
-<footer>
+<footer lang="ja">
   <div class="foot-in">
     <b>MiseFits</b>
     <span>店舗・施設の図面データはブラウザ内だけで処理されます</span>
@@ -373,6 +409,227 @@
   </div>
   <p class="legalnote"><strong>注意・免責</strong> MiseFitsは概算検討用のツールです。表示される寸法・面積・席数・通路幅の目安は、入力された縮尺にもとづく計算値であり、施工や法令適合を保証するものではありません。実際の設計・施工・法令上の判断は、建築士や施工会社、所轄の窓口にご確認ください。</p>
 </footer>
+<script>
+(() => {
+  const copy = {
+    "en": [
+      "Release notes",
+      "MiseFits release history",
+      "New features, improvements and fixes. The Web planner updates when you open it; there’s no manual update. Existing saved work carries over.",
+      "Recent releases are shown in your language. Older releases are in Japanese.",
+      "Older releases (Japanese)",
+      "Open planner",
+      "Guide (English)",
+      "New", "Improved", "Fixed", "Notes", "Some help and Pro information remains in English. Switching display language does not translate or change your plans or labels.",
+      [
+         ["Ten display languages","Use Language in the Web planner header to preview Brazilian Portuguese, Korean, Simplified Chinese and Traditional Chinese. They join Japanese, English, French, Italian, Spanish and German.","Languages other than Japanese and English are previews. Some help and Pro information remains in English. Switching display language does not translate or change your plans or labels."],
+         ["Pro: 3 new layouts and 9 fixtures","In Layout starters, add a bakery, florist or takeaway layout on a new sheet. Find bread racks, flower coolers and pickup shelves under Retail, florist & grocery.","See the latest changes on the start screen and in the editor sidebar."],
+         ["Better Web saving and JSON restore","Invalid JSON, unreadable floor-plan images or invalid fixture data no longer replace your open plan. Imported work is saved without another edit.","Continuous edits now save periodically. Open JSON from the phone toolbar; if storage is full, the app warns you to download a JSON copy."],
+         ["Android release on Google Play","The {link} is available on Google Play. Use the store button on the Web start screen.","Web and Android use separate storage and Pro purchases. Export and import JSON to move a plan.","MiseFits Android app"],
+         ["Find fixture dimensions more easily","Jump straight to the search on the {link} and filter by name or dimensions.","","fixture sizes guide"]
+      ]
+    ],
+    "fr": [
+      "Notes de version",
+      "Historique de MiseFits",
+      "Nouveautés, améliorations et corrections. L’outil web se met à jour à l’ouverture. Vos plans enregistrés sont conservés.",
+      "Les nouveautés récentes sont traduites. Les anciennes notes sont en japonais.",
+      "Anciennes versions (en japonais)",
+      "Ouvrir l’outil",
+      "Guide (en anglais)",
+      "Nouveau", "Amélioré", "Corrigé", "À noter", "Certaines informations d’aide et sur Pro restent en anglais. Le changement de langue ne traduit ni ne modifie vos plans ou libellés.",
+      [
+         ["Dix langues d’affichage","Dans l’en-tête de l’outil web, ouvrez Langue pour essayer le portugais du Brésil, le coréen et le chinois simplifié ou traditionnel, en plus du japonais, de l’anglais, du français, de l’italien, de l’espagnol et de l’allemand.","Les langues autres que le japonais et l’anglais sont proposées en aperçu. Certaines informations d’aide et sur Pro restent en anglais. Vos plans et libellés ne changent pas."],
+         ["Pro : 3 modèles et 9 éléments en plus","Dans Modèles de plan, ajoutez une boulangerie, un fleuriste ou un commerce à emporter sur une nouvelle feuille. Les présentoirs à pain, vitrines réfrigérées pour fleurs et étagères de retrait se trouvent dans Commerce, fleurs et alimentation.","Les nouveautés sont indiquées sur l’accueil et dans le panneau latéral de l’éditeur."],
+         ["Sauvegarde web et restauration JSON améliorées","Un JSON, une image de plan ou des données de mobilier illisibles ne remplacent plus le plan ouvert. L’import est enregistré sans autre modification.","Vos modifications sont enregistrées régulièrement. Sur mobile, ouvrez un JSON depuis la barre du haut. En cas de stockage plein, téléchargez une copie JSON."],
+         ["Application Android sur Google Play","L’{link} est disponible sur Google Play, via le bouton sur l’accueil de l’outil web.","Le stockage et les achats Pro sont distincts sur le web et sur Android. Exportez puis importez un JSON pour transférer un plan.","application Android MiseFits"],
+         ["Dimensions des éléments plus faciles à trouver","Accédez à la recherche dans le {link} et filtrez par nom ou dimensions.","","guide des dimensions du mobilier"]
+      ]
+    ],
+    "it": [
+      "Note di rilascio",
+      "Cronologia di MiseFits",
+      "Novità, miglioramenti e correzioni. L’editor web si aggiorna all’apertura. Le piante salvate vengono mantenute.",
+      "Le novità recenti sono tradotte. Le note precedenti sono in giapponese.",
+      "Versioni precedenti (in giapponese)",
+      "Apri l’editor",
+      "Guida (in inglese)",
+      "Novità", "Miglioria", "Corretto", "Nota", "Parte della guida e delle informazioni su Pro resta in inglese. Cambiare lingua non traduce né modifica piante o etichette.",
+      [
+         ["Dieci lingue per l’interfaccia","Apri Lingua nella barra in alto dell’editor web per provare portoghese brasiliano, coreano, cinese semplificato e cinese tradizionale, oltre a giapponese, inglese, francese, italiano, spagnolo e tedesco.","Le lingue diverse da giapponese e inglese sono in anteprima. Parte della guida e delle informazioni su Pro resta in inglese. Piante ed etichette non cambiano."],
+         ["Pro: 3 nuovi modelli e 9 arredi","In Modelli di pianta, aggiungi un panificio, un fiorista o un locale da asporto su un foglio nuovo. In Negozio, fiori e alimentari trovi espositori per il pane, vetrine refrigerate per fiori e scaffali per il ritiro.","Controlla le novità dalla schermata iniziale e dalla barra laterale dell’editor."],
+         ["Salvataggio web e ripristino JSON migliorati","Dati degli arredi, immagini della pianta o file JSON illeggibili non sostituiscono più la pianta aperta. L’importazione viene salvata senza altre modifiche.","Le modifiche vengono salvate periodicamente. Sul telefono, apri un JSON dalla barra in alto. Se manca spazio, scarica una copia JSON."],
+         ["Versione Android su Google Play","L’{link} è disponibile su Google Play tramite il pulsante nella pagina iniziale web.","Il web e Android usano archivi e acquisti Pro separati. Esporta e importa un JSON per trasferire una pianta.","app Android di MiseFits"],
+         ["Dimensioni degli arredi più facili da trovare","Vai alla ricerca nella {link} e filtra per nome o dimensioni.","","guida alle dimensioni degli arredi"]
+      ]
+    ],
+    "es": [
+      "Notas de versión",
+      "Historial de MiseFits",
+      "Novedades, mejoras y correcciones. El editor web se actualiza al abrirse. Tus planos guardados se conservan.",
+      "Las novedades recientes están traducidas. Las versiones anteriores están en japonés.",
+      "Versiones anteriores (en japonés)",
+      "Abrir el editor",
+      "Guía (en inglés)",
+      "Nuevo", "Mejora", "Corregido", "Nota", "Parte de la ayuda y la información de Pro sigue en inglés. Cambiar el idioma no traduce ni modifica los planos ni sus rótulos.",
+      [
+         ["Diez idiomas de interfaz","Abre Idioma en la barra superior del editor web para probar portugués de Brasil, coreano, chino simplificado y chino tradicional, además de japonés, inglés, francés, italiano, español y alemán.","Salvo japonés e inglés, los idiomas están en vista previa. Parte de la ayuda y la información de Pro sigue en inglés. Los planos y rótulos no cambian."],
+         ["Pro: 3 planos y 9 elementos nuevos","Desde Plantillas de plano, añade una panadería, una floristería o un local de comida para llevar en una hoja nueva. En Tiendas, flores y alimentación están los expositores de pan, las vitrinas de flores y los estantes de recogida.","Consulta las novedades en el inicio y en el panel lateral del editor."],
+         ["Mejor guardado web y restauración JSON","Los archivos JSON, imágenes del plano y datos de elementos que no se puedan leer ya no sustituyen el plano abierto. Las importaciones se guardan sin editar nada más.","La edición continua se guarda periódicamente. En el móvil puedes abrir un JSON desde la barra superior. Si no hay espacio, descarga una copia en JSON."],
+         ["Versión Android en Google Play","La {link} está disponible en Google Play desde el botón de inicio del editor web.","El almacenamiento y las compras Pro de la web y Android son independientes. Exporta e importa un JSON para mover un plano.","app Android de MiseFits"],
+         ["Es más fácil encontrar medidas de muebles","Ve al buscador de la {link} y filtra por nombre o medidas.","","guía de medidas de muebles"]
+      ]
+    ],
+    "de": [
+      "Versionshinweise",
+      "Versionsverlauf von MiseFits",
+      "Neuerungen, Verbesserungen und Korrekturen. Der Webplaner aktualisiert sich beim Öffnen. Vorhandene Pläne bleiben erhalten.",
+      "Aktuelle Änderungen sind übersetzt. Ältere Einträge stehen auf Japanisch.",
+      "Ältere Versionen (Japanisch)",
+      "Planer öffnen",
+      "Anleitung (Englisch)",
+      "Neu", "Verbessert", "Behoben", "Hinweis", "Einige Hilfe- und Pro-Informationen bleiben auf Englisch. Die Sprachwahl übersetzt oder ändert keine Pläne oder Beschriftungen.",
+      [
+         ["Zehn Anzeigesprachen","Wählen Sie im Webplaner oben „Sprache“, um brasilianisches Portugiesisch, Koreanisch sowie vereinfachtes oder traditionelles Chinesisch zu testen. Japanisch, Englisch, Französisch, Italienisch, Spanisch und Deutsch sind ebenfalls verfügbar.","Außer Japanisch und Englisch sind alle Sprachen Vorschauen. Einige Hilfe- und Pro-Informationen bleiben auf Englisch. Pläne und Beschriftungen bleiben unverändert."],
+         ["Pro: 3 neue Pläne und 9 Elemente","Fügen Sie über „Grundrissvorlagen“ eine Bäckerei, einen Blumenladen oder einen Imbiss auf einer neuen Seite hinzu. Im Bereich „Einzelhandel, Blumen und Lebensmittel“ finden Sie Brotregale, Blumenkühlvitrinen und Abholregale.","Neuerungen stehen auf der Startseite und in der Seitenleiste des Planers."],
+         ["Besseres Speichern und Wiederherstellen von JSON im Web","Fehlerhafte JSON-Dateien, Planbilder oder Möbeldaten überschreiben den offenen Plan nicht mehr. Importierte Pläne werden ohne weitere Bearbeitung gespeichert.","Laufende Änderungen werden regelmäßig gesichert. Öffnen Sie JSON am Handy in der oberen Leiste. Bei vollem Speicher laden Sie eine JSON-Kopie herunter."],
+         ["Android-Version auf Google Play","Die {link} ist auf Google Play verfügbar. Nutzen Sie dazu den Store-Link auf der Startseite des Webplaners.","Web und Android speichern Pläne und Pro-Käufe getrennt. Mit JSON-Export und -Import übertragen Sie einen Plan.","MiseFits-App für Android"],
+         ["Möbelmaße leichter finden","Öffnen Sie die Suche im {link} und filtern Sie nach Name oder Maßen.","","Leitfaden zu Möbelmaßen"]
+      ]
+    ],
+    "pt-BR": [
+      "Notas de versão",
+      "Histórico do MiseFits",
+      "Novidades, melhorias e correções. O editor web é atualizado ao abrir. Suas plantas salvas são mantidas.",
+      "As mudanças recentes estão traduzidas. As anteriores estão em japonês.",
+      "Versões anteriores (em japonês)",
+      "Abrir editor",
+      "Guia (em inglês)",
+      "Novo", "Melhoria", "Corrigido", "Nota", "Parte da ajuda e das informações sobre o Pro continua em inglês. Mudar o idioma não traduz nem altera plantas ou rótulos.",
+      [
+         ["Dez idiomas de exibição","Abra Idioma na barra superior do editor web para testar português do Brasil, coreano e chinês simplificado ou tradicional, além de japonês, inglês, francês, italiano, espanhol e alemão.","Os demais idiomas, além do japonês e do inglês, estão em prévia. Parte da ajuda e das informações sobre o Pro continua em inglês. Plantas e rótulos não mudam."],
+         ["Pro: 3 novos layouts e 9 itens","Em Modelos de layout, adicione uma padaria, floricultura ou loja de comida para viagem em uma nova folha. Em Varejo, flores e alimentos há expositores de pão, vitrines refrigeradas para flores e prateleiras de retirada.","Veja as novidades na tela inicial e na barra lateral do editor."],
+         ["Melhorias ao salvar na web e restaurar JSON","JSON, imagens da planta ou dados de móveis que não puderem ser lidos não substituem a planta aberta. O conteúdo importado é salvo sem precisar editar.","As edições contínuas são salvas periodicamente. No celular, abra o JSON pela barra superior. Se o espaço acabar, baixe uma cópia em JSON."],
+         ["Versão Android no Google Play","O {link} está disponível no Google Play pelo botão na tela inicial web.","O armazenamento e as compras Pro do app Android são separados da versão web. Exporte e importe um JSON para transferir uma planta.","app MiseFits para Android"],
+         ["Encontre medidas dos móveis com mais facilidade","Abra a busca no {link} e filtre por nome ou medidas.","","guia de dimensões dos móveis"]
+      ]
+    ],
+    "ko": [
+      "출시 노트",
+      "MiseFits 업데이트 기록",
+      "새 기능, 개선 및 수정 사항입니다. 웹 편집기는 열 때 자동으로 업데이트되며 저장된 도면은 그대로 유지됩니다.",
+      "최신 변경 내용은 선택한 언어로, 이전 기록은 일본어로 표시됩니다.",
+      "이전 버전 기록(일본어)",
+      "편집기 열기",
+      "사용 안내(영어)",
+      "새 기능", "개선", "수정", "안내", "도움말과 Pro 안내 일부는 영어로 표시됩니다. 표시 언어를 바꿔도 도면과 입력한 라벨이 번역되거나 달라지지 않습니다.",
+      [
+         ["표시 언어 10개 지원","웹 편집기 상단의 언어 메뉴에서 브라질 포르투갈어, 한국어, 중국어 간체와 번체를 미리 사용해 보세요. 일본어, 영어, 프랑스어, 이탈리아어, 스페인어, 독일어도 선택할 수 있습니다.","일본어와 영어 이외 언어는 미리보기입니다. 도움말과 Pro 안내 일부는 영어로 표시되며 도면과 라벨은 바뀌지 않습니다."],
+         ["새 Pro 배치도 3종과 집기 9종","배치 템플릿으로 빵집, 꽃집, 포장 전문점 도면을 새 시트에 만들 수 있습니다. 빵 진열대, 꽃 냉장고, 주문 수령대는 소매점·꽃집·식료품 분류에 있습니다.","시작 화면과 편집기 사이드바에서 최신 변경 사항을 볼 수 있습니다."],
+         ["웹 저장 및 JSON 복원 개선","읽을 수 없는 JSON, 도면 이미지나 집기 데이터로 열린 도면이 덮어써지지 않습니다. 가져온 자료는 추가 편집 없이도 저장됩니다.","편집 중에도 주기적으로 저장됩니다. 휴대폰에서는 상단 버튼으로 JSON을 열 수 있습니다. 공간이 부족하면 JSON 사본을 내려받으세요."],
+         ["Google Play에 Android 버전 출시","웹 편집기 시작 화면의 스토어 버튼으로 Google Play의 {link}를 열 수 있습니다.","웹과 Android의 저장 공간 및 Pro 구매는 별개입니다. 도면을 옮기려면 JSON을 내보낸 뒤 가져오세요.","MiseFits Android 앱"],
+         ["집기 치수를 더 쉽게 검색","{link}에서 검색을 열면 이름이나 치수로 찾을 수 있습니다.","","집기 치수 가이드"]
+      ]
+    ],
+    "zh-Hans": [
+      "版本说明",
+      "MiseFits 更新记录",
+      "了解新增功能、改进和修复。打开网页编辑器即使用最新版，无需手动更新，已保存的图纸会保留。",
+      "近期更新已翻译，更早的记录为日文。",
+      "早期版本（日文）",
+      "打开编辑器",
+      "指南（英文）",
+      "新增", "改进", "修复", "说明", "部分帮助和 Pro 说明仍为英文。切换语言不会翻译或改动图纸及已输入的标签。",
+      [
+         ["支持 10 种界面语言","在网页编辑器顶部打开语言菜单，试用巴西葡萄牙语、韩语、简体中文和繁体中文，此外也可使用日语、英语、法语、意大利语、西班牙语、德语。","除日语和英语外，其余语言为预览。部分帮助和 Pro 说明仍为英文，图纸和标签不变。"],
+         ["新增 3 款 Pro 布局和 9 种设施","从布局模板在新页面创建面包店、花店或外带店布局。在零售、花卉和食品分类中查找面包展架、鲜花冷藏柜和取餐架。","开始页面和编辑器侧栏会显示最新更新。"],
+         ["改进网页保存和 JSON 恢复","读取失败的 JSON、图纸图片或设施数据不会覆盖当前图纸。导入内容无需再次编辑即可保存。","连续编辑时也会定期保存。手机顶部可打开 JSON。存储空间不足时，请下载 JSON 备份。"],
+         ["Android 版在 Google Play 上线","点击网页开始页面的商店按钮，即可在 Google Play 打开{link}。","网页和 Android 的存储空间及 Pro 购买彼此独立。请导出再导入 JSON 以转移图纸。","MiseFits Android 应用"],
+         ["更方便地查找设施尺寸","从{link}进入搜索，按名称或尺寸筛选。","","设施尺寸指南"]
+      ]
+    ],
+    "zh-Hant": [
+      "版本說明",
+      "MiseFits 更新紀錄",
+      "查看新功能、改進和修正。開啟網頁版編輯器即使用最新版，無需手動更新，已儲存的圖面會保留。",
+      "近期更新已翻譯，較早的紀錄為日文。",
+      "較早版本（日文）",
+      "開啟編輯器",
+      "指南（英文）",
+      "新增", "改進", "修正", "說明", "部分說明和 Pro 資訊仍為英文。切換語言不會翻譯或更改圖面及已輸入的標籤。",
+      [
+         ["支援 10 種介面語言","從網頁版編輯器頂端的語言選單，試用巴西葡萄牙語、韓語、簡體中文與繁體中文，也可選擇日語、英語、法語、義大利語、西班牙語、德語。","除日語與英語外，其他語言皆為預覽。部分說明和 Pro 資訊仍為英文，圖面與標籤不受影響。"],
+         ["新增 3 款 Pro 配置與 9 種設備","從配置範本在新頁面建立麵包店、花店或外帶店配置。請在零售、花卉與食品分類查找麵包展示架、鮮花冷藏櫃和取餐架。","開始畫面和編輯器側欄會顯示最新更新。"],
+         ["改進網頁版儲存與 JSON 還原","讀取失敗的 JSON、圖面圖片或設備資料不會覆蓋目前圖面。匯入的資料無須再次編輯即可儲存。","連續編輯時亦會定期儲存。手機可從頂端開啟 JSON，空間不足時請下載 JSON 備份。"],
+         ["Android 版在 Google Play 推出","從網頁開始畫面的商店按鈕，即可在 Google Play 開啟{link}。","網頁版與 Android 版的儲存空間及 Pro 購買彼此獨立。透過 JSON 匯出及匯入來移轉圖面。","MiseFits Android 應用程式"],
+         ["更容易查找設備尺寸","由{link}開啟搜尋，依名稱或尺寸篩選。","","設備尺寸指南"]
+      ]
+    ]
+  };
+  const locale = document.documentElement.lang;
+  const t = copy[locale];
+  const choice = document.getElementById('historyLanguage');
+  choice.value = locale;
+  choice.closest('label').hidden = false;
+  choice.addEventListener('change', () => {
+    const selected = choice.value;
+    if (selected !== 'ja' && !Object.hasOwn(copy, selected)) {
+      choice.value = locale;
+      return;
+    }
+    const url = new URL(location.href);
+    url.search = selected === 'ja' ? '' : '?lang=' + encodeURIComponent(selected);
+    location.assign(url.href);
+  });
+  if (!t) return;
+  const byId = id => document.getElementById(id);
+  const title = (id, text) => { byId(id).textContent = text; };
+  document.title = t[0] + ' | MiseFits';
+  title('historyKicker', t[0]);
+  title('historyCrumbs', t[0]);
+  title('historyTitle', t[1]);
+  title('historyLead', t[2]);
+  title('historyScope', t[3]);
+  title('historyArchiveLabel', t[4]);
+  title('historyOpen', t[5]);
+  title('historyGuide', t[6]);
+  byId('historyScope').hidden = byId('historyArchiveLabel').hidden = false;
+  const planner = './?lang=' + encodeURIComponent(locale);
+  document.querySelectorAll('[data-history-open]').forEach(el => { el.href = planner; });
+  document.querySelectorAll('[data-history-guide]').forEach(el => { el.href = 'en/#how-to'; el.hreflang = 'en'; });
+  const language = locale === 'en' ? 'en-GB' : locale;
+  const fmt = new Intl.DateTimeFormat(language, {year:'numeric', month:'short', day:'numeric', timeZone:'UTC'});
+  const ids = ['r2026-12-15-display-languages','r2026-12-13-pro','r2026-12-13-save','r2026-12-13','r2026-11-24'];
+  const tags = [
+    [t[7],t[8]],[t[7],t[8]],[t[9],t[8]],[t[7],t[10]],[t[8]]
+  ];
+  for (const [i,id] of ids.entries()) {
+    const card = byId(id), entry = t[12][i];
+    const node = card.querySelector('.rel-date');
+    node.textContent = fmt.format(new Date(id.slice(1,11)));
+    card.querySelector('.rel-title').textContent = entry[0];
+    card.querySelectorAll('.rel-card li').forEach((row,j) => {
+      row.firstElementChild.textContent = tags[i][j];
+      const body = row.lastElementChild;
+      const link = body.querySelector('a');
+      if (link && j === 0) {
+        const [before,after] = entry[j+1].split('{link}');
+        link.textContent = entry[3];
+        if (id === 'r2026-11-24') {
+          link.setAttribute('href','en/fixture-sizes.html');
+          link.hreflang = 'en';
+          link.textContent += ' (' + ({en:'English',fr:'anglais',it:'inglese',es:'inglés',de:'Englisch','pt-BR':'em inglês',ko:'영어','zh-Hans':'英文','zh-Hant':'英文'})[locale] + ')';
+        }
+        body.replaceChildren(before, link, after);
+      } else {
+        body.textContent = entry[j+1];
+      }
+    });
+  }
+  // Older content, the original disclaimer and other service links remain in Japanese.
+  // Rerendering the archive does not change the URL fragment or language of a saved project.
+})();
+</script>
 <!-- koko-ask-chatgpt -->
 <script data-product="misefits">
 /* Public-page question handoff. No API, account token, storage or page-body collection. */
