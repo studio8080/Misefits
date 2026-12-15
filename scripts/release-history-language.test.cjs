@@ -62,3 +62,22 @@ test('explicit known history locales are read even with no storage and query var
     assert.equal(meta.content,robots);
   }
 });
+
+test('release notes distinguish Web units and printing from Android updates and recommend a JSON backup',()=>{
+  const newEntry = archive.split('<div class="rel" id="'+newest+'">')[1].split('<div class="rel" id=')[0];
+  const intro = archive.match(/id="historyLead">([^<]+)</)[1];
+  assert.match(intro,/Web版に手動の更新操作は不要.*Android版はGoogle Playで更新.*JSONファイルで控え/);
+  assert.match(newEntry,/Web版の「寸法の単位」.*Android版 0\.9\.0にはありません/);
+  assert.match(newEntry,/用紙サイズをブラウザに指定.*印刷画面でも用紙をご確認/);
+  const webIntro = [/Web planner/,/versions web/,/editor web/,/editor web/,/Webplaner/,/editor web/,/웹 편집기/,/网页编辑器/,/網頁版編輯器/];
+  const androidBoundary = [/not available in the Android 0\.9\.0/,/pas disponible dans la version 0\.9\.0 pour Android/,/non è disponibile nella versione Android 0\.9\.0/,/no está disponible en Android 0\.9\.0/,/Android-Version 0\.9\.0 nicht verfügbar/,/não está disponível na versão 0\.9\.0 para Android/,/Android 0\.9\.0에서는 .*사용할 수 없습니다/,/Android 0\.9\.0 版没有/,/Android 0\.9\.0 版沒有/];
+  const webWords = [/Web planner/,/outil web/,/editor web/,/editor web/,/Webplaner/,/editor web/,/웹 편집기/,/网页编辑器/,/網頁版編輯器/];
+  const paperCheck = [/print dialog/,/boîte de dialogue d’impression/,/finestra di stampa/,/cuadro de impresión/,/Druckdialog/,/janela de impressão/,/인쇄 창/,/打印窗口/,/列印視窗/];
+  for (const [i,l] of languages.entries()){
+    const localized = dictionary[l];
+    for(const word of [webIntro[i], /Google Play/, /JSON/]) assert.match(localized[2],word,l);
+    assert.match(localized[12][0][1],webWords[i],l);
+    assert.match(localized[12][0][1],androidBoundary[i],l);
+    assert.match(localized[12][0][2],paperCheck[i],l);
+  }
+});
