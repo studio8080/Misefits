@@ -5778,6 +5778,10 @@ function buildPDF(cb){
 }
 
 function printLayout(){
+  // Use the same named paper sizes as PDF export. This requests the paper size
+  // from the browser; the print dialog and printer settings may override it.
+  const format=document.getElementById('paperSize')?.value;
+  const paper=['a3','a5','letter'].includes(format) ? format : 'a4';
   const denom=selectedScaleDenom();
   if(denom){
     const reason=scaleBlockReason(activeSheet());
@@ -5795,7 +5799,7 @@ function printLayout(){
       : 'img{max-width:100%;max-height:100vh;display:block;margin:0 auto}';
     const doc=f.contentWindow.document; doc.open();
     doc.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+escapeHtml(s.name||'layout')+
-      '</title><style>@page{size:'+orient+';margin:8mm}html,body{margin:0;padding:0}'+
+      '</title><style>@page{size:'+paper+' '+orient+';margin:8mm}html,body{margin:0;padding:0}'+
       imgCss+'</style></head><body>'+
       '<img src="'+url+'"></body></html>');
     doc.close();
