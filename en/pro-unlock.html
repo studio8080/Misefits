@@ -5,8 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Thank you — your MiseFits Pro key | MiseFits</title>
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; font-src 'self' data:; connect-src 'self' https://us-central1-misefits.cloudfunctions.net https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://us-central1-misefits.cloudfunctions.net; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<script>
+// Capture checkout data before any resources, then remove it from the address bar.
+const takeCheckoutSession = (() => {
+  let claim = '';
+  try {
+    const url = new URL(location.href);
+    const values = url.searchParams.getAll('session_id');
+    if (values.length === 1 && /^cs_(?:live|test)_[A-Za-z0-9]{10,200}$/.test(values[0])) claim = values[0];
+    if (values.length) {
+      url.searchParams.delete('session_id');
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
+  } catch (_) { /* Referrers are disabled; try to finish checkout if history is unavailable. */ }
+  return () => {
+    const value = claim;
+    claim = '';
+    return value;
+  };
+})();
+</script>
 <meta name="theme-color" content="#0066cc">
 <link rel="icon" href="../assets/misefits-favicon.png">
 <style>
@@ -42,27 +62,6 @@
   .foot-in{max-width:680px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;font-size:12px;color:var(--sub);}
   .foot-in a{font-weight:800;text-decoration:none;}
 </style>
-<script>
-(function(){
-  var GA_ID = 'G-W0Y7GMPVRK';
-  if(!GA_ID) return;
-  try{ if(localStorage.getItem('misefitsAnalyticsOptOut')==='1'){ window['ga-disable-'+GA_ID]=true; return; } }catch(e){}
-  if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true) return;
-  try{ if(String(Intl.DateTimeFormat().resolvedOptions().timeZone).indexOf('Europe/')===0) return; }catch(e){}   /* EU/UK の同意バナー導入までは送らない */
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){window.dataLayer.push(arguments);};
-  window.gtag('js', new Date());
-  // session_id（キーを受け取る鍵）を GA に送らないよう、クエリを除いた URL を渡す
-  window.gtag('config', GA_ID, {anonymize_ip:true, page_location: location.origin + location.pathname});
-  if(window.top !== window.self){ try{ window.top.location = window.self.location; }catch(e){} }
-  var s=document.createElement('script');
-  s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);
-  document.head.appendChild(s);
-})();
-function trackEvent(name, params){
-  try{ if(typeof window.gtag==='function') window.gtag('event', name, params||{}); }catch(e){}
-}
-</script>
 <link rel="stylesheet" href="../assets/brand/koko-footer.css">
 </head>
 <body>
@@ -75,7 +74,7 @@ function trackEvent(name, params){
 <main>
   <div class="card">
     <h1>Thank you for your purchase</h1>
-    <p>Your MiseFits Pro payment is complete.<span id="fetchingLine"> We're fetching your license key…</span></p>
+    <p>View your MiseFits Pro license key.<span id="fetchingLine"> We're checking your order…</span></p>
 
     <div id="loading" class="state">Checking… (it can take a few seconds for the payment to arrive)</div>
 
@@ -99,13 +98,13 @@ function trackEvent(name, params){
     </div>
     <div id="errorNote" class="warn" style="display:none;">
       <b>We can't find your key yet</b>
-      The payment may still be processing. Your key is also sent to the email address you used at checkout — please check your inbox (and spam folder). If it doesn't arrive within a few minutes, use <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">our support form</a> with that email address.
+      The payment may still be processing. Keep this tab open and choose “Check again”. If you reload or close the tab, look for your key in the email sent to the address you used at checkout, including the spam folder. If it doesn't arrive within a few minutes, use <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">our support form</a> with that email address.
       <div class="keyrow" style="justify-content:flex-start;"><button class="btn outline" id="retryBtn" type="button">Check again</button></div>
     </div>
 
     <div id="noClaimNote" class="warn" style="display:none;">
       <b>Your key will arrive by email</b>
-      This page is only for returning from checkout, so there is no order to show here. If you have bought MiseFits Pro, your key was emailed to the address you used at checkout — paste it under “MiseFits Pro” in the app's side panel to unlock.
+      There is no order to check in this tab. If you already bought MiseFits Pro, don’t buy it again. Look for your key in the email sent to the address you used at checkout (including spam) and enter it under “MiseFits Pro” in the app’s side panel.
     </div>
   </div>
 </main>
@@ -127,10 +126,9 @@ function trackEvent(name, params){
    日本語版 pro-unlock.html と同じ issueLicense でキーを受け取れる。 */
 (function(){
   var FUNCTIONS_BASE = 'https://us-central1-misefits.cloudfunctions.net';
-  var PRICE_USD = 19;
   var WEB_LICENSE_STORAGE_KEY = 'misefitsWebLicense';
   var WEB_DEVICE_STORAGE_KEY = 'misefitsDeviceId';
-  var sessionId = new URLSearchParams(location.search).get('session_id') || '';
+  var sessionId = takeCheckoutSession();
 
   var $ = function(id){ return document.getElementById(id); };
   var loading=$('loading'), result=$('result'), successNote=$('successNote'), errorNote=$('errorNote'),
@@ -148,14 +146,6 @@ function trackEvent(name, params){
       return id;
     }catch(e){ return ''; }
   }
-  // 決済完了の計測。リロードで二重計上しないよう、session_id 単位で1回だけ送る。
-  function trackPurchaseOnce(){
-    var flag = 'misefitsPurchaseTracked:' + sessionId;
-    try{ if(localStorage.getItem(flag)==='1') return; }catch(e){}
-    trackEvent('purchase', { transaction_id: 'cs-' + sessionId.slice(-12), value: PRICE_USD, currency: 'USD',
-      items: [{ item_id:'misefits_pro_en', item_name:'MiseFits Pro (EN)', price:PRICE_USD, quantity:1 }] });
-    try{ localStorage.setItem(flag, '1'); }catch(e){}
-  }
 
   if(!sessionId){
     loading.style.display = 'none';
@@ -169,15 +159,15 @@ function trackEvent(name, params){
     licenseKeyEl.textContent = key;
     $('fetchingLine').style.display = 'none';
     result.style.display = 'block'; successNote.style.display = 'block';
-    trackPurchaseOnce();
+    sessionId = '';
   }
   function pollForKey(left){
-    fetch(FUNCTIONS_BASE + '/issueLicense?session_id=' + encodeURIComponent(sessionId))
+    fetch(FUNCTIONS_BASE + '/issueLicense?session_id=' + encodeURIComponent(sessionId), { cache:'no-store', referrerPolicy:'no-referrer' })
       .then(function(r){ return r.json().catch(function(){ return { found:false }; }); })
       .catch(function(){ return { found:false }; })
       .then(function(data){
         if(data && data.found && data.key) showKey(data.key);
-        else if(data && data.reason === 'expired'){ loading.style.display = 'none'; $('fetchingLine').style.display = 'none'; $('expiredNote').style.display = 'block'; }
+        else if(data && data.reason === 'expired'){ sessionId = ''; loading.style.display = 'none'; $('fetchingLine').style.display = 'none'; $('expiredNote').style.display = 'block'; }
         else if(left > 0) setTimeout(function(){ pollForKey(left - 1); }, 2000);
         else { loading.style.display = 'none'; errorNote.style.display = 'block'; }
       });
@@ -194,25 +184,22 @@ function trackEvent(name, params){
     var key = (licenseKeyEl.textContent || '').trim().toUpperCase();
     if(!key || key === '-') return;
     unlockBtn.disabled = true; unlockMsg.className = 'unlock-msg'; unlockMsg.textContent = 'Unlocking…';
-    fetch(FUNCTIONS_BASE + '/verifyLicense?key=' + encodeURIComponent(key) + '&device=' + encodeURIComponent(webDeviceId()))
+    fetch(FUNCTIONS_BASE + '/verifyLicense?key=' + encodeURIComponent(key) + '&device=' + encodeURIComponent(webDeviceId()), { cache:'no-store', referrerPolicy:'no-referrer' })
       .then(function(r){ return r.json(); })
       .then(function(data){
         if(data && data.valid){
           try{ localStorage.setItem(WEB_LICENSE_STORAGE_KEY, key); }catch(e){}
-          trackEvent('license_unlock_success', { location: 'pro_unlock_en' });
           unlockMsg.textContent = 'Unlocked. Opening MiseFits…';
           location.href = '../?lang=en';
           return;
         }
         var reason = (data && data.reason) === 'device_limit' ? 'device_limit' : 'invalid';
-        trackEvent('license_unlock_fail', { reason: reason, location: 'pro_unlock_en' });
         unlockBtn.disabled = false; unlockMsg.className = 'unlock-msg ng';
         unlockMsg.textContent = reason === 'device_limit'
           ? 'This key is already in use on 5 devices. Contact us if you need to reset your devices.'
           : 'Couldn’t unlock in this browser. Copy the key and paste it under “MiseFits Pro” in the app.';
       })
       .catch(function(){
-        trackEvent('license_unlock_fail', { reason: 'network', location: 'pro_unlock_en' });
         unlockBtn.disabled = false; unlockMsg.className = 'unlock-msg ng';
         unlockMsg.textContent = 'Network error. Check your connection and try again.';
       });
