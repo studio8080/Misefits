@@ -16,5 +16,5 @@ test('compatibility and sharing guidance distinguishes recommendations from supp
    assert.match(doc,/共有ボタンが出ない場合や送信できない場合/);
    assert.match(doc,/白紙シートの薄い1 mの目安線/);
  }
- assert.match(faq,/フィートやインチでの入力には対応していません/);
+ assert.match(faq,/12 ft 6 in のように入力できます/);
 });
