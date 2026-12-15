@@ -75,6 +75,8 @@
   .optout .state{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;margin-bottom:10px;}
   .optout .state i{width:9px;height:9px;border-radius:999px;background:var(--ok);display:inline-block;}
   .optout .state.off i{background:var(--sub);}
+#optBtn{min-height:44px;max-width:100%;white-space:normal}
+#optBtn:focus-visible{outline:3px solid #07539b;outline-offset:3px}
 
   .tablewrap{overflow-x:auto;margin-top:10px;}
   table{border-collapse:collapse;width:100%;min-width:440px;font-size:12.5px;}
@@ -176,7 +178,7 @@
     <h2>2. アクセス解析とCookieについて</h2>
     <p>本サービスでは、サイトの利用状況を把握し改善するために、Googleが提供するアクセス解析ツール「Googleアナリティクス（GA4）」を使用する場合があります。</p>
     <ul>
-      <li>Googleアナリティクスは、閲覧されたページ、参照元、おおまかな地域、ブラウザや端末の種類などの情報を、<strong>Cookieを用いて匿名で収集</strong>します。</li>
+      <li>Googleアナリティクスは、閲覧されたページ（クエリ文字列を除く）、おおまかな地域、ブラウザや端末の種類などの利用状況を、Cookieを使って集計します。</li>
       <li>収集される情報に、氏名・住所・電話番号・メールアドレスなど、<strong>個人を特定できる情報は含まれません</strong>。IPアドレスは匿名化した状態で扱います。</li>
       <li><strong>読み込んだ図面や配置したレイアウトの内容は、解析の対象外です</strong>。これらが送信されることは一切ありません。</li>
       <li>任意のアクセス解析は初期状態で無効です。下の設定で許可しない限り、Googleの解析タグは読み込みません。「Do Not Track（トラッキング拒否）」または「Global Privacy Control」が有効な場合や、購入完了ページでも読み込みません。</li>
@@ -186,8 +188,8 @@
     <h3>任意のアクセス解析の設定</h3>
     <p>サイト改善のための解析は任意です。許可すると次にページを開いたときから有効になります。いつでもこのページで停止できます。選択内容はこのブラウザに保存されます。許可しなくても、図面の編集や購入には影響しません。</p>
     <div class="optout">
-      <div class="state" id="optState"><i></i><span id="optLabel">状態を確認しています…</span></div>
-      <div><button class="btn outline" id="optBtn" type="button">切り替え</button></div>
+      <div class="state off" id="optState"><i aria-hidden="true"></i><span id="optLabel" role="status">このブラウザではアクセス解析は無効です</span></div>
+      <div><button class="btn outline" id="optBtn" type="button" aria-describedby="optLabel" disabled>アクセス解析を許可</button></div>
     </div>
     <p>広告のリンクが半分以上表示された状態が1秒続いた回数、広告の掲載位置・広告主の識別名・クリックをGoogleアナリティクスへ送信し、掲載内容の改善に利用します。広告事業者の請求対象となる表示回数とは異なります。入力内容、ライセンスキー、広告リンクの追跡パラメータはこの計測に含めません。記事からアプリ・料金案内への移動も集計します。解析を停止した場合、この計測も停止します。</p>
     <p style="margin-top:10px;font-size:12px;color:#667085;">ブラウザのアドオン「<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google アナリティクス オプトアウト アドオン</a>」を使う方法もあります。</p>
@@ -202,7 +204,7 @@
         <tbody>
           <tr><td>GitHub Pages</td><td>本サイトの配信（ホスティング）</td><td>IPアドレス、ブラウザ情報などのアクセスログ</td></tr>
           <tr><td>cdnjs（Cloudflare）</td><td>図面表示・PDF処理に使うライブラリの配信</td><td>IPアドレス、ブラウザ情報</td></tr>
-          <tr><td>Googleアナリティクス</td><td>アクセス解析</td><td>閲覧ページ、参照元、地域、端末情報（Cookie利用）</td></tr>
+          <tr><td>Googleアナリティクス</td><td>アクセス解析</td><td>閲覧ページ（クエリ文字列を除く）、地域、端末情報（許可した場合のみ）</td></tr>
           <tr><td>Stripe</td><td>有料版（MiseFits Pro）の決済処理</td><td>購入手続き時にご入力いただくカード情報・メールアドレス等（当方はカード情報を取得しません）</td></tr>
           <tr><td>Stripe（Link, LLC）</td><td>英語版（海外向け）の MiseFits Pro の決済・各国の税の処理（Stripe Managed Payments。販売者は Link, LLC）</td><td>購入手続き時にご入力いただくメールアドレス・請求先の国・決済情報等（当方はカード情報を取得しません）</td></tr>
           <tr><td>Firebase（Google Cloud）</td><td>ライセンスキーの発行・確認</td><td>購入時のメールアドレス、請求先の国、決済ID、ライセンスキー、IPアドレス</td></tr>

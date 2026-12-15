@@ -42,6 +42,8 @@
   .wrap{overflow-x:auto;}
   .box{background:#f7f9fc;border:1px solid var(--line);border-left:3px solid var(--sun);border-radius:0 10px 10px 0;padding:11px 13px;font-size:13.5px;margin-top:8px;}
   .optout{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;}
+#optBtn{min-height:44px;max-width:100%;white-space:normal}
+#optBtn:focus-visible{outline:3px solid #07539b;outline-offset:3px}
   footer{border-top:1px solid var(--line);background:#fbfcfe;padding:18px;}
   .foot-in{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;font-size:12px;color:var(--sub);}
   .foot-in a{font-weight:800;text-decoration:none;}
@@ -105,9 +107,9 @@
 
   <section>
     <h2>2. Analytics and cookies</h2>
-    <p>To understand how the Service is used and improve it, we use Google Analytics 4, which uses cookies to collect pages viewed, referring sites, approximate region, and browser and device type. It does not collect your name, address, phone number or email, Google Analytics 4 does not store IP addresses, and the content of your plans is never collected. Optional analytics is off by default. The Google analytics tag does not load unless you allow it below. It does not load on our purchase confirmation pages or when your browser sends Do Not Track or Global Privacy Control. We keep analytics data for no longer than 14 months.</p>
+    <p>To understand how the Service is used and improve it, we use Google Analytics 4, which uses cookies to collect pages viewed (without URL query strings), approximate region, and browser and device type. It does not collect your name, address, phone number or email, Google Analytics 4 does not store IP addresses, and the content of your plans is never collected. Optional analytics is off by default. The Google analytics tag does not load unless you allow it below. It does not load on our purchase confirmation pages or when your browser sends Do Not Track or Global Privacy Control. We keep analytics data for no longer than 14 months.</p>
     <p>Information collected by Google is handled under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> (see also <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites that use its services</a>).</p>
-    <div class="optout"><span id="optState">Checking…</span><button class="btn outline" id="optBtn" type="button">Toggle</button></div>
+    <div class="optout"><span id="optState" role="status">Analytics is off in this browser.</span><button class="btn outline" id="optBtn" type="button" aria-describedby="optState" disabled>Allow analytics</button></div>
     <p style="margin-top:8px;">If you allow analytics, it takes effect the next time you open a page. You can turn it off here at any time. Your choice is saved in this browser. Editing and purchases work without it.</p>
   </section>
 
@@ -118,7 +120,7 @@
       <tr><th>Service</th><th>Purpose</th><th>Main data sent</th></tr>
       <tr><td>GitHub Pages</td><td>Hosting this website</td><td>Access logs (IP address, browser)</td></tr>
       <tr><td>cdnjs (Cloudflare)</td><td>Libraries for drawing and reading PDFs</td><td>IP address, browser</td></tr>
-      <tr><td>Google Analytics</td><td>Usage statistics</td><td>Pages viewed, referrer, region, device (cookies)</td></tr>
+      <tr><td>Google Analytics</td><td>Usage statistics</td><td>Pages viewed (without URL query strings), region, device (if allowed)</td></tr>
       <tr><td>Stripe / Link, LLC</td><td>Checkout, payment, receipts and tax for MiseFits Pro (Link, LLC is the merchant of record)</td><td>Details you enter at checkout, such as email, billing country and payment details. We never receive card numbers.</td></tr>
       <tr><td>Firebase (Google Cloud)</td><td>Issuing and checking license keys</td><td>Purchase email, billing country, checkout and payment IDs, license key, random device IDs, IP address</td></tr>
       <tr><td>Google Workspace (Gmail)</td><td>Emailing your license key</td><td>Your email address and license key</td></tr>
