@@ -8,13 +8,13 @@ const base = 'https://example.invalid/';
 for(const route of ['pro-unlock.html','en/pro-unlock.html']){
   const html=fs.readFileSync(path.join(__dirname,'..',route),'utf8');
   const first=html.replace(/<!--[\s\S]*?-->/g,'').match(/<script>([\s\S]*?)<\/script>/)[1];
-  const readClaim = (suffix, replaceStateFails=false)=>{
+  const readClaim = (suffix, replaceStateFails=false, activated=false)=>{
     const urls=[];
     const context={
       location:{href:base+route+suffix}, URL,
       history:{replaceState(state,title,url){if(replaceStateFails)throw new Error('Unavailable');urls.push(url);}}
     };
-    const claims=vm.runInNewContext(first+'\n[takeCheckoutSession(),takeCheckoutSession()]',context);
+    const claims=vm.runInNewContext(first+'\n'+(activated?'clearCheckoutSessionFromUrl();\n':'')+'[takeCheckoutSession(),takeCheckoutSession()]',context);
     return {urls,claims:Array.from(claims)};
   };
   test(route+' keeps analytics off credential-bearing confirmation',()=>{
@@ -23,9 +23,11 @@ for(const route of ['pro-unlock.html','en/pro-unlock.html']){
     assert.match(html,/\/issueLicense\?session_id=' \+ encodeURIComponent\(sessionId\), \{ cache:'no-store', referrerPolicy:'no-referrer' \}/);
     assert.match(html,/\/verifyLicense\?key=/);
   });
-  test(route+' clears the checkout ID before app work and only takes it once',()=>{
+  test(route+' preserves legitimate reload recovery before activation and clears after explicit success',()=>{
     const result=readClaim('?safe=keep&session_id='+marker+'#keep');
-    assert.deepEqual(result.urls,['/'+route+'?safe=keep#keep']);
+    assert.deepEqual(result.urls,[]);
+    assert.deepEqual(readClaim('?safe=keep&session_id='+marker+'#keep',false,true).urls,['/'+route+'?safe=keep#keep']);
+    assert.match(html,/clearCheckoutSessionFromUrl\(\);\s+unlockMsg\.textContent[\s\S]+?location\.replace\(/);
     assert.deepEqual(result.claims,[marker,'']);
     assert.deepEqual(readClaim('?safe=keep').claims,['','']);
     assert.deepEqual(readClaim('?session_id='+marker,true).claims,[marker,'']);

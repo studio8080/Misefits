@@ -14,18 +14,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://us-central1-misefits.cloudfunctions.net; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>
-// Capture checkout data before any resources, then remove it from the address bar.
-const takeCheckoutSession = (() => {
-  let claim = '';
+// Disable referrers and analytics on this page. A valid checkout URL must stay
+// retryable when payment has not appeared yet or the tab reloads before activation.
+function clearCheckoutSessionFromUrl(){
   try {
     const url = new URL(location.href);
-    const values = url.searchParams.getAll('session_id');
-    if (values.length === 1 && /^cs_(?:live|test)_[A-Za-z0-9]{10,200}$/.test(values[0])) claim = values[0];
-    if (values.length) {
+    if (url.searchParams.has('session_id')) {
       url.searchParams.delete('session_id');
       history.replaceState(null, '', url.pathname + url.search + url.hash);
     }
-  } catch (_) { /* Referrers are disabled; try to finish checkout if history is unavailable. */ }
+  } catch (_) { /* No analytics or referrer is allowed regardless of browser history support. */ }
+}
+const takeCheckoutSession = (() => {
+  let claim = '';
+  try {
+    const values = new URL(location.href).searchParams.getAll('session_id');
+    if (values.length === 1 && /^cs_(?:live|test)_[A-Za-z0-9]{10,200}$/.test(values[0])) claim = values[0];
+    if (values.length && !claim) clearCheckoutSessionFromUrl();
+  } catch (_) {}
   return () => {
     const value = claim;
     claim = '';
@@ -131,11 +137,11 @@ const takeCheckoutSession = (() => {
 
     <div id="expiredNote" class="warn" style="display:none;">
       <b>このページの表示期限（購入から30日）を過ぎています</b>
-      <p>安全のため、このページでキーを表示できるのは購入から30日間です。キーは購入時にお送りした控えメールでご確認ください（迷惑メールフォルダもご確認ください）。見つからない場合は、購入時のメールアドレスを添えてお問い合わせください。</p>
+      <p>安全のため、このページでキーを表示できるのは購入から30日間です。キーは購入時の控えメール（迷惑メールを含む）に届いている場合があります。届いていなければ、購入時のメールアドレスを添えてお問い合わせください。</p>
     </div>
     <div id="errorNote" class="warn" style="display:none;">
       <b>まだキーが見つかりません</b>
-      <p>決済処理に時間がかかっている可能性があります。このタブを閉じずに「もう一度確認する」を押してください。再読み込みしたり、タブを閉じたりした場合は、購入時のメールに届くライセンスキーをご確認ください。見当たらない場合は迷惑メールも確認し、購入時のメールアドレスを添えてお問い合わせください。</p>
+      <p>決済処理に時間がかかっている可能性があります。「もう一度確認する」を押すか、このページを再読み込みしてください。購入完了ページのURLは共有しないでください。キーが見つからない場合は購入時のメール（迷惑メールを含む）をご確認ください。届いていなければ、購入時のメールアドレスを添えてお問い合わせください。</p>
       <div class="keyrow" style="justify-content:flex-start;margin-top:10px;">
         <button class="btn outline" id="retryBtn" type="button">もう一度確認する</button>
       </div>
@@ -143,7 +149,7 @@ const takeCheckoutSession = (() => {
 
     <div id="noSessionNote" class="warn" style="display:none;">
       <b>ライセンスキーは購入時のメールで確認できます</b>
-      <p>このタブに確認できる購入情報がありません。すでに購入した場合は買い直さず、購入時のメール（迷惑メールを含む）をご確認ください。キーはMiseFitsのサイドバーにある「MiseFits Pro」から入力できます。見当たらない場合は、購入時のメールアドレスを添えてお問い合わせください。</p>
+      <p>このタブに確認できる購入情報がありません。すでに購入した場合は買い直さず、購入時のメール（迷惑メールを含む）にキーが届いていないかをご確認ください。キーはMiseFitsのサイドバーにある「MiseFits Pro」から入力できます。届いていなければ、購入時のメールアドレスを添えてお問い合わせください。</p>
     </div>
   </div>
 </main>
@@ -264,9 +270,16 @@ const takeCheckoutSession = (() => {
       .then(function(res){ return res.json(); })
       .then(function(data){
         if(data && data.valid){
-          try{ localStorage.setItem(WEB_LICENSE_STORAGE_KEY, key); }catch(e){}
+          try{ localStorage.setItem(WEB_LICENSE_STORAGE_KEY, key); }
+          catch(e){
+            unlockBtn.disabled = false; unlockMsg.className = 'unlock-msg ng';
+            unlockMsg.textContent = 'このブラウザにキーを保存できませんでした。キーを控えてから、ブラウザのサイトデータの設定をご確認ください。';
+            return;
+          }
+          sessionId = '';
+          clearCheckoutSessionFromUrl();
           unlockMsg.textContent = '解放しました。MiseFitsを開いています…';
-          location.href = './';
+          location.replace('./');
           return;
         }
         var reason = (data && data.reason) === 'device_limit' ? 'device_limit' : 'invalid';
