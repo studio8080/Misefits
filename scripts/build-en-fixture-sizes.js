@@ -224,13 +224,29 @@ ${faqLd}
 (function(){
   var GA_ID = 'G-W0Y7GMPVRK';   /* MiseFits プロパティの測定ID */
   if(!GA_ID) return;
-  try{ if(localStorage.getItem('misefitsAnalyticsOptOut')==='1'){ window['ga-disable-'+GA_ID]=true; return; } }catch(e){}
+  try{
+    if(localStorage.getItem('misefitsAnalyticsConsent:v1')!=='granted' || localStorage.getItem('misefitsAnalyticsOptOut')==='1'){
+      window['ga-disable-'+GA_ID]=true; return;
+    }
+  }catch(e){ return; }
   if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true) return;
-  try{ if(String(Intl.DateTimeFormat().resolvedOptions().timeZone).indexOf('Europe/')===0) return; }catch(e){}   /* EU/UK の同意バナー導入までは送らない */
   window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){window.dataLayer.push(arguments);};
+  window.gtag=function(){
+    try{
+      if(window['ga-disable-'+GA_ID] || navigator.doNotTrack==='1' || window.doNotTrack==='1' || navigator.globalPrivacyControl===true || localStorage.getItem('misefitsAnalyticsConsent:v1')!=='granted' || localStorage.getItem('misefitsAnalyticsOptOut')==='1') return;
+      window.dataLayer.push(arguments);
+    }catch(_){}
+  };
+  function disableAnalytics(){ window['ga-disable-'+GA_ID]=true; }
+  window.addEventListener('mise-analytics-disabled',disableAnalytics);
+  window.addEventListener('storage',function(event){
+    if(event.key!==null && event.key!=='misefitsAnalyticsConsent:v1' && event.key!=='misefitsAnalyticsOptOut') return;
+    try{
+      if(localStorage.getItem('misefitsAnalyticsConsent:v1')!=='granted' || localStorage.getItem('misefitsAnalyticsOptOut')==='1') disableAnalytics();
+    }catch(_){ disableAnalytics(); }
+  });
   window.gtag('js', new Date());
-  window.gtag('config', GA_ID, {anonymize_ip:true});
+  window.gtag('config', GA_ID, {anonymize_ip:true, allow_google_signals:false, allow_ad_personalization_signals:false, page_location:location.origin+location.pathname, page_referrer:''});
   var s=document.createElement('script');
   s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);
   document.head.appendChild(s);

@@ -3,13 +3,13 @@
  * This is a local diagnostic metric, not an ASP/AdSense billable impression. */
 (function () {
   'use strict';
-  var CFG = {"origin": "https://misefits.kokokikaku.com", "optOut": "misefitsAnalyticsOptOut", "license": "misefitsWebLicense", "bannerEvents": false};
+  var CFG = {"origin": "https://misefits.kokokikaku.com", "optIn": "misefitsAnalyticsConsent:v1", "optOut": "misefitsAnalyticsOptOut", "license": "misefitsWebLicense", "bannerEvents": false};
   if (window.__kokoRevenueMetrics) return;
   window.__kokoRevenueMetrics = true;
   var records = new Map();
   function blocked() {
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return true;
-    try { return localStorage.getItem(CFG.optOut) === '1'; } catch (e) { return true; }
+    try { return localStorage.getItem(CFG.optIn) !== 'granted' || localStorage.getItem(CFG.optOut) === '1'; } catch (e) { return true; }
   }
   function adBlocked() {
     try {

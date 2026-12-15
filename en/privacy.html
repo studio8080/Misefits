@@ -51,13 +51,29 @@
 (function(){
   var GA_ID = 'G-W0Y7GMPVRK';
   if(!GA_ID) return;
-  try{ if(localStorage.getItem('misefitsAnalyticsOptOut')==='1'){ window['ga-disable-'+GA_ID]=true; return; } }catch(e){}
+  try{
+    if(localStorage.getItem('misefitsAnalyticsConsent:v1')!=='granted' || localStorage.getItem('misefitsAnalyticsOptOut')==='1'){
+      window['ga-disable-'+GA_ID]=true; return;
+    }
+  }catch(e){ return; }
   if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true) return;
-  try{ if(String(Intl.DateTimeFormat().resolvedOptions().timeZone).indexOf('Europe/')===0) return; }catch(e){}   /* EU/UK の同意バナー導入までは送らない */
   window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){window.dataLayer.push(arguments);};
+  window.gtag=function(){
+    try{
+      if(window['ga-disable-'+GA_ID] || navigator.doNotTrack==='1' || window.doNotTrack==='1' || navigator.globalPrivacyControl===true || localStorage.getItem('misefitsAnalyticsConsent:v1')!=='granted' || localStorage.getItem('misefitsAnalyticsOptOut')==='1') return;
+      window.dataLayer.push(arguments);
+    }catch(_){}
+  };
+  function disableAnalytics(){ window['ga-disable-'+GA_ID]=true; }
+  window.addEventListener('mise-analytics-disabled',disableAnalytics);
+  window.addEventListener('storage',function(event){
+    if(event.key!==null && event.key!=='misefitsAnalyticsConsent:v1' && event.key!=='misefitsAnalyticsOptOut') return;
+    try{
+      if(localStorage.getItem('misefitsAnalyticsConsent:v1')!=='granted' || localStorage.getItem('misefitsAnalyticsOptOut')==='1') disableAnalytics();
+    }catch(_){ disableAnalytics(); }
+  });
   window.gtag('js', new Date());
-  window.gtag('config', GA_ID, {anonymize_ip:true});
+  window.gtag('config', GA_ID, {anonymize_ip:true, allow_google_signals:false, allow_ad_personalization_signals:false, page_location:location.origin+location.pathname, page_referrer:''});
   var s=document.createElement('script');
   s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);
   document.head.appendChild(s);
@@ -83,16 +99,16 @@
       <li><strong>Deleting it:</strong> clearing your browser's site data also deletes the auto-saved work. Use “Save (JSON)” to keep a copy as a file.</li>
       <li><strong>Exports and sharing:</strong> JSON, PNG and PDF files are downloaded to your device. The Share button opens your device's own share menu; we do not see what you share or where.</li>
       <li><strong>Shared computers:</strong> if you work with confidential plans on a shared device, clear the site data afterwards.</li>
-      <li><strong>What we store in your browser:</strong> your work in progress, your language choice (<code>misefitsLang</code>), a random device ID used only to count license devices (<code>misefitsDeviceId</code>), your Pro unlock (<code>misefitsWebLicense</code>), your analytics opt-out (<code>misefitsAnalyticsOptOut</code>) and a marker that stops a purchase being counted twice (<code>misefitsPurchaseTracked:*</code>). None of these are sent to us except the license key and device ID when you unlock Pro.</li>
+      <li><strong>What we store in your browser:</strong> your work in progress, your language choice (<code>misefitsLang</code>), a random device ID used only to count license devices (<code>misefitsDeviceId</code>), your Pro unlock (<code>misefitsWebLicense</code>), your optional analytics setting (<code>misefitsAnalyticsConsent:v1</code>; older opt-out choices are still respected). None of these are sent to us except the license key and device ID when you unlock Pro.</li>
     </ul>
   </section>
 
   <section>
     <h2>2. Analytics and cookies</h2>
-    <p>To understand how the Service is used and improve it, we use Google Analytics 4, which uses cookies to collect pages viewed, referring sites, approximate region, and browser and device type. It does not collect your name, address, phone number or email, Google Analytics 4 does not store IP addresses, and the content of your plans is never collected. If your browser sends “Do Not Track” or a Global Privacy Control signal, or your device is set to a European time zone (EU/EEA, UK, Switzerland), analytics is not loaded. We keep analytics data for no longer than 14 months.</p>
+    <p>To understand how the Service is used and improve it, we use Google Analytics 4, which uses cookies to collect pages viewed, referring sites, approximate region, and browser and device type. It does not collect your name, address, phone number or email, Google Analytics 4 does not store IP addresses, and the content of your plans is never collected. Optional analytics is off by default. The Google analytics tag does not load unless you allow it below. It does not load on our purchase confirmation pages or when your browser sends Do Not Track or Global Privacy Control. We keep analytics data for no longer than 14 months.</p>
     <p>Information collected by Google is handled under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> (see also <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites that use its services</a>).</p>
     <div class="optout"><span id="optState">Checking…</span><button class="btn outline" id="optBtn" type="button">Toggle</button></div>
-    <p style="margin-top:8px;">This setting applies to this browser on this device.</p>
+    <p style="margin-top:8px;">If you allow analytics, it takes effect the next time you open a page. You can turn it off here at any time. Your choice is saved in this browser. Editing and purchases work without it.</p>
   </section>
 
   <section>
@@ -164,18 +180,41 @@
   </div>
 </footer>
 <script>
-/* 解析のオプトアウト。日本語版 privacy.html と同じキー（misefitsAnalyticsOptOut）を使う。 */
 (function(){
-  var KEY='misefitsAnalyticsOptOut', st=document.getElementById('optState'), btn=document.getElementById('optBtn');
-  function get(){ try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return null; } }
-  function render(){
-    var v=get();
-    if(v===null){ st.textContent='Your browser blocks site storage, so this setting cannot be saved.'; btn.style.display='none'; return; }
-    st.textContent = v ? 'Analytics is OFF in this browser.' : 'Analytics is ON in this browser.';
-    btn.textContent = v ? 'Turn analytics on' : 'Turn analytics off';
+  var KEY='misefitsAnalyticsConsent:v1', OLD='misefitsAnalyticsOptOut';
+  var label=document.getElementById('optState'), btn=document.getElementById('optBtn');
+  var copy=["Analytics is off because of your browser privacy settings.", "Your browser blocks site storage, so analytics is off.", "Analytics is allowed in this browser.", "Analytics is off in this browser.", "Turn analytics off", "Allow analytics"];
+  function browserBlocks(){
+    return navigator.doNotTrack==='1' || window.doNotTrack==='1' || navigator.globalPrivacyControl===true;
   }
-  btn.addEventListener('click', function(){
-    try{ if(get()) localStorage.removeItem(KEY); else localStorage.setItem(KEY,'1'); }catch(e){}
+  function allowed(){ return localStorage.getItem(KEY)==='granted' && localStorage.getItem(OLD)!=='1'; }
+  function render(){
+    btn.disabled=false;
+    if(browserBlocks()){ label.textContent=copy[0]; btn.disabled=true; return; }
+    try{
+      var enabled=allowed();
+
+      label.textContent=copy[enabled?2:3];
+      btn.textContent=copy[enabled?4:5];
+    }catch(e){ label.textContent=copy[1]; btn.disabled=true; }
+  }
+  btn.addEventListener('click',function(event){
+    if(!event.isTrusted || browserBlocks()) return;
+    try{
+      if(allowed()){
+        localStorage.setItem(OLD,'1');
+        localStorage.removeItem(KEY);
+      } else {
+        localStorage.setItem(KEY,'granted');
+        localStorage.removeItem(OLD);
+      }
+      if(!allowed()) {
+        // See the analytics property configured in the page head.
+        window.dispatchEvent(new Event('mise-analytics-disabled'));
+        location.reload();
+        return;
+      }
+    }catch(e){ label.textContent=copy[1]; btn.disabled=true; return; }
     render();
   });
   render();

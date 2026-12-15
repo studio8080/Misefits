@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../assets/revenue-metrics.js'), 'utf8');
 const config = JSON.parse(source.match(/var CFG = (.*);/)[1]);
 function harness(options = {}) {
-  const events = [], listeners = {}, timers = new Map(), storage = {};
+  const events = [], listeners = {}, timers = new Map(), storage = options.noConsent ? {} : {[config.optIn]:'granted'};
   let now = 0, sequence = 0, intersection, mutation;
   const attrs = {'data-revenue': 'affiliate', 'data-revenue-placement': 'article',
     'data-revenue-id': 'sample-brand', 'data-revenue-provider': 'a8', ...options.attrs};
@@ -61,7 +61,7 @@ test('clicks and middle clicks preserve navigation and contain only public label
 });
 for (const [name, options] of [
   ['DNT', {navigator: {doNotTrack: '1'}}], ['window DNT', {window: {doNotTrack: '1'}}],
-  ['GPC', {navigator: {globalPrivacyControl: true}}], ['storage denial', {storageError: true}],
+  ['GPC', {navigator: {globalPrivacyControl: true}}], ['storage denial', {storageError: true}], ['no consent', {noConsent:true}],
 ]) test(name + ' blocks both views and clicks', () => {
   const h = harness(options); h.intersect(1); h.tick(1000); h.emit('click'); assert.equal(h.events.length, 0);
 });
