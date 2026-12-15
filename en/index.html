@@ -176,7 +176,7 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
  a.koko-brand:is(:hover,:focus-visible) img:first-child{transform:translateY(-2px) rotate(-6deg)}
 }
 @media print{a.koko-brand{display:none!important}}
-.latest-update{--news:#075baf;box-sizing:border-box;background:#fff;border:1px solid #0002;border-left:4px solid var(--news);border-radius:9px;text-align:left;max-width:760px;width:100%;margin:14px auto;color:#262831;font:14px/1.55 system-ui,sans-serif}
+.latest-update{--news:#075baf;box-sizing:border-box;background:#fff;border:1px solid #0002;border-left:4px solid var(--news);border-radius:9px;text-align:left;width:100%;margin:0 auto 14px;color:#262831;font:14px/1.55 system-ui,sans-serif}
 .latest-update summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;list-style:none;cursor:pointer;min-height:44px;padding:8px 36px 8px 12px;position:relative}
 .latest-update summary::-webkit-details-marker{display:none}
 .latest-update summary::after{content:"";width:8px;height:8px;border:solid var(--news);border-width:0 2px 2px 0;position:absolute;right:16px;top:calc(50% - 6px);transform:rotate(45deg)}
@@ -187,7 +187,7 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 .latest-update strong{font-size:14px;line-height:1.5;letter-spacing:normal}
 .latest-update .update-info{padding:4px 14px 14px;line-height:1.7}
 .latest-update .update-info div+div{margin-top:6px}
-.latest-update a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;color:var(--news)}
+.latest-update a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:var(--news)}
 @media print{.latest-update{display:none!important}}
 </style>
 <script>
@@ -236,6 +236,10 @@ function trackEvent(name, params){
 </header>
 
 <main>
+  <details class="latest-update">
+    <summary><span><b>What’s new</b><time datetime="2026-12-13">13 Dec 2026</time></span><strong>3 new Pro layouts and 9 fixtures</strong></summary>
+    <div class="update-info"><div>Open Layout starters to add a bakery, florist or takeaway shop on a new sheet. Find the bread rack, flower cooler and order pickup shelf under Retail, florist &amp; grocery.</div><div>Plans now save during continuous edits. An unreadable JSON file leaves your drawing intact.</div><a href="../releases.html#r2026-12-13-pro" hreflang="ja">Full release notes (Japanese)</a></div>
+  </details>
   <div class="hero">
     <div class="kicker">Free · no sign-up · runs in your browser</div>
     <h1>Plan your restaurant layout on your real floor plan</h1>
@@ -244,10 +248,6 @@ function trackEvent(name, params){
       <a class="btn" href="../?lang=en" onclick="trackEvent('en_open_app',{location:'hero'})">Create a floor plan — free</a>
       <a class="btn outline" href="#how-to">How it works</a>
     </div>
-    <details class="latest-update">
-      <summary><span><b>Latest update</b><time datetime="2026-12-13">13 Dec 2026</time></span><strong>3 new Pro layouts and 9 fixtures</strong></summary>
-      <div class="update-info"><div>Open Layout starters to add a bakery, florist or takeaway shop on a new sheet. Find the bread rack, flower cooler and order pickup shelf under Retail, florist &amp; grocery.</div><div>Plans now save during continuous edits. An unreadable JSON file leaves your drawing intact.</div></div>
-    </details>
     <div class="ticks"><span>✓ Trace over your PDF plan</span><span>✓ Seat count</span><span>✓ Aisle width check</span><span>✓ m² and sq ft</span></div>
   </div>
 
