@@ -49,8 +49,11 @@ test('editor keys, placeholders and supported markup are available in French, It
   const syntax=s=>(s.match(/\{\w+\}|<[^>]+>/g)||[]).sort();
   assert.deepEqual(Object.keys(ctx.pairs).sort(),Object.keys(ctx.en).sort());
   assert.ok(Object.keys(ctx.pairs).length>=591);
+  const widths=[...Object.values(ctx.pairs),...Object.values(ctx.extra)].map(row=>row.length);
+  assert.equal(widths.filter(n=>n===8).length,609);
+  assert.equal(widths.filter(n=>n===4).length,39);
   for(const [key,translations] of [...Object.entries(ctx.pairs),...Object.entries(ctx.extra)]){
-    assert.equal(translations.length,4);
+    assert.ok([4,8].includes(translations.length));
     for(const text of translations){
       assert.ok(text.length>0);
       assert.deepEqual(syntax(text),syntax(ctx.en[key]??key),key);
@@ -59,7 +62,7 @@ test('editor keys, placeholders and supported markup are available in French, It
   }
 });
 test('all preview locales keep the international regional checks, never create public alternate pages',()=>{
-  for(const lang of ['fr','it','es','de']){
+  for(const lang of ['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant']){
     assert.equal(start({query:'?lang='+lang}).lang,lang);
     assert.equal(start({query:'?lang='+lang}).mode,'en');
     assert.equal(start({saved:lang,query:'?lang=ja',app:true}).lang,lang);
@@ -94,4 +97,26 @@ test('Spanish and German resolve their own controls, fixture names, placeholders
   runtime.MF_UI_LANG=runtime.MF_LANG='ja';
   assert.equal(runtime.t('配置テンプレート'),'配置テンプレート');
   assert.equal(runtime.t('¥1,480'),'¥1,480');
+});
+
+test('new preview locales keep exact regional and purchase fallback and preserve the project language',()=>{
+  const editor=html.slice(html.indexOf('const PRO_PRICE_EN ='),html.indexOf('/* 面積。'));
+  const matrix=html.match(/const MF_PREVIEW_LANGUAGES = \[[^\]]*\];/)[0];
+  const mapping=html.match(/function defaultPlanLanguage\(lang\)\{[^}]*\}/)[0];
+  const runtime={MF_LANG:'en'};
+  vm.runInNewContext(matrix+'\n'+editor+'\n'+mapping,runtime);
+  for(const [locale,flower,labels] of [
+    ['pt-BR','Vitrine refrigerada para flores','pt'],
+    ['ko','생화 냉장고','ko'],
+    ['zh-Hans','鲜花冷藏柜','zh-Hans'],
+    ['zh-Hant','鮮花冷藏櫃','zh-Hant']
+  ]){
+    runtime.MF_UI_LANG=locale;
+    assert.equal(runtime.t('生花冷蔵庫'),flower);
+    assert.equal(runtime.defaultPlanLanguage(locale),labels);
+    assert.equal(runtime.t('¥1,480'),'US$19');
+    for (const copy of ['Not yet available in your region','MiseFits Pro is not yet available in your region.','Confirming your purchase…','One-time purchase for Android. Web licence sold separately.']){
+      assert.equal(runtime.editorCopy(copy),copy);
+    }
+  }
 });
