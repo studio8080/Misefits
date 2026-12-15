@@ -108,7 +108,7 @@ function trackLayoutStarted(){
 }
 /* 表示言語。ブラウザ言語で自動転送しない。Android 起動時の ?lang は端末の初期値。
    デモでは保存先をセッションに限り、通常の図面・言語設定に触れない。 */
-const MF_UI_LANGUAGES = ['ja','en'];
+const MF_UI_LANGUAGES = ['ja','en','fr','it'];
 const mfPackaged = document.documentElement.hasAttribute('data-fits-play');
 const mfLanguageKey = mfPackaged ? 'misefitsUiLanguage' : 'misefitsLang';
 function mfLanguageStore(){
@@ -128,6 +128,7 @@ var MF_UI_LANG=(function(){
   }
   return MF_UI_LANGUAGES.includes(saved)?saved:'ja';
 })();
+// Existing international guide, price and regional availability checks stay on their English route.
 var MF_LANG = MF_UI_LANG==='ja'?'ja':'en';
 document.documentElement.lang=MF_UI_LANG;
 </script>
@@ -747,10 +748,10 @@ document.documentElement.lang=MF_UI_LANG;
   .muted{color:var(--sub);font-size:11.5px;line-height:1.6;}
   .colorswatch{width:26px;height:26px;border-radius:5px;border:1px solid #ccd1d9;padding:0;cursor:pointer;}
   /* 言語別の出し分け。html[lang] は head のスクリプトで決まる */
-  html[lang="en"] .only-ja{display:none !important;}
-  html:not([lang="en"]) .only-en{display:none !important;}
-  html[lang="en"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;}
-  html[lang="en"] .hero-copy h2, html[lang="en"] .hero-copy p, html[lang="en"] .empty-panel p{word-break:normal;overflow-wrap:break-word;}
+  html:not([lang="ja"]) .only-ja{display:none !important;}
+  html[lang="ja"] .only-en{display:none !important;}
+  html:not([lang="ja"]) body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;}
+  html:not([lang="ja"]) .hero-copy h2, html:not([lang="ja"]) .hero-copy p, html:not([lang="ja"]) .empty-panel p{word-break:normal;overflow-wrap:break-word;}
   .part:focus-visible, .cat-h:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 #comparisonDialog{width:min(1200px,94vw);max-width:94vw;max-height:90dvh;overflow:auto;border:1px solid #cbd5e1;border-radius:12px;padding:24px;background:#fff;color:#1e293b;box-sizing:border-box}
 #comparisonDialog::backdrop{background:#0f172a99}
@@ -949,6 +950,12 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 @media(min-width:861px) and (max-width:935px){.page-top .brand-icon{display:none}.top-actions .hbtn{font-size:12px}.page-top .brand-name{font-size:22px}}
 @media(max-width:560px){.page-top{gap:6px;padding-inline:7px}.page-top .brand small{display:none}.page-top .brand-icon{display:none}.page-top .brand-name{font-size:18px}.page-top .hbtn{padding-inline:6px;min-height:38px}.page-top .top-actions{gap:3px}}
 @media(max-width:395px){.page-top{gap:4px;padding-inline:5px}.page-top .brand-name{font-size:15px;letter-spacing:0}.page-top .brand-name .dot{display:none}.page-top .menu-btn{flex:none;width:34px}.page-top .ui-lang-choice{min-width:0;font-size:12px;padding-inline:23px 0}.page-top .ui-language svg{width:15px;inset-inline-start:5px}.page-top .top-actions .hbtn{padding-inline:3px;width:33px;justify-content:center}.page-top .top-actions{gap:2px}}
+.ui-preview{display:none;background:#f7f9fc;font:12px/1.35 system-ui,sans-serif;color:#45576e;padding:4px 10px;text-align:center}
+@media screen{html:is([lang="fr"],[lang="it"]) body:not(.plan-open) .ui-preview{display:block}}
+html[lang="fr"] .ui-preview [lang="it"],html[lang="it"] .ui-preview [lang="fr"]{display:none}
+.page-top .hbtn.json-open{align-items:center}
+@media(max-width:390px){.page-foot .foot-share{gap:3px}.page-foot .foot-share .share-btn.primary,.page-foot .foot-share .koko-threads-share{padding-inline:7px!important}}
+@media(max-height:480px){.ui-preview{display:none!important}}
 </style>
 </head>
 <body>
@@ -972,7 +979,7 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
     <a class="guide" href="guide.html" data-href-en="en/#how-to">使い方ガイド</a>
     <a class="pro" href="pro.html" data-href-en="en/#pricing">料金・Pro</a>
   </nav>
-  <label class="ui-language" translate="no"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg><span>言語 / Language</span><select class="ui-lang-choice" aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option></select></label>
+  <label class="ui-language" translate="no"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg><span>言語 / Language</span><select class="ui-lang-choice" aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option></select></label>
   <div class="top-actions">
     <button class="btn hbtn share-file-btn" onclick="shareLayoutImage()" title="図面を画像で共有（写真・ドライブ・AirDrop など）" aria-label="図面を画像で共有"><span class="ico">📤</span><span class="lbl"> 共有</span></button>
     <button class="btn ghost hbtn" onclick="saveProject()" title="プロジェクトをJSONで保存" aria-label="プロジェクトをJSONで保存"><span class="ico">💾</span><span class="lbl"> 保存(JSON)</span></button>
@@ -983,6 +990,10 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
     <button class="btn hbtn" onclick="printLayout()" title="印刷する" aria-label="印刷する"><span class="ico">🖨</span><span class="lbl"> 印刷</span></button>
   </div>
 </header>
+<div class="ui-preview" role="note">
+  <span lang="fr">Aperçu en français · Aide et conditions en anglais, historique en japonais.</span>
+  <span lang="it">Anteprima in italiano · Guida e condizioni in inglese, cronologia in giapponese.</span>
+</div>
 <section class="release-notice" id="releaseNotice" aria-labelledby="releaseNoticeLabel" hidden>
   <div class="release-notice-copy"><strong id="releaseNoticeLabel"></strong><span id="releaseNoticeText"></span></div>
   <div class="release-notice-actions">
@@ -1016,7 +1027,7 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
       </div>
     </div>
     <a class="release-history only-ja" href="releases.html">更新履歴</a>
-    <a class="release-history only-en" href="releases.html" lang="en">Release notes (Japanese)</a>
+    <a class="release-history only-en" href="releases.html">Release notes (Japanese)</a>
     <details class="starters"><summary><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"/><path d="M2 7h14M8 7v9"/></svg><span data-en="Layout starters">配置テンプレート</span></summary>
       <label><span data-en="Plan labels">図面の表記</span><select id="starterLang"><option lang="ja" value="ja">日本語</option><option lang="en" value="en">English</option><option lang="ko" value="ko">한국어</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option></select></label>
       <div id="starterCards"></div>
@@ -2124,9 +2135,668 @@ const I18N_EN = {
 "¥1,480": "%PRICE%"
 };
 Object.keys(I18N_EN).forEach(k=>{ I18N_EN[k] = I18N_EN[k].replace(/%PRICE%/g, PRO_PRICE_EN); });
+const I18N_FR_IT = {
+  "配置テンプレート": ["Modèles de plan","Modelli di pianta"],
+  "図面の表記": ["Langue du plan","Lingua della pianta"],
+  "既存の図面を残して新しいシートを追加します。": ["Ajoute une feuille sans modifier les plans existants.","Aggiunge un foglio senza modificare le piante esistenti."],
+  "ガイドと作成メニュー": ["Guide et création","Guida e nuovi progetti"],
+  "シートを削除": ["Supprimer la feuille","Elimina foglio"],
+  "集中表示": ["Plein écran","Concentrazione"],
+  "通常表示": ["Quitter le plein écran","Esci da Concentrazione"],
+  "端末に保存済み": ["Enregistré ici","Salvato in locale"],
+  "未保存": ["Non enregistré","Non salvato"],
+  "保存待ち": ["En attente","In attesa"],
+  "図面を読み込めませんでした": ["Impossible de charger ce plan","Impossibile caricare la pianta"],
+  "この端末に保存できません。JSONで控えを保存してください": ["Échec de l’enregistrement local. Téléchargez une copie JSON.","Salvataggio locale non riuscito. Scarica una copia JSON."],
+  "A/B 案の比較": ["Comparer les variantes A/B","Confronta varianti A/B"],
+  "同じ図面から A/B 案を作る": ["Créer A/B à partir de ce plan","Crea A/B da questa pianta"],
+  "並べて比較・相談用PDF": ["Comparer / PDF de présentation","Confronta / PDF per consulenza"],
+  "元シートを残して独立した2案を作ります。シートを切り替えて編集できます。メモの追加・編集は既存のPro機能です。": ["Créez deux copies indépendantes sans toucher à l’original. Changez de feuille pour modifier une variante. L’ajout et la modification de notes nécessitent Pro.","Crea due copie indipendenti conservando l’originale. Cambia foglio per modificare una variante. Per aggiungere o modificare le note serve Pro."],
+  "図面の読み込み完了後に操作してください": ["Attendez la fin du chargement du plan","Attendi che la pianta sia caricata"],
+  "A/B 案を作りました。B 案を編集中です。元シートは保持しています。": ["Variantes A/B créées. Vous modifiez la B. L’original est conservé.","Varianti A/B create. Stai modificando la B. L’originale è conservato."],
+  "先に同じ図面から A/B 案を作ってください": ["Créez d’abord les variantes A/B d’un plan","Prima crea le varianti A/B di una pianta"],
+  "比較する組": ["Paire à comparer","Coppia da confrontare"],
+  "比較を準備中…": ["Préparation de la comparaison…","Preparazione del confronto…"],
+  "相談用PDFを保存": ["Enregistrer le PDF de présentation","Salva PDF per consulenza"],
+  "閉じる": ["Fermer","Chiudi"],
+  "席数・通路幅は検討の目安です。法令適合や安全を保証しません。最終判断は建築士・施工会社・所轄窓口へ確認してください。": ["Le nombre de places et les largeurs de passage sont indicatifs. Ils ne garantissent ni la conformité ni la sécurité. Consultez un architecte, une entreprise ou l’autorité locale avant de valider le projet.","Il numero di posti e le larghezze di passaggio sono stime. Non garantiscono la conformità o la sicurezza. Rivolgiti a un architetto, a un’impresa o all’ente locale prima di confermare il progetto."],
+  "通路幅の計測なし": ["Aucun passage mesuré","Nessuna misura dei passaggi"],
+  "メモなし": ["Aucune note","Nessuna nota"],
+  "メモ・通路幅の記録": ["Notes et mesures des passages","Note e misure dei passaggi"],
+  "通路幅（{n}）: {mm} mm": ["Passage ({n}) : {mm} mm","Passaggio ({n}): {mm} mm"],
+  "縮尺未校正：寸法は要確認": ["Échelle non réglée : vérifiez les dimensions","Scala non calibrata: verifica le dimensioni"],
+  "縮尺: 1px = {mm} mm": ["Échelle : 1 px = {mm} mm","Scala: 1 px = {mm} mm"],
+  "用紙に収めた比較図（縮尺固定ではありません）": ["Comparaison ajustée à la page (sans échelle fixe)","Confronto adattato alla pagina (senza scala fissa)"],
+  "比較画像を作れませんでした。図面を確認して開き直してください。": ["Impossible de créer la comparaison. Vérifiez les plans et réessayez.","Impossibile creare il confronto. Controlla le piante e riprova."],
+  "相談用PDFを保存しました": ["PDF de présentation enregistré","PDF per consulenza salvato"],
+  "MiseFits かんたん店舗レイアウトシミュレーター": ["MiseFits — création gratuite de plans de magasins","MiseFits — crea gratis piante di negozi"],
+  "メニュー": ["Menu","Menu"],
+  "ホームに戻る（作業中のシートは保持されます）": ["Retour à l’accueil (vos feuilles restent ouvertes)","Torna alla pagina iniziale senza perdere i fogli aperti"],
+  "ホームに戻る": ["Retour à l’accueil","Torna alla pagina iniziale"],
+  "かんたん店舗レイアウトシミュレーター": ["Plans et aménagement de magasins","Piante e arredi per negozi"],
+  "使い方ガイド": ["Guide","Guida"],
+  "図面読込": ["Ouvrir un plan","Apri pianta"],
+  "縮尺設定": ["Régler l’échelle","Imposta scala"],
+  "什器配置": ["Placer les éléments","Posiziona arredi"],
+  "出力": ["Exporter","Esporta"],
+  "料金・Pro": ["Tarifs / Pro","Prezzi / Pro"],
+  "English": ["日本語","日本語"],
+  "図面を画像で共有（写真・ドライブ・AirDrop など）": ["Partager le plan sous forme d’image (Photos, Drive, AirDrop, etc.)","Condividi la pianta come immagine (Foto, Drive, AirDrop e altro)"],
+  "図面を画像で共有": ["Partager le plan sous forme d’image","Condividi la pianta come immagine"],
+  "共有": ["Partager","Condividi"],
+  "プロジェクトをJSONで保存": ["Enregistrer le projet au format JSON","Salva il progetto in formato JSON"],
+  "保存(JSON)": ["Enregistrer (JSON)","Salva (JSON)"],
+  "保存したJSONを読み込む": ["Ouvrir un fichier JSON enregistré","Apri un file JSON salvato"],
+  "読込": ["Ouvrir","Apri"],
+  "PNGを書き出す": ["Exporter en PNG","Esporta PNG"],
+  "PDFを書き出す": ["Exporter en PDF","Esporta PDF"],
+  "印刷する": ["Imprimer","Stampa"],
+  "印刷": ["Imprimer","Stampa"],
+  "飲食店、美容室、教室、物販、クリニック、オフィスから、会議室、貸会場、宿泊、ギャラリー、イベントスペースまで、小さな現場のレイアウト検討に使えます。": ["Aménagez à l’échelle un restaurant, un café, un salon, une salle de cours, une boutique, une clinique, un bureau, une salle de réunion, un lieu de réception, une maison d’hôtes ou une galerie.","Progetta in scala ristoranti, bar, saloni, aule, negozi, ambulatori, uffici, sale riunioni, spazi per eventi, strutture ricettive e gallerie."],
+  "図面から": ["Avec un plan","Da una pianta"],
+  "PDF/画像を読み込む": ["Importer un PDF ou une image","Carica PDF o immagine"],
+  "白紙から": ["Feuille vierge","Da zero"],
+  "サイズ指定で作成": ["Saisir les dimensions","Inserisci dimensioni"],
+  "📘 はじめての方へ：使い方ガイド": ["📘 Pour commencer : guide rapide","📘 Per iniziare: guida rapida"],
+  "対応業種": ["Activités prises en charge","Settori supportati"],
+  "飲食": ["Restauration","Ristorazione"],
+  "美容": ["Salon","Salone"],
+  "教室": ["Salle de cours","Aula"],
+  "物販": ["Commerce","Negozio"],
+  "医療": ["Clinique","Ambulatorio"],
+  "オフィス": ["Bureau","Ufficio"],
+  "会議室": ["Réunion","Sala riunioni"],
+  "貸会場": ["Réception","Sala eventi"],
+  "宿泊": ["Hébergement","Alloggi"],
+  "ギャラリー": ["Galerie","Galleria"],
+  "アパレル": ["Prêt-à-porter","Abbigliamento"],
+  "イベント": ["Événements","Eventi"],
+  "図面シート": ["Feuilles","Fogli"],
+  "＋画像": ["+ Image","+ Immagine"],
+  "白紙作成": ["Feuille vierge","Nuovo foglio"],
+  "縮尺（実寸設定）": ["Échelle réelle","Scala reale"],
+  "図面が未選択です": ["Aucune feuille sélectionnée","Nessun foglio selezionato"],
+  "📏 2点クリックで縮尺を設定": ["📏 Régler l’échelle en 2 points","📏 Imposta la scala con 2 punti"],
+  "図面上で長さの分かる2点（寸法線の端など）をクリックし、実寸(mm)を入力します。": ["Cliquez sur deux points dont vous connaissez la distance (par exemple les extrémités d’une cote), puis saisissez la longueur réelle en mm.","Seleziona due punti di cui conosci la distanza, per esempio le estremità di una quota, e inserisci la lunghezza reale in mm."],
+  "グリッド / 吸着": ["Grille et alignement","Griglia e aggancio"],
+  "グリッドを表示": ["Afficher la grille","Mostra griglia"],
+  "グリッドに吸着": ["Aligner sur la grille","Aggancia alla griglia"],
+  "什器・壁に吸着（ガイド表示）": ["Aligner sur les éléments et les murs (repères)","Aggancia ad arredi e pareti (guide)"],
+  "間隔": ["Pas","Passo"],
+  "計測（通路幅チェック）": ["Mesures des passages","Misure dei passaggi"],
+  "📐 距離を測る": ["📐 Mesurer une distance","📐 Misura distanza"],
+  "最後の1本を取消": ["Annuler le dernier trait","Annulla ultima linea"],
+  "すべてクリア": ["Tout effacer","Cancella tutto"],
+  "通路幅の目安": ["Repères de largeur","Larghezze di riferimento"],
+  "600mm未満": ["moins de 600 mm","meno di 600 mm"],
+  "900mm未満": ["moins de 900 mm","meno di 900 mm"],
+  "900mm以上": ["900 mm ou plus","almeno 900 mm"],
+  "2点をクリック（タップ）すると実寸の距離を表示します。": ["Touchez deux points pour afficher la distance réelle. ","Tocca due punti per vedere la distanza reale. "],
+  "計測モード中に線をクリックすると、その1本だけ削除": ["En mode mesure, cliquez sur un trait pour le supprimer","In modalità misura, tocca una linea per eliminarla"],
+  "できます。計測線は保存・出力には含まれません。": [". Les mesures ne figurent pas sur les sorties PNG et PDF ordinaires.",". Le misure non compaiono nelle esportazioni PNG e PDF standard."],
+  "面積トレース": ["Tracé de surface","Traccia area"],
+  "✎ 輪郭をなぞる": ["✎ Tracer un contour","✎ Traccia contorno"],
+  "確定": ["Terminer","Fine"],
+  "図面の上をクリックしていくと輪郭ができ、": ["Cliquez sur le pourtour de la zone pour calculer ","Fai clic lungo il perimetro per calcolare "],
+  "囲んだ範囲の実寸面積": ["sa surface réelle","l’area reale"],
+  "が出ます。最初の点をもう一度クリック（または「確定」）で閉じます。計測線と違い、": [". Revenez au premier point ou cliquez sur « Terminer ». Les ",". Torna al primo punto o seleziona «Fine». I "],
+  "保存・PNG/PDF出力にも残ります": ["tracés sont enregistrés et inclus dans les exports PNG et PDF","contorni vengono salvati e inclusi nei file PNG e PDF"],
+  "什器・設備パーツ": ["Mobilier et équipements","Arredi e attrezzature"],
+  "業種カテゴリから選び、クリックで中央に追加、またはキャンバスへドラッグ＆ドロップ。": ["Choisissez une catégorie. Cliquez sur un élément pour l’ajouter au centre ou faites-le glisser sur le plan.","Scegli una categoria. Fai clic su un elemento per aggiungerlo al centro oppure trascinalo sulla pianta."],
+  "パーツを検索（例: 受付、ベッド、棚）": ["Chercher : table, lit, étagère…","Cerca: tavolo, letto, scaffale…"],
+  "パーツを検索": ["Rechercher un élément","Cerca elemento"],
+  "該当するパーツがありません。別の言葉で検索してください。": ["Aucun résultat. Essayez un autre mot.","Nessun risultato. Prova un’altra parola."],
+  "操作": ["Modifier","Modifica"],
+  "複製": ["Dupliquer","Duplica"],
+  "90°回転": ["Pivoter de 90°","Ruota di 90°"],
+  "前面へ": ["Avancer","Porta avanti"],
+  "背面へ": ["Reculer","Porta indietro"],
+  "削除": ["Supprimer","Elimina"],
+  "すべて削除": ["Tout supprimer","Elimina tutto"],
+  "ショートカット: M=計測 / Ctrl+Z=元に戻す / Ctrl+Shift+Z=やり直す / R=15°回転 / Shift+R=逆回転 / [ ]=±15° / 矢印キー=10mm移動（Shift で100mm） / N=次のパーツを選択（Shift+N で前） / Delete=削除 / Ctrl+D=複製 / Space+ドラッグ=画面移動 / ホイール=拡大縮小": ["Raccourcis : M = mesurer / Ctrl+Z = annuler / Ctrl+Maj+Z = rétablir / R = pivoter de 15° / Maj+R = sens inverse / [ ] = ±15° / flèches = déplacer de 10 mm (Maj : 100 mm) / N = élément suivant (Maj+N : précédent) / Suppr = supprimer / Ctrl+D = dupliquer / espace + glisser = déplacer la vue / molette = zoom","Scorciatoie: M = misura / Ctrl+Z = annulla / Ctrl+Maiusc+Z = ripeti / R = ruota di 15° / Maiusc+R = ruota all’indietro / [ ] = ±15° / frecce = sposta di 10 mm (Maiusc: 100 mm) / N = elemento successivo (Maiusc+N: precedente) / Canc = elimina / Ctrl+D = duplica / spazio + trascina = sposta vista / rotellina = zoom"],
+  "自由形状エディタ・PDF/画像トレース・什器ライブラリ拡張・高解像度出力・実寸スケール印刷・メモ機能を解放（買い切り・¥1,480）。無料の機能はこれまでどおりお使いいただけます。": ["Formes libres, tracé de surfaces, plus de 60 éléments en plus, export haute résolution, impression à l’échelle et notes (achat unique : %PRICE%). Les fonctions gratuites le restent.","Forme libere, tracciamento delle aree, oltre 60 arredi aggiuntivi, esportazione ad alta risoluzione, stampa in scala e note (acquisto unico: %PRICE%). Le funzioni gratuite restano tali."],
+  "¥1,480で購入する": ["Acheter pour %PRICE%","Acquista a %PRICE%"],
+  "📘 使い方と購入の流れ": ["📘 Détails de l’offre","📘 Funzioni incluse"],
+  "解放する": ["Activer","Attiva"],
+  "✅ MiseFits Proが有効です（このブラウザで解放済み）。": ["✅ MiseFits Pro est actif dans ce navigateur.","✅ MiseFits Pro è attivo in questo browser."],
+  "メモ": ["Notes","Note"],
+  "メモ#one": ["Note","Nota"],
+  "📌 メモを追加": ["📌 Ajouter une note","📌 Aggiungi nota"],
+  "集計": ["Récapitulatif","Riepilogo"],
+  "出力・印刷": ["Exporter et imprimer","Esporta e stampa"],
+  "用紙": ["Papier","Carta"],
+  "向きは図面に合わせ自動": ["Orientation selon le plan","Orientamento come la pianta"],
+  "縮尺": ["Échelle","Scala"],
+  "自動フィット": ["Ajuster à la page","Adatta alla pagina"],
+  "MiseFits Proについて": ["À propos de MiseFits Pro","Informazioni su MiseFits Pro"],
+  "📄 PDF出力": ["📄 Exporter en PDF","📄 Esporta PDF"],
+  "🖨 印刷": ["🖨 Imprimer","🖨 Stampa"],
+  "📤 画像を共有": ["📤 Partager l’image","📤 Condividi immagine"],
+  "📤 PDFを共有": ["📤 Partager le PDF","📤 Condividi PDF"],
+  "写真・ファイル・ドライブへの保存や、AirDrop・LINE・メールへの送信など、端末の共有メニューが開きます。": ["Ouvre le menu de partage de votre appareil pour enregistrer dans Photos, Fichiers ou Drive ou envoyer via AirDrop, WhatsApp, e-mail, etc.","Apre il menu di condivisione del dispositivo. Salva in Foto, File o Drive oppure invia con AirDrop, WhatsApp, email e altro."],
+  "現在表示中のシート（図面＋配置）を用紙に収めて出力します。操作用グリッドは出力されません。白紙シートの薄い1m目安線や、読み込んだ図面に含まれる線は出力されます。": ["Exporte la feuille actuelle (plan et aménagement) au format de la page, sans la grille de travail. Les repères de 1 m sur les feuilles vierges et les lignes des plans importés restent visibles.","Esporta il foglio corrente (pianta e arredi) adattandolo alla pagina, senza la griglia di lavoro. Restano visibili le guide da 1 m dei fogli vuoti e le linee delle piante importate."],
+  "MiseFitsの概要": ["À propos de MiseFits","Informazioni su MiseFits"],
+  "MiseFitsで始める": ["Pour commencer","Per iniziare"],
+  "お店や施設のレイアウトを、実寸で考える。": ["Aménagez votre espace à l’échelle.","Progetta il tuo spazio in scala."],
+  "PDFや画像の図面を読み込み、分かっている寸法から縮尺を合わせるだけ。図面がまだ無い時は、白紙サイズから配置を先に検討できます。": ["Importez votre plan en PDF ou en image, puis indiquez une distance connue pour régler l’échelle. Sans plan, partez des dimensions de la pièce.","Carica una pianta in PDF o come immagine e usa una misura nota per impostare la scala. Non hai una pianta? Parti dalle dimensioni della stanza."],
+  "利用シーン": ["Exemples d’utilisation","Esempi d’uso"],
+  "美容室": ["Salon de coiffure","Parrucchiere"],
+  "学習塾": ["Salle de cours","Aula"],
+  "花・物販": ["Fleuriste et commerce","Fiorista e negozio"],
+  "クリニック": ["Clinique","Ambulatorio"],
+  "ゲストハウス": ["Maison d’hôtes","Affittacamere"],
+  "図面を読み込む": ["Importer un plan","Carica pianta"],
+  "白紙から作る": ["Partir de zéro","Parti da zero"],
+  "かんたんなレイアウト検討の入口。": ["Testez un aménagement en quelques gestes.","Prova una disposizione in pochi passaggi."],
+  "ExcelやWordでセルや図形を並べるのはしんどい。": ["Tracer un plan avec les cellules d’un tableur est fastidieux. ","Disegnare una pianta con le celle di un foglio di calcolo è scomodo. "],
+  "でも、建築図面を本格的に引くほどでもない。MiseFitsは、自分のイメージでざっくりした配置を組んでみたい人向けの軽いシミュレーターです。": ["Inutile pour autant de maîtriser la CAO : avec MiseFits, vous testez vous-même vos idées d’aménagement.","Non serve imparare a usare un programma CAD. Con MiseFits puoi provare le tue idee di arredo in autonomia."],
+  "表計算より直感的": ["Plus simple qu’un tableur","Più semplice di un foglio di calcolo"],
+  "セル幅や図形位置の調整に時間を取られません。": ["Plus besoin de régler la largeur des cellules et d’aligner les formes.","Non devi più regolare le colonne o allineare le forme."],
+  "CADより軽い": ["Plus léger que la CAO","Più leggero di un CAD"],
+  "本格図面の前に、配置の当たりを試せます。": ["Testez vos idées avant de commander des plans définitifs.","Prova le idee prima di commissionare i disegni definitivi."],
+  "実寸で確認": ["Vérifiez les dimensions réelles","Verifica le misure reali"],
+  "mm単位の什器を図面上で動かして検討できます。": ["Déplacez les éléments dimensionnés en millimètres sur le plan.","Sposta sulla pianta gli arredi dimensionati in millimetri."],
+  "パーツを見る": ["Parcourir les éléments","Sfoglia arredi"],
+  "使い方を見る": ["Voir le guide","Vedi la guida"],
+  "読み込む、合わせる、置いてみる。": ["Importez. Réglez l’échelle. Aménagez.","Carica. Imposta la scala. Arreda."],
+  "PCでは細かく編集、スマホでは確認やざっくり配置。必要な操作を左パネルとキャンバスにまとめています。": ["Affinez le plan sur ordinateur ou esquissez-le sur téléphone. Tout se passe dans la barre latérale et sur le plan.","Rifinisci al computer, controlla o abbozza sul telefono. Tutto è nel pannello laterale e nell’area di lavoro."],
+  "図面か白紙を用意": ["Plan ou feuille vierge","Pianta o foglio vuoto"],
+  "PDF/画像、またはmm指定の白紙から始めます。": ["Partez d’un PDF, d’une image ou d’une feuille aux dimensions indiquées en mm.","Parti da un PDF, un’immagine o un foglio con dimensioni in mm."],
+  "縮尺を合わせる": ["Réglez l’échelle","Imposta la scala"],
+  "図面ありの場合は2点クリックで実寸(mm)に補正します。": ["Cliquez sur deux points du plan et indiquez la distance réelle en mm.","Seleziona due punti della pianta e indica la distanza reale in mm."],
+  "配置を試す": ["Essayez des variantes","Prova più disposizioni"],
+  "ジャンル別パーツを選んでキャンバスへ置きます。": ["Choisissez des éléments par catégorie et disposez-les sur le plan.","Scegli gli arredi per categoria e posizionali sulla pianta."],
+  "JSON保存": ["Enregistrez en JSON","Salva in JSON"],
+  "プロジェクトを書き出し、後日再編集できます。": ["Sauvegardez le projet pour le reprendre plus tard.","Salva il progetto per riprendere il lavoro più tardi."],
+  "図面画像、縮尺、什器の位置・サイズ・角度をまとめて保存します。": ["L’image du plan, l’échelle, la position, les dimensions et l’angle de chaque élément sont enregistrés.","Salva l’immagine della pianta, la scala e la posizione, le dimensioni e l’angolo di ogni arredo."],
+  "概要スライド": ["Présentation en images","Presentazione"],
+  "概要": ["Aperçu","Panoramica"],
+  "考え方": ["Pourquoi","Perché"],
+  "使い方": ["Mode d’emploi","Come si usa"],
+  "📏 縮尺設定モード：1点目をクリック": ["📏 Échelle : cliquez sur le premier point","📏 Scala: scegli il primo punto"],
+  "什器": ["Élément","Arredo"],
+  "メモを編集": ["Modifier la note","Modifica nota"],
+  "✎ 編集": ["✎ Modifier","✎ Modifica"],
+  "詳細の表示切替": ["Afficher/masquer les détails","Mostra/nascondi dettagli"],
+  "詳細 ▾": ["Détails ▾","Altro ▾"],
+  "選択を解除": ["Désélectionner","Deseleziona"],
+  "🖐 移動": ["🖐 Déplacer","🖐 Sposta"],
+  "⤢ サイズ・回転": ["⤢ Taille et rotation","⤢ Misure e rotazione"],
+  "幅 W(mm)": ["Largeur L (mm)","Larghezza L (mm)"],
+  "奥行 D(mm)": ["Profondeur P (mm)","Profondità P (mm)"],
+  "色": ["Couleur","Colore"],
+  "角度": ["Angle","Angolo"],
+  "15°刻み": ["Par pas de 15°","A passi di 15°"],
+  "反時計回り45°": ["45° à gauche","45° a sinistra"],
+  "反時計回り15°": ["15° à gauche","15° a sinistra"],
+  "時計回り15°": ["15° à droite","15° a destra"],
+  "時計回り45°": ["45° à droite","45° a destra"],
+  "元に戻す (Ctrl+Z)": ["Annuler (Ctrl+Z)","Annulla (Ctrl+Z)"],
+  "元に戻す": ["Annuler","Annulla"],
+  "戻す": ["Annuler","Annulla"],
+  "やり直す (Ctrl+Shift+Z)": ["Rétablir (Ctrl+Maj+Z)","Ripeti (Ctrl+Maiusc+Z)"],
+  "やり直す": ["Rétablir","Ripeti"],
+  "進む": ["Rétablir","Ripeti"],
+  "2点間の距離を測る": ["Mesurer la distance entre deux points","Misura la distanza tra due punti"],
+  "距離を測る": ["Mesurer une distance","Misura distanza"],
+  "計測": ["Mesurer","Misura"],
+  "よく使うパーツ": ["Éléments récents","Elementi recenti"],
+  "縮小": ["Zoom arrière","Riduci"],
+  "拡大": ["Zoom avant","Ingrandisci"],
+  "全体表示": ["Ajuster à l’écran","Adatta allo schermo"],
+  "MiseFitsを起動できませんでした": ["Impossible de lancer MiseFits","Impossibile avviare MiseFits"],
+  "図面の表示に必要なライブラリ（": ["Les bibliothèques nécessaires à l’affichage des plans (","Le librerie necessarie per mostrare le piante ("],
+  "）を読み込めませんでした。オフラインのとき、または社内ネットワークなどで外部CDNが遮断されているときに発生します。": [") n’ont pas pu être chargées. Vérifiez votre connexion et les restrictions éventuelles du réseau sur les CDN externes.",") non sono state caricate. Controlla la connessione e gli eventuali blocchi di rete sulle CDN esterne."],
+  "通信環境をご確認のうえ、ページを再読み込みしてください。作業中のデータは端末内に自動保存されているため、復旧後に復元できます。": ["Vérifiez la connexion et rechargez la page. Vous pourrez restaurer le travail enregistré automatiquement sur cet appareil.","Verifica la connessione e ricarica la pagina. Potrai ripristinare il lavoro salvato automaticamente sul dispositivo."],
+  "再読み込み": ["Recharger","Ricarica"],
+  "白紙シートを作成": ["Nouvelle feuille vierge","Nuovo foglio vuoto"],
+  "形状を選ぶ": ["Choisir une forme","Scegli forma"],
+  "矩形": ["Rectangle","Rettangolo"],
+  "L字": ["En L","A L"],
+  "コの字": ["En U","A U"],
+  "自由": ["Libre","Libera"],
+  "自由形状": ["Forme libre","Forma libera"],
+  "自由形状エディタ": ["éditeur de formes libres","editor di forme libere"],
+  "横幅 W(mm)": ["Largeur L (mm)","Larghezza L (mm)"],
+  "全体の横幅 W(mm)": ["Largeur totale L (mm)","Larghezza totale L (mm)"],
+  "全体の奥行 D(mm)": ["Profondeur totale P (mm)","Profondità totale P (mm)"],
+  "欠けの幅(mm)": ["Largeur de l’encoche (mm)","Larghezza rientranza (mm)"],
+  "欠けの奥行(mm)": ["Profondeur de l’encoche (mm)","Profondità rientranza (mm)"],
+  "欠けの位置": ["Position de l’encoche","Posizione rientranza"],
+  "左上": ["En haut à gauche","In alto a sinistra"],
+  "右上": ["En haut à droite","In alto a destra"],
+  "左下": ["En bas à gauche","In basso a sinistra"],
+  "右下": ["En bas à droite","In basso a destra"],
+  "開口部の幅(mm)": ["Largeur de l’ouverture (mm)","Larghezza apertura (mm)"],
+  "凹みの深さ(mm)": ["Profondeur du retrait (mm)","Profondità incavo (mm)"],
+  "開口部の向き": ["Côté ouvert","Lato aperto"],
+  "上が開口": ["En haut","In alto"],
+  "下が開口": ["En bas","In basso"],
+  "左が開口": ["À gauche","A sinistra"],
+  "右が開口": ["À droite","A destra"],
+  "形をリセット": ["Réinitialiser la forme","Reimposta forma"],
+  "頂点を1つ戻す": ["Annuler le dernier sommet","Annulla ultimo vertice"],
+  "辺をクリックすると頂点が増えます。頂点はドラッグで移動、ダブルクリックで削除できます。": ["Cliquez sur un bord pour ajouter un sommet. Faites-le glisser pour le déplacer ou double-cliquez pour le supprimer.","Fai clic su un lato per aggiungere un vertice. Trascinalo per spostarlo, fai doppio clic per eliminarlo."],
+  "延べ床面積の目安：—": ["Surface au sol estimée : —","Superficie stimata: —"],
+  "キャンセル": ["Annuler","Annulla"],
+  "この形で作成": ["Créer","Crea"],
+  "内容（改行できます）": ["Note (plusieurs lignes possibles)","Nota (anche su più righe)"],
+  "例）ここに電源が必要\n要確認：避難経路の幅": ["Ex. : prévoir une prise ici\nVérifier la largeur de l’issue","Es.: serve una presa qui\nControllare la larghezza dell’uscita"],
+  "黄": ["Jaune","Giallo"],
+  "赤": ["Rouge","Rosso"],
+  "青": ["Bleu","Blu"],
+  "緑": ["Vert","Verde"],
+  "保存": ["Enregistrer","Salva"],
+  "MiseFits Pro で次の機能が解放されます。": ["MiseFits Pro inclut :","MiseFits Pro include:"],
+  "買い切り／サブスクではありません・登録不要": ["Paiement unique, taxes comprises · sans abonnement ni compte","Pagamento unico, imposte incluse · senza abbonamento né account"],
+  "ライセンスキー": ["Clé de licence","Chiave di licenza"],
+  "＋PDF": ["+ PDF","+ PDF"],
+  "自由形状エディタ（斜め壁・変形物件を頂点単位で作成）": ["Éditeur de formes libres (murs inclinés et pièces irrégulières, sommet par sommet)","Editor di forme libere (pareti oblique e stanze irregolari, vertice per vertice)"],
+  "面積トレース（囲んだ範囲の実寸面積を自動計算）": ["Tracé de surface (calcul de la surface réelle d’une zone délimitée)","Tracciamento area (misura reale di qualsiasi zona delimitata)"],
+  "メモ機能（キャンバスに付箋を貼って残す）": ["Notes (annotations sur le plan)","Note (appunti sulla pianta)"],
+  "高解像度出力（PNG/PDFが4倍精細）": ["Export haute résolution (PNG/PDF ×4)","Esportazione ad alta risoluzione (PNG/PDF 4×)"],
+  "実寸スケール印刷（1:20〜1:200で出力）": ["Impression à l’échelle (de 1:20 à 1:200)","Stampa in scala (da 1:20 a 1:200)"],
+  "什器ライブラリ拡張（建築要素・設備など60点以上）": ["Bibliothèque étendue (plus de 60 portes, poteaux, équipements et autres éléments)","Libreria estesa (oltre 60 porte, colonne, attrezzature e altri elementi)"],
+  "詳しく見る": ["En savoir plus","Scopri di più"],
+  "購入後に表示されるライセンスキーで、そのまま解放できます（同じキーで最大5台まで）。": ["Activez Pro avec la clé affichée après l’achat (jusqu’à 5 appareils par clé). Paiement sécurisé par Stripe. La mention LINK.COM* figure sur le reçu et le relevé bancaire. ","Attiva Pro con la chiave mostrata dopo l’acquisto (fino a 5 dispositivi per chiave). Pagamento sicuro con Stripe. La ricevuta e l’estratto conto riportano LINK.COM*. "],
+  "すでにキーをお持ちの方": ["Vous avez déjà une clé ?","Hai già una chiave?"],
+  "プライバシー・免責": ["Confidentialité et avertissements","Privacy e avvertenze"],
+  "ここ企画": ["Koko Kikaku","Koko Kikaku"],
+  "SNSシェア": ["Partager","Condividi"],
+  "シェア": ["Partager","Condividi"],
+  "リンク": ["Lien","Link"],
+  "実寸スケール印刷・高解像度出力": ["impression à l’échelle et export haute résolution","stampa in scala ed esportazione ad alta risoluzione"],
+  "メモ機能": ["notes","note"],
+  "Pro什器": ["Élément Pro","Arredo Pro"],
+  "サイドバーの「MiseFits Pro」からライセンスキーを入力すると解放されます": ["Saisissez la clé de licence sous « MiseFits Pro » dans le volet latéral pour activer Pro","Inserisci la chiave di licenza in «MiseFits Pro» nel pannello laterale per attivare Pro"],
+  "この機能は MiseFits Pro でご利用いただけます": ["Cette fonction fait partie de MiseFits Pro","Questa funzione fa parte di MiseFits Pro"],
+  "「{label}」は MiseFits Pro の機能です。買い切りで次のすべてが解放されます。": ["« {label} » fait partie de MiseFits Pro. Un seul achat donne accès à toutes ces fonctions :","«{label}» fa parte di MiseFits Pro. Un solo acquisto sblocca tutte queste funzioni:"],
+  "ライセンスキーを入力してください。": ["Saisissez votre clé de licence.","Inserisci la chiave di licenza."],
+  "確認中…": ["Vérification…","Verifica…"],
+  "MiseFits Proを解放しました": ["MiseFits Pro activé","MiseFits Pro attivato"],
+  "このキーは上限の5台で使用中のため解放できません。端末の入れ替え（リセット）をご希望の場合はお問い合わせください。": ["Cette clé a atteint la limite de 5 appareils. Contactez-nous pour réinitialiser la liste.","Questa chiave ha raggiunto il limite di 5 dispositivi. Contattaci per reimpostare l’elenco."],
+  "無効なキーです。入力内容をご確認ください。": ["Clé incorrecte. Vérifiez votre saisie.","Chiave non valida. Controlla i dati inseriti."],
+  "確認に失敗しました。通信環境をご確認のうえ再度お試しください。": ["Vérification impossible. Vérifiez la connexion et réessayez.","Verifica non riuscita. Controlla la connessione e riprova."],
+  "このキーは返金済みのため使用できません。": ["Cette clé a été remboursée et ne peut plus être utilisée.","La chiave è stata rimborsata e non è più utilizzabile."],
+  "ラベル": ["Texte","Etichetta"],
+  "PDFを読み込みますか？\nOK: PDF / キャンセル: 画像": ["Importer un PDF ?\nOK : PDF / Annuler : image","Caricare un PDF?\nOK: PDF / Annulla: immagine"],
+  "未校正": ["Non réglée","Non calibrata"],
+  "配置を調整できます": ["Ajustez votre plan","Regola la disposizione"],
+  "次: パーツを追加": ["Ajoutez des éléments","Aggiungi arredi"],
+  "次: 縮尺を設定": ["Réglez l’échelle","Imposta scala"],
+  "席 {n}": ["{n} places","{n} posti"],
+  "席 {n}#one": ["1 place","1 posto"],
+  "パーツ {n}": ["{n} éléments","{n} elementi"],
+  "パーツ {n}#one": ["1 élément","1 elemento"],
+  "図面が大きく端末に自動保存できません。JSONで保存してください": ["Le plan est trop volumineux pour la sauvegarde automatique sur cet appareil. Enregistrez-le en JSON.","Pianta troppo grande per il salvataggio automatico su questo dispositivo. Salva in JSON."],
+  "自動保存できません": ["Sauvegarde automatique indisponible","Salvataggio automatico non disponibile"],
+  "このシートを削除しますか？（配置した什器も消えます）": ["Supprimer cette feuille et tous ses éléments ?","Eliminare il foglio e tutti i suoi arredi?"],
+  "サンプルデータが見つかりません。": ["Exemple introuvable.","Esempio non trovato."],
+  "サンプル図面を読み込みました（縮尺1:25として設定済み）": ["Exemple chargé (échelle 1:25)","Esempio caricato (scala 1:25)"],
+  "画像を読み込みました{keep}。「縮尺を設定」で実寸を合わせてください": ["Image chargée{keep}. Utilisez « Régler l’échelle » pour définir les dimensions réelles","Immagine caricata{keep}. Usa «Imposta scala» per calibrare le dimensioni reali"],
+  "PDFの読み込みに必要なライブラリを読み込めませんでした（オンライン環境が必要です）": ["Impossible de charger la bibliothèque PDF (connexion Internet requise)","Impossibile caricare la libreria PDF (è richiesta la connessione Internet)"],
+  "PDFを読み込みました{keep}。「縮尺を設定」で実寸を合わせてください": ["PDF chargé{keep}. Utilisez « Régler l’échelle » pour définir les dimensions réelles","PDF caricato{keep}. Usa «Imposta scala» per calibrare le dimensioni reali"],
+  "PDFを読み込めませんでした。別のPDF、または画像として書き出したものをお試しください": ["Impossible de lire ce PDF. Essayez un autre PDF ou convertissez-le d’abord en image","Impossibile leggere il PDF. Prova un altro PDF oppure convertilo prima in immagine"],
+  "（元の図面はシート一覧に残っています）": [" (le plan précédent reste dans la liste des feuilles)"," (la pianta precedente resta nell’elenco dei fogli)"],
+  "これ以上戻せません": ["Rien à annuler","Nessuna operazione da annullare"],
+  "頂点 {n}": ["{n} sommets","{n} vertici"],
+  "頂点 {n}#one": ["1 sommet","1 vertice"],
+  "三角形より少なくはできません": ["La forme doit comporter au moins 3 sommets","Servono almeno 3 vertici per una forma"],
+  "延べ床面積の目安：約 {a} m²": ["Surface au sol estimée : {a}","Superficie stimata: {a}"],
+  "頂点が足りません（3つ以上必要です）": ["Ajoutez au moins 3 sommets","Servono almeno 3 vertici"],
+  "形が潰れています。頂点を動かして面積のある形にしてください": ["La surface est nulle. Écartez les sommets","L’area è nulla. Allontana i vertici"],
+  "横幅・奥行を正しく入力してください": ["Indiquez une largeur et une profondeur valides","Inserisci larghezza e profondità valide"],
+  "欠けの寸法を正しく入力してください": ["Vérifiez les dimensions de l’encoche","Verifica le dimensioni della rientranza"],
+  "欠けの寸法が全体より大きくなっています。小さくしてください": ["L’encoche dépasse la pièce. Réduisez-la","La rientranza è più grande della stanza. Riducila"],
+  "白紙 {w}×{d}mm": ["Feuille {w}×{d} mm","Foglio {w}×{d} mm"],
+  "白紙({shape}) {w}×{d}mm": ["Feuille ({shape}) {w}×{d} mm","Foglio ({shape}) {w}×{d} mm"],
+  "白紙レイアウト（{shape}）を作成しました：延べ床 約{a}m²{keep}": ["Feuille ({shape}) créée : surface d’environ {a}{keep}","Foglio ({shape}) creato: superficie circa {a}{keep}"],
+  "1以上の数値(mm)を入力してください": ["Saisissez un nombre supérieur ou égal à 1 (mm)","Inserisci un numero di almeno 1 (mm)"],
+  "テキスト": ["Texte","Testo"],
+  "先に図面シートを読み込んでください": ["Ouvrez d’abord une feuille","Prima apri un foglio"],
+  "メモの内容を入力してください": ["Saisissez le texte de la note","Scrivi il testo della nota"],
+  "図面に付箋メモを貼り、施主や現場との確認事項を書き残せます（Pro機能）。": ["Épinglez des notes au plan pour garder en vue les points à vérifier avec votre client ou votre prestataire (Pro).","Aggiungi note sulla pianta per ricordarti cosa verificare con il cliente o il fornitore (Pro)."],
+  "まだメモはありません。": ["Aucune note pour le moment.","Ancora nessuna nota."],
+  "クリックでその位置へ移動": ["Cliquer pour y accéder","Fai clic per raggiungerla"],
+  "編集": ["Modifier","Modifica"],
+  "サイズ・回転モード：四隅ハンドルで変更できます": ["Taille et rotation : utilisez les poignées d’angle","Misure e rotazione: usa le maniglie agli angoli"],
+  "移動モード：ドラッグで移動のみ（サイズ/角度は下の数値で変更）": ["Déplacement : faites glisser pour déplacer. Utilisez les valeurs ci-dessous pour régler les dimensions et l’angle","Spostamento: trascina per spostare. Usa i valori sotto per modificare dimensioni e angolo"],
+  "閉じる ▴": ["Fermer ▴","Chiudi ▴"],
+  "トレース範囲": ["Surface tracée","Area tracciata"],
+  "{name}（約{a}m²）": ["{name} (env. {a})","{name} (circa {a})"],
+  "オブジェクト": ["Objet","Oggetto"],
+  "範囲": ["Zone","Area"],
+  "直径 φ(mm)": ["Diamètre φ (mm)","Diametro φ (mm)"],
+  "文字サイズ(px)": ["Taille du texte (px)","Dimensione testo (px)"],
+  "先に図面を読み込んでください": ["Ouvrez d’abord un plan","Prima apri una pianta"],
+  "📏 縮尺設定モード：1点目をクリック（キャンセルはEsc）": ["📏 Échelle : cliquez sur le premier point (Échap pour annuler)","📏 Scala: scegli il primo punto (Esc per annullare)"],
+  "📏 2点目をクリック": ["📏 Cliquez sur le second point","📏 Scegli il secondo punto"],
+  "この2点間の実際の長さを mm で入力してください（m・cm も可）：": ["Indiquez la distance réelle entre ces points en mm (ou en m ou cm, par ex. 4.5 m) :","Inserisci la distanza reale tra i due punti in mm (anche in m o cm, ad es. 4.5 m):"],
+  "長さを数字で入力してください（例：1200、1.2m、120cm）": ["Indiquez une longueur en chiffres (ex. : 1200, 1.2 m, 120 cm)","Inserisci una lunghezza in cifre (es. 1200, 1.2 m, 120 cm)"],
+  "{v} m（{m} mm）のことですか？\nOK：{m} mm として設定 / キャンセル：{v} mm のまま": ["Vouliez-vous dire {v} m ({m} mm) ?\nOK : utiliser {m} mm / Annuler : garder {v} mm","Intendevi {v} m ({m} mm)?\nOK: usa {m} mm / Annulla: mantieni {v} mm"],
+  "横幅 {w} mm × 奥行 {d} mm で作成しますか？（単位は mm です。9 m なら 9000）": ["Créer une feuille de {w} mm × {d} mm ? Les dimensions sont en millimètres (9 m = 9000).","Creare un foglio di {w} mm × {d} mm? Le misure sono in millimetri (9 m = 9000)."],
+  "図面とレイアウトのキャンバス": ["Zone de dessin du plan et de l’aménagement","Area di disegno della pianta e degli arredi"],
+  "縮尺を設定しました：1px = {v} mm": ["Échelle réglée : 1 px = {v} mm","Scala impostata: 1 px = {v} mm"],
+  "白紙サイズ{shape} <b>外形 {w} × {h} mm</b>": ["Feuille vierge{shape} <b>dimensions extérieures {w} × {h} mm</b>","Foglio vuoto{shape} <b>misure esterne {w} × {h} mm</b>"],
+  "（{shape}）": [" ({shape})"," ({shape})"],
+  "延べ床 約{a}m²": ["Surface au sol : env. {a}","Superficie: circa {a}"],
+  "1px = {v} mm / グリッド1マス ≈ {g}px": ["1 px = {v} mm / 1 carreau ≈ {g} px","1 px = {v} mm / 1 quadretto ≈ {g} px"],
+  "グリッド1マス ≈ {g}px": ["1 carreau ≈ {g} px","1 quadretto ≈ {g} px"],
+  "仮に 1px={v}mm": ["avec 1 px = {v} mm","ipotizzando 1 px = {v} mm"],
+  "「縮尺を設定」で実寸を合わせてください": ["Utilisez « Régler l’échelle » pour définir les dimensions réelles","Usa «Imposta scala» per calibrare le dimensioni reali"],
+  "{name} を追加": ["Ajouter : {name}","Aggiungi: {name}"],
+  "＋ 一覧": ["+ Tous les éléments","+ Tutti gli arredi"],
+  "パーツ一覧を開く": ["Ouvrir la liste des éléments","Apri elenco arredi"],
+  "白紙サイズ（{shape}）": ["Feuille vierge ({shape})","Foglio vuoto ({shape})"],
+  "白紙サイズ": ["Feuille vierge","Foglio vuoto"],
+  "図面範囲（余白含む）": ["Surface du plan (marges comprises)","Area della pianta (margini inclusi)"],
+  "図面シートを読み込むと、席数と面積を自動で集計します。": ["Ouvrez une feuille pour afficher les places et les surfaces calculées automatiquement.","Apri un foglio per calcolare automaticamente posti e superfici."],
+  "席・人数の目安": ["Places estimées","Posti stimati"],
+  "配置パーツ数": ["Éléments placés","Arredi inseriti"],
+  "什器の合計面積": ["Surface des éléments","Area totale arredi"],
+  "占有率": ["Occupation","Copertura"],
+  "席数は什器ごとの標準的な人数から自動計算した目安です（カウンター席は幅600mmで1席換算）。テキストは集計に含みません。": ["Le nombre de places est estimé d’après la capacité habituelle des éléments (comptoir : 1 place par 600 mm). Les textes ne sont pas comptés.","I posti sono stimati in base alla capienza tipica di ogni arredo (banconi: 1 posto ogni 600 mm). I testi sono esclusi."],
+  "📐 計測モード：1点目をクリック／既存の線をクリックで削除（終了はEsc）": ["📐 Mesure : cliquez sur le premier point ou sur un trait à supprimer (Échap pour quitter)","📐 Misura: scegli il primo punto o una linea da eliminare (Esc per uscire)"],
+  "📐 計測を終了": ["📐 Arrêter la mesure","📐 Termina misura"],
+  "先に「縮尺を設定」してください。未校正のままでは面積が正しく出ません": ["Réglez d’abord l’échelle. Avant cela, les surfaces sont inexactes","Prima imposta la scala. Senza calibrazione le aree non sono corrette"],
+  "✎ トレース：輪郭に沿ってクリック（最初の点で閉じる／Escで中止）": ["✎ Tracez le contour. Cliquez sur le premier point pour fermer (Échap pour annuler)","✎ Traccia il contorno. Tocca il primo punto per chiudere (Esc per annullare)"],
+  "トレースを中止しました": ["Tracé annulé","Tracciamento annullato"],
+  "✎ トレースを中止": ["✎ Annuler le tracé","✎ Annulla tracciamento"],
+  "✎ トレース：{n}点／現在 約{a}m²（最初の点で閉じる）": ["✎ Tracé : {n} points, env. {a} pour l’instant (revenez au premier point pour fermer)","✎ Contorno: {n} punti, circa {a} finora (torna al primo punto per chiudere)"],
+  "✎ トレース：{n}点（3点以上で閉じられます／Escで中止）": ["✎ Tracé : {n} points (fermer à partir de 3 points, Échap pour annuler)","✎ Contorno: {n} punti (chiudi da 3 punti in poi, Esc per annullare)"],
+  "3点以上必要です": ["Au moins 3 points requis","Servono almeno 3 punti"],
+  "面積が0になっています。線が交差していないか確認してください": ["Surface nulle. Vérifiez que les traits ne se croisent pas","Area nulla. Verifica che le linee non si incrocino"],
+  "トレース範囲：約 {a} m²": ["Surface tracée : env. {a}","Area tracciata: circa {a}"],
+  "取り消す計測線がありません": ["Aucun trait à annuler","Nessuna linea da annullare"],
+  "計測線を1本取り消しました": ["Dernier trait supprimé","Ultima linea rimossa"],
+  "計測線を削除しました": ["Trait de mesure supprimé","Linea di misura eliminata"],
+  "📐 2点目をクリック（終了はEsc）": ["📐 Cliquez sur le second point (Échap pour quitter)","📐 Scegli il secondo punto (Esc per uscire)"],
+  "📐 計測モード：1点目をクリック（終了はEsc）": ["📐 Mesure : cliquez sur le premier point (Échap pour quitter)","📐 Misura: scegli il primo punto (Esc per uscire)"],
+  "計測：{mm} mm": ["Distance : {mm} mm","Distanza: {mm} mm"],
+  "（通路としては狭めです）": [" (passage étroit)"," (passaggio stretto)"],
+  "計測線はありません": ["Aucun trait de mesure","Nessuna linea di misura"],
+  "計測線 {n} 本をすべて消しますか？": ["Supprimer les {n} traits de mesure ?","Eliminare tutte le {n} linee di misura?"],
+  "計測線をクリアしました": ["Mesures effacées","Misure cancellate"],
+  "削除するパーツがありません": ["Aucun élément à supprimer","Nessun elemento da eliminare"],
+  "このシートに配置した {n} 個のパーツをすべて削除しますか？\n（Ctrl+Z で元に戻せます）": ["Supprimer les {n} éléments de cette feuille ?\n(Ctrl+Z pour annuler.)","Eliminare tutti i {n} elementi del foglio?\n(Puoi annullare con Ctrl+Z.)"],
+  "このシートに配置した {n} 個のパーツをすべて削除しますか？\n（Ctrl+Z で元に戻せます）#one": ["Supprimer le seul élément de cette feuille ?\n(Ctrl+Z pour annuler.)","Eliminare l’unico elemento del foglio?\n(Puoi annullare con Ctrl+Z.)"],
+  "配置をすべて削除しました（Ctrl+Z で戻せます）": ["Tous les éléments supprimés (Ctrl+Z pour annuler)","Tutti gli elementi eliminati (Ctrl+Z per annullare)"],
+  "プロジェクトを保存しました": ["Projet enregistré","Progetto salvato"],
+  "シート": ["Feuille","Foglio"],
+  "プロジェクトを読み込みました（{n}件のシートは形式が不正なため除外）": ["Projet chargé ({n} feuilles non valides ignorées)","Progetto caricato ({n} fogli non validi ignorati)"],
+  "プロジェクトを読み込みました（{n}件のシートは形式が不正なため除外）#one": ["Projet chargé (1 feuille non valide ignorée)","Progetto caricato (1 foglio non valido ignorato)"],
+  "プロジェクトを読み込みました": ["Projet chargé","Progetto caricato"],
+  "図面がありません": ["Aucun plan ouvert","Nessuna pianta aperta"],
+  "縮尺を設定してから実寸出力してください（未校正の図面では正確な縮尺になりません）": ["Réglez l’échelle avant d’exporter à l’échelle réelle pour éviter les erreurs de dimensions","Calibra la scala prima di esportare in scala reale per evitare errori nelle dimensioni"],
+  "実寸スケール印刷と高解像度出力は Pro 機能です。": ["L’impression à l’échelle et l’export haute résolution nécessitent Pro.","La stampa in scala e l’esportazione ad alta risoluzione richiedono Pro."],
+  "Pro: 4倍精細で書き出します。": ["Pro : export en résolution ×4.","Pro: esportazione con risoluzione 4×."],
+  "1:{s} で出力すると用紙上で約 {w}×{h} mm になります。": ["Au 1:{s}, le plan mesurera environ {w}×{h} mm sur papier.","In scala 1:{s}, la pianta misurerà circa {w}×{h} mm sulla carta."],
+  " 印刷時はプリンタ設定の倍率を「100%（実際のサイズ）」にしてください。": [" Dans les réglages de l’imprimante, choisissez « 100 % (taille réelle) »."," Nelle impostazioni di stampa scegli «100% (dimensioni effettive)»."],
+  "MiseFitsで作成したレイアウト図": ["Plan réalisé avec MiseFits","Pianta creata con MiseFits"],
+  "共有メニューを開きました": ["Menu de partage ouvert","Menu di condivisione aperto"],
+  "共有できなかったため、ファイルとして保存します": ["Partage impossible. Enregistrement dans un fichier.","Condivisione non riuscita. Salvataggio su file."],
+  "この端末は共有に未対応のため、PNGとして保存します": ["Partage indisponible sur cet appareil. Enregistrement en PNG.","Condivisione non supportata dal dispositivo. Salvataggio in PNG."],
+  "MiseFits レイアウト": ["Plan MiseFits","Pianta MiseFits"],
+  "この端末は共有に未対応のため、PDFとして保存します": ["Partage indisponible sur cet appareil. Enregistrement en PDF.","Condivisione non supportata dal dispositivo. Salvataggio in PDF."],
+  "PNGを書き出しました（{w}×{h}px）": ["PNG exporté ({w}×{h} px)","PNG esportato ({w}×{h} px)"],
+  "PNGを書き出しました": ["PNG exporté","PNG esportato"],
+  "PDFを書き出しました": ["PDF exporté","PDF esportato"],
+  "PDFライブラリの読み込みに失敗しました（オンライン環境が必要）": ["Impossible de charger la bibliothèque PDF (connexion Internet requise)","Impossibile caricare la libreria PDF (è richiesta la connessione Internet)"],
+  "1:{s} では用紙に収まりません（必要 {w}×{h}mm）。": ["Au 1:{s}, le plan dépasse le format du papier (il faut {w}×{h} mm). ","In scala 1:{s} la pianta non entra nel foglio (servono {w}×{h} mm). "],
+  "用紙を大きくするか、縮尺の数字を大きくしてください。": ["Choisissez un format de papier plus grand ou réduisez l’échelle.","Scegli un foglio più grande oppure riduci la scala."],
+  "1:{s} で印刷します。プリンタ設定の倍率を必ず「100%（実際のサイズ）」にしてください": ["Impression au 1:{s}. Réglez l’imprimante sur « 100 % (taille réelle) »","Stampa in scala 1:{s}. Imposta la stampante su «100% (dimensioni effettive)»"],
+  "印刷ダイアログを準備しました": ["Boîte de dialogue d’impression prête","Finestra di stampa pronta"],
+  "これ以上は戻せません": ["Rien à annuler","Nessuna operazione da annullare"],
+  "これ以上は進めません": ["Rien à rétablir","Nessuna operazione da ripetere"],
+  "元に戻しました": ["Action annulée","Operazione annullata"],
+  "やり直しました": ["Action rétablie","Operazione ripetuta"],
+  "図面が大きいため自動保存できません。💾 保存(JSON) でファイルに保存してください": ["Ce plan est trop volumineux pour la sauvegarde automatique. Utilisez 💾 Enregistrer (JSON).","Pianta troppo grande per il salvataggio automatico. Usa 💾 Salva (JSON)."],
+  "前回の作業データが見つかりました。復元しますか？": ["Nous avons retrouvé votre travail. Le restaurer ?","È stato trovato un lavoro precedente. Ripristinarlo?"],
+  "MiseFits | かんたん店舗レイアウトシミュレーター": ["MiseFits : plans et aménagement de magasins gratuits","MiseFits: piante e arredi per negozi gratis"],
+  "ExcelやWordより気軽に、お店や施設のレイアウトを実寸で試せるMiseFits。": ["Aménagez un restaurant, une boutique ou une pièce à l’échelle. Gratuit, sans inscription.","Progetta in scala un ristorante, un negozio o una stanza. Gratis, senza registrazione."],
+  "共有リンクをコピーしました": ["Lien copié","Link copiato"],
+  "このURLをコピーしてください": ["Copiez cette adresse","Copia questo URL"],
+  "読み込みに失敗しました": ["Impossible d’ouvrir le fichier","Impossibile aprire il file"],
+  "MiseFits｜店舗・間取りの2Dレイアウト｜ここ企画": ["MiseFits — Création de plans de magasins et restaurants · Koko Kikaku","MiseFits — Piante di ristoranti e negozi · Koko Kikaku"],
+  "__META_DESC__": ["MiseFits, par Koko Kikaku, permet de dessiner des plans en 2D pour les cafés, restaurants, boutiques et pièces. Importez un PDF, réglez l’échelle et placez le mobilier aux dimensions réelles. Commencez gratuitement, sans inscription.","Con MiseFits di Koko Kikaku crei piante 2D per bar, ristoranti, negozi e stanze. Importa un PDF, imposta la scala e posiziona gli arredi in dimensioni reali. Inizia gratis, senza registrazione."],
+  "建築要素": ["Éléments du bâtiment","Elementi architettonici"],
+  "片開きドア": ["Porte simple","Porta a un’anta"],
+  "両開きドア": ["Porte double","Porta a due ante"],
+  "引戸": ["Porte coulissante","Porta scorrevole"],
+  "自動ドア": ["Porte automatique","Porta automatica"],
+  "窓": ["Fenêtre","Finestra"],
+  "柱（角）": ["Poteau carré","Pilastro quadrato"],
+  "柱（丸）": ["Poteau rond","Colonna tonda"],
+  "階段": ["Escalier","Scale"],
+  "エレベーター": ["Ascenseur","Ascensore"],
+  "PS（配管）": ["Gaine technique","Cavedio tecnico"],
+  "バリアフリー・設備": ["Accessibilité et réseaux","Accessibilità e impianti"],
+  "車椅子転回 φ1500": ["Rotation de fauteuil roulant Ø 1500","Rotazione sedia a rotelle Ø 1500"],
+  "多目的トイレ": ["WC accessible","WC accessibile"],
+  "手すり": ["Main courante","Corrimano"],
+  "スロープ": ["Rampe","Rampa"],
+  "消火器": ["Extincteur","Estintore"],
+  "分電盤": ["Tableau électrique","Quadro elettrico"],
+  "室外機": ["Unité extérieure de climatisation","Unità esterna climatizzatore"],
+  "共通・受付": ["Accueil et espaces communs","Accoglienza e aree comuni"],
+  "受付カウンター": ["Banque d’accueil","Banco accoglienza"],
+  "レジ台": ["Caisse","Cassa"],
+  "待合ベンチ": ["Banc d’attente","Panca d’attesa"],
+  "丸イス": ["Tabouret rond","Sgabello tondo"],
+  "角イス": ["Tabouret carré","Sgabello quadrato"],
+  "ソファ": ["Canapé","Divano"],
+  "間仕切り": ["Cloison","Divisorio"],
+  "収納棚": ["Étagère de rangement","Scaffale"],
+  "飲食店": ["Restaurant et café","Ristorante e bar"],
+  "2人テーブル": ["Table pour 2","Tavolo per 2"],
+  "4人テーブル": ["Table pour 4","Tavolo per 4"],
+  "丸テーブル2人": ["Table ronde pour 2","Tavolo tondo per 2"],
+  "丸テーブル4人": ["Table ronde pour 4","Tavolo tondo per 4"],
+  "カウンター席": ["Places au comptoir","Posti al bancone"],
+  "ドリンク台": ["Emplacement boissons","Postazione bevande"],
+  "6人テーブル": ["Table pour 6","Tavolo per 6"],
+  "ボックス席4人": ["Box de 4 places","Box per 4"],
+  "券売機": ["Borne de commande ou de paiement","Chiosco ordini o biglietti"],
+  "ビールサーバー": ["Tireuse à bière","Spillatore di birra"],
+  "POSレジ": ["Terminal de caisse","Terminale POS"],
+  "子供椅子": ["Chaise haute","Seggiolone"],
+  "パン陳列棚": ["Présentoir à pain","Espositore pane"],
+  "バゲットスタンド": ["Présentoir à baguettes","Portabaguette"],
+  "トレー・トング台": ["Plateaux et pinces","Vassoi e pinze"],
+  "生花冷蔵庫": ["Vitrine réfrigérée pour fleurs","Vetrina refrigerata per fiori"],
+  "花の水揚げ台": ["Évier de préparation des fleurs","Lavello per fiori"],
+  "ひな段花台": ["Présentoir à fleurs à étages","Espositore fiori a ripiani"],
+  "注文品受取棚": ["Étagère de retrait des commandes","Scaffale ritiro ordini"],
+  "袋詰め作業台": ["Table d’emballage","Tavolo confezionamento"],
+  "トレー返却台": ["Retour des plateaux","Reso vassoi"],
+  "物販・花・食料品": ["Commerce, fleurs et alimentation","Negozio, fiori e alimentari"],
+  "陳列テーブル": ["Table d’exposition","Tavolo espositivo"],
+  "壁面棚": ["Étagère murale","Mensola a muro"],
+  "ハンガーラック": ["Portant","Appendiabiti"],
+  "ショーケース": ["Vitrine","Vetrina"],
+  "花桶台": ["Support de seaux à fleurs","Supporto secchi per fiori"],
+  "冷蔵ケース": ["Vitrine réfrigérée","Vetrina refrigerata"],
+  "カゴ置き": ["Support à paniers","Portacestini"],
+  "ゴンドラ什器": ["Gondole","Scaffale a gondola"],
+  "試着室": ["Cabine d’essayage","Camerino"],
+  "レジカウンターL字": ["Caisse en L","Cassa a L"],
+  "エンド陳列": ["Tête de gondole","Testata di gondola"],
+  "カート置場": ["Emplacement chariots","Area carrelli"],
+  "美容・サロン": ["Coiffure et beauté","Parrucchiere ed estetica"],
+  "セット椅子": ["Fauteuil de coiffure","Poltrona da parrucchiere"],
+  "ミラー面": ["Miroir","Specchio"],
+  "シャンプー台": ["Bac à shampoing","Lavatesta"],
+  "施術ベッド": ["Table de soins","Lettino trattamenti"],
+  "ワゴン": ["Chariot","Carrello"],
+  "ドライヤー席": ["Fauteuil avec casque","Poltrona con casco"],
+  "ネイルテーブル": ["Table de manucure","Tavolo manicure"],
+  "アイラッシュ台": ["Lit pour cils","Lettino per ciglia"],
+  "サロン受付": ["Accueil du salon","Reception salone"],
+  "タオル棚": ["Étagère à serviettes","Ripiano per asciugamani"],
+  "フットバス": ["Bain de pieds","Vasca pedicure"],
+  "教室・オフィス": ["Classe et bureau","Aula e ufficio"],
+  "1人デスク": ["Bureau individuel","Scrivania singola"],
+  "2人机": ["Bureau double","Scrivania doppia"],
+  "会議テーブル": ["Table de réunion","Tavolo riunioni"],
+  "ホワイトボード": ["Tableau blanc","Lavagna bianca"],
+  "ロッカー": ["Casier","Armadietto"],
+  "複合機": ["Photocopieur","Fotocopiatrice"],
+  "4人島デスク": ["Îlot de 4 bureaux","Isola da 4 postazioni"],
+  "書庫・キャビネット": ["Classeur à tiroirs","Cassettiera archivio"],
+  "学習机": ["Bureau d’élève","Banco scolastico"],
+  "集中ブース": ["Cabine de travail","Cabina di lavoro"],
+  "サーバーラック": ["Baie de serveurs","Armadio server"],
+  "クリニック・ケア": ["Santé et soins","Ambulatorio e assistenza"],
+  "診察ベッド": ["Table d’examen","Lettino visite"],
+  "診察デスク": ["Bureau de consultation","Scrivania medico"],
+  "医療ワゴン": ["Chariot médical","Carrello medico"],
+  "衝立": ["Paravent","Paravento"],
+  "待合3席": ["Sièges d’attente (3)","Sedute d’attesa (3)"],
+  "手洗い": ["Lavabo","Lavabo"],
+  "ジム・宿泊・ランドリー": ["Sport, hébergement et laverie","Palestra, alloggio e lavanderia"],
+  "ランニングマシン": ["Tapis de course","Tapis roulant"],
+  "マット": ["Tapis de sol","Tappetino"],
+  "更衣ロッカー": ["Casiers de vestiaire","Armadietti spogliatoio"],
+  "シングルベッド": ["Lit simple","Letto singolo"],
+  "洗濯機": ["Lave-linge","Lavatrice"],
+  "乾燥機": ["Sèche-linge","Asciugatrice"],
+  "作業/たたみ台": ["Table de pliage","Tavolo per piegare"],
+  "厨房・水回り": ["Cuisine et sanitaires","Cucina e sanitari"],
+  "シンク": ["Évier","Lavello"],
+  "二槽シンク": ["Évier double","Lavello doppio"],
+  "コンロ台": ["Plaque de cuisson","Piano cottura"],
+  "冷蔵庫": ["Réfrigérateur","Frigorifero"],
+  "冷凍庫": ["Congélateur","Congelatore"],
+  "作業台": ["Plan de travail","Piano di lavoro"],
+  "トイレ": ["WC","WC"],
+  "手洗い器": ["Lave-mains","Lavamani"],
+  "フライヤー": ["Friteuse","Friggitrice"],
+  "オーブン": ["Four","Forno"],
+  "製氷機": ["Machine à glaçons","Fabbricatore di ghiaccio"],
+  "食器洗浄機": ["Lave-vaisselle","Lavastoviglie"],
+  "レンジフード": ["Hotte","Cappa"],
+  "食器棚": ["Étagère à vaisselle","Scaffale stoviglie"],
+  "グリストラップ": ["Bac à graisse","Degrassatore"],
+  "会議室・セミナー": ["Réunion et séminaire","Riunioni e seminari"],
+  "長机（会議用）": ["Table de séminaire","Tavolo da seminario"],
+  "スタッキングチェア": ["Chaise empilable","Sedia impilabile"],
+  "演台": ["Pupitre","Leggio"],
+  "スクリーン": ["Écran de projection","Schermo proiezione"],
+  "プロジェクター台": ["Chariot pour projecteur","Carrello proiettore"],
+  "ステージ台（小）": ["Petite estrade","Pedana piccola"],
+  "貸会場・レンタルスペース": ["Salles et espaces à louer","Sale e spazi in affitto"],
+  "折りたたみ長机": ["Table pliante longue","Tavolo pieghevole lungo"],
+  "パイプ椅子": ["Chaise pliante","Sedia pieghevole"],
+  "円卓（宴会用）": ["Table ronde de banquet","Tavolo tondo da banchetto"],
+  "可動間仕切り": ["Cloison mobile","Parete mobile"],
+  "クロークハンガー": ["Portant de vestiaire","Appendiabiti guardaroba"],
+  "組立ステージ": ["Scène modulaire","Palco modulare"],
+  "宿泊・ゲストハウス": ["Hôtel et maison d’hôtes","Hotel e affittacamere"],
+  "ダブルベッド": ["Lit double","Letto matrimoniale"],
+  "2段ベッド": ["Lits superposés","Letto a castello"],
+  "荷物置き": ["Porte-bagages","Portabagagli"],
+  "貴重品ロッカー": ["Casier sécurisé","Armadietto portavalori"],
+  "シャワーユニット": ["Cabine de douche","Cabina doccia"],
+  "ユニットバス": ["Bloc sanitaire","Modulo bagno"],
+  "ギャラリー・工房": ["Galerie et atelier","Galleria e laboratorio"],
+  "展示パネル": ["Panneau d’exposition","Pannello espositivo"],
+  "展示台": ["Socle","Piedistallo"],
+  "作業台（工房）": ["Établi","Banco da lavoro"],
+  "イーゼル": ["Chevalet","Cavalletto"],
+  "ピクチャーレール壁": ["Mur avec cimaise","Parete con binario per quadri"],
+  "工具棚": ["Étagère à outils","Scaffale attrezzi"],
+  "窯・電気炉": ["Four de céramique","Forno per ceramica"],
+  "アパレル・衣料品": ["Prêt-à-porter","Abbigliamento"],
+  "マネキン": ["Mannequin","Manichino"],
+  "壁面ハンガー": ["Tringle murale","Barra a parete"],
+  "島什器ラック": ["Portant central","Stand centrale"],
+  "姿見ミラー": ["Miroir en pied","Specchio a figura intera"],
+  "ストック棚": ["Étagère de réserve","Scaffale di magazzino"],
+  "アクセサリーケース": ["Vitrine d’accessoires","Vetrina accessori"],
+  "包装台": ["Comptoir d’emballage","Banco confezioni"],
+  "ライブ・イベント": ["Concerts et événements","Concerti ed eventi"],
+  "ステージ": ["Scène","Palco"],
+  "スピーカー": ["Enceinte","Altoparlante"],
+  "PA・音響ブース": ["Régie son","Regia audio"],
+  "ドリンクカウンター": ["Comptoir de bar","Bancone bar"],
+  "DJブース": ["Cabine DJ","Postazione DJ"],
+  "物販テーブル": ["Table de vente","Tavolo merchandising"],
+  "柵・バリケード": ["Barrière de foule","Transenna"],
+  "自由図形": ["Formes simples","Forme base"],
+  "四角": ["Rectangle","Rettangolo"],
+  "丸": ["Cercle","Cerchio"],
+  "🌐 English": ["🌐 日本語","🌐 日本語"],
+  "¥1,480": ["%PRICE%","%PRICE%"]
+};
+const I18N_OTHER_LABELS = {
+  "Selected area": ["Zone sélectionnée","Area selezionata"],
+  "Total 48 m²": ["Total : 48 m²","Totale: 48 m²"],
+  "Place furniture on a floor plan.": ["Disposer le mobilier sur un plan.","Posiziona gli arredi sulla pianta."],
+  "Trace an area and print to scale.": ["Délimiter une zone et imprimer à l’échelle.","Delimita un’area e stampa in scala."],
+  "How much room for seating?": ["Quelle surface pour les places assises ?","Quanto spazio per i posti a sedere?"],
+  "Restore purchase": ["Restaurer l’achat","Ripristina acquisto"],
+  "Back to editor": ["Retour au plan","Torna all’editor"],
+  "PREVIEW": ["APERÇU","ANTEPRIMA"],
+  "Close": ["Fermer","Chiudi"],
+  "Try the sample without changing your work.": ["Essayez l’exemple sans modifier votre travail.","Prova l’esempio senza modificare il tuo lavoro."],
+  "Free · ": ["Gratuit · ","Gratis · "],
+  "Purchases and restore are not configured in this build. You can keep editing for free.": ["Les achats et la restauration ne sont pas configurés dans cette version. Vous pouvez continuer gratuitement.","Gli acquisti e il ripristino non sono configurati in questa versione. Puoi continuare gratis."],
+  "Purchases are unavailable. Free editing still works.": ["Achats indisponibles. La création gratuite reste accessible.","Acquisti non disponibili. Puoi continuare a modificare gratis."],
+  "Checking Google Play…": ["Vérification sur Google Play…","Verifica su Google Play…"],
+  "Reconnect to Google Play and check again.": ["Reconnectez-vous à Google Play et vérifiez à nouveau.","Riconnettiti a Google Play e riprova."],
+  "Could not verify your purchase. Try restoring it.": ["Achat non vérifié. Essayez de le restaurer au lieu de racheter.","Impossibile verificare l’acquisto. Prova a ripristinarlo, non acquistare di nuovo."],
+  "Payment pending. Restore once payment is complete.": ["Paiement en attente. Restaurez l’achat une fois le paiement terminé.","Pagamento in sospeso. Ripristina l’acquisto al termine del pagamento."],
+  "Pro is active in this app.": ["Pro est actif dans cette application.","Pro è attivo in questa app."],
+  "Confirming your purchase…": ["Confirmation de l’achat…","Conferma dell’acquisto…"],
+  "Confirmation incomplete. Reconnect and restore.": ["Confirmation incomplète. Reconnectez-vous et restaurez l’achat.","Conferma incompleta. Riconnettiti e ripristina l’acquisto."],
+  "One-time purchase for Android. Web licence sold separately.": ["Achat unique pour Android. Licence Web vendue séparément.","Acquisto unico per Android. Licenza web venduta separatamente."],
+  "Opening Google Play…": ["Ouverture de Google Play…","Apertura di Google Play…"],
+  "Purchase cancelled.": ["Achat annulé.","Acquisto annullato."],
+  "Manage Pro": ["Gérer Pro","Gestisci Pro"],
+  "Compare floor areas": ["Comparer des surfaces","Confronta superfici"],
+  "Try the Pro sample": ["Essayer l’exemple Pro","Prova l’esempio Pro"],
+  "Buy Pro · ": ["Acheter Pro · ","Acquista Pro · "],
+  "Check again": ["Vérifier à nouveau","Verifica di nuovo"],
+  "One-time Web licence. No subscription.": ["Licence Web à paiement unique. Sans abonnement.","Licenza web con pagamento unico. Nessun abbonamento."],
+  "Review Pro · ": ["Détails de Pro · ","Dettagli Pro · "],
+  " requires Pro.": [" nécessite Pro."," richiede Pro."],
+  "Try area calculation": ["Essayer le calcul de surface","Prova il calcolo dell’area"],
+  "Privacy policy": ["Confidentialité (anglais et japonais)","Privacy (inglese e giapponese)"],
+  "Updates & support": ["Nouveautés et assistance","Novità e assistenza"],
+  "Pro demo · Exit": ["Quitter la démo Pro","Esci dalla demo Pro"],
+  "Sign in to Pro demo": ["Se connecter à la démo Pro","Accedi alla demo Pro"],
+  "Pro demo · Temporary workspace. Export before leaving.": ["Démo Pro : espace temporaire. Exportez votre travail avant de quitter.","Demo Pro: area temporanea. Esporta il lavoro prima di uscire."],
+  "Google Play did not respond. Check your connection and try again.": ["Google Play ne répond pas. Vérifiez votre connexion et réessayez.","Google Play non risponde. Controlla la connessione e riprova."],
+  "Checking purchases with Google Play…": ["Vérification des achats sur Google Play…","Verifica degli acquisti su Google Play…"],
+  "Waiting for Google Play to sync. We will check again. Do not buy again.": ["Synchronisation avec Google Play en cours. Nouvelle vérification à venir. Ne rachetez pas Pro.","Sincronizzazione con Google Play in corso. Seguirà una nuova verifica. Non riacquistare Pro."],
+  "No purchase found yet. Check your Google Play account and try Restore purchase again in a few minutes. Do not buy again.": ["Achat introuvable pour le moment. Vérifiez votre compte Google Play puis réessayez « Restaurer l’achat » dans quelques minutes. Ne rachetez pas Pro.","Acquisto non ancora trovato. Controlla l’account Google Play e riprova «Ripristina acquisto» tra qualche minuto. Non riacquistare Pro."],
+  "Release notes (Japanese)": ["Notes de version (japonais)","Note di rilascio (giapponese)"],
+  "Restaurant floor plans": ["Plans de restaurants (anglais)","Piante di ristoranti (inglese)"],
+  "Fixture sizes": ["Dimensions du mobilier (anglais)","Dimensioni arredi (inglese)"],
+  "Pricing": ["Tarifs (anglais)","Prezzi (inglese)"],
+  "Terms & refunds": ["Conditions et remboursements (anglais)","Condizioni e rimborsi (inglese)"],
+  "Contact": ["Contact","Contatti"],
+  "Not yet available in your region": ["Indisponible dans votre région","Non disponibile nella tua regione"],
+  "MiseFits Pro is not yet available in your region.": ["MiseFits Pro n’est pas encore disponible dans votre région.","MiseFits Pro non è ancora disponibile nella tua regione."],
+  "What's new": ["Nouveautés","Novità"],
+  "3 new Pro layouts and 9 fixtures": ["Pro : 3 modèles et 9 éléments en plus","Pro: 3 nuovi modelli e 9 arredi"],
+  "Pro now has bakery, florist and takeaway layouts, plus 9 new fixtures.": ["Nouveaux plans pour boulangeries, fleuristes et vente à emporter, avec 9 éléments supplémentaires.","Nuove piante per panifici, fioristi e locali da asporto, con 9 arredi in più."],
+  "Notes (Japanese)": ["Détails (japonais)","Dettagli (giapponese)"],
+  "Dismiss": ["Fermer","Chiudi"],
+  "Latest update": ["Dernière mise à jour","Ultimo aggiornamento"],
+  "Open Layout starters to add a bakery, florist or takeaway shop on a new sheet. Find the bread rack, flower cooler and order pickup shelf under Retail, florist & grocery.": ["Ouvrez « Modèles de plan » pour créer une boulangerie, un fleuriste ou un commerce à emporter sur une nouvelle feuille. Les présentoirs à pain, vitrines réfrigérées pour fleurs et étagères de retrait sont dans « Commerce, fleurs et alimentation ».","Apri «Modelli di pianta» per creare un panificio, un fiorista o un locale da asporto su un nuovo foglio. Espositori per il pane, vetrine refrigerate per fiori e scaffali per il ritiro sono in «Negozio, fiori e alimentari»."],
+  "Plans now save during continuous edits. An unreadable JSON file leaves your drawing intact.": ["La sauvegarde automatique fonctionne même pendant les modifications en continu. Un fichier JSON illisible ne remplace pas le plan en cours.","La pianta viene salvata anche durante modifiche continue. Un file JSON illeggibile non sostituisce la pianta aperta."]
+};
+function additionalCopy(d,key,fallback){
+  if((MF_UI_LANG==='fr'||MF_UI_LANG==='it') && Object.hasOwn(d,key)){
+    return d[key][MF_UI_LANG==='fr'?0:1].replace(/%PRICE%/g,PRO_PRICE_EN);
+  }
+  return fallback;
+}
+function editorCopy(en){ return additionalCopy(I18N_OTHER_LABELS,en,en); }
 function t(s, v){
   const key = (MF_LANG==='en' && v && v.n===1 && Object.prototype.hasOwnProperty.call(I18N_EN, s+'#one')) ? s+'#one' : s;
-  let r = (MF_LANG==='en' && Object.prototype.hasOwnProperty.call(I18N_EN, key)) ? I18N_EN[key] : s;
+  let r = (MF_LANG==='en' && Object.prototype.hasOwnProperty.call(I18N_EN, key)) ? additionalCopy(I18N_FR_IT,key,I18N_EN[key]) : s;
   if(v) r = r.replace(/\{(\w+)\}/g, (m,k)=> Object.prototype.hasOwnProperty.call(v,k) ? v[k] : m);
   return r;
 }
@@ -2147,9 +2817,9 @@ function captureUiLabels(root){
   for(let node=walker.nextNode();node;node=walker.nextNode()){
     if(node.parentElement.closest('script,style,[translate=no],select#starterLang,textarea')) continue;
     const raw=node.nodeValue, key=raw.replace(/\s+/g,' ').trim();
-    if(!has(key) && key!=='。') continue;
+    if(!has(key) && !Object.hasOwn(I18N_OTHER_LABELS,key) && key!=='。') continue;
     const before=raw.match(/^\s*/)[0], after=raw.match(/\s*$/)[0];
-    labels.push(()=>{if(node.isConnected) node.nodeValue=MF_LANG==='ja'?raw:before+(key==='。'?'.':t(key))+after;});
+    labels.push(()=>{if(node.isConnected) node.nodeValue=MF_LANG==='ja'?raw:before+(key==='。'?'.':has(key)?t(key):editorCopy(key))+after;});
   }
   for(const el of root.querySelectorAll('[title],[aria-label],[placeholder],[data-href-en]')){
     for(const name of ['title','aria-label','placeholder']){
@@ -2163,6 +2833,12 @@ function captureUiLabels(root){
   }
   return ()=>labels.forEach(update=>update());
 }
+const editorRobots=document.querySelector('meta[name=robots]');
+const originalIndexing=editorRobots?.content;
+function setEditorIndexing(){
+  if(editorRobots && !mfPackaged) editorRobots.content=MF_UI_LANG==='ja'?originalIndexing:'noindex,follow';
+}
+setEditorIndexing();
 const uiChoice=document.querySelector('.ui-lang-choice');
 uiChoice.value=MF_UI_LANG;
 const renderUiLabels=captureUiLabels(document.body);
@@ -2174,11 +2850,6 @@ if(MF_LANG==='en'){
   const mf = document.querySelector('link[rel="manifest"]');
   if(mf) mf.setAttribute('href', 'manifest-en.webmanifest');
 
-  try{
-    if(new URLSearchParams(location.search).get('lang')==='en'){
-      const rb=document.createElement('meta'); rb.name='robots'; rb.content='noindex,follow'; document.head.appendChild(rb);
-    }
-  }catch(e){}
   const setMeta=(sel,v)=>{ const m=document.querySelector(sel); if(m) m.setAttribute('content', v); };
   setMeta('meta[property="og:title"]', 'MiseFits — Restaurant & store floor plan maker | Koko Kikaku');
   setMeta('meta[property="og:description"]', I18N_EN.__META_DESC__);
@@ -2518,7 +3189,7 @@ function openProModal(feature){
     li.classList.toggle('hit', (li.dataset.f||'').split(' ').indexOf(hit) >= 0);
   });
   const buy=document.querySelector('#proModalBackdrop .modal-actions .btn.pop');
-  if(buy){ buy.disabled=enRegionBlocked(); buy.textContent=buy.disabled?'Not yet available in your region':t('¥1,480で購入する'); }
+  if(buy){ buy.disabled=enRegionBlocked(); buy.textContent=buy.disabled?editorCopy('Not yet available in your region'):t('¥1,480で購入する'); }
   document.getElementById('proModalBackdrop').classList.add('show');
 }
 function closeProModal(){ document.getElementById('proModalBackdrop').classList.remove('show'); }
@@ -2530,7 +3201,7 @@ function enRegionBlocked(){
   catch(e){ return false; }
 }
 function proceedToProPurchase(){
-  if(enRegionBlocked()){ showHint('MiseFits Pro is not yet available in your region.', 4500); return; }
+  if(enRegionBlocked()){ showHint(editorCopy('MiseFits Pro is not yet available in your region.'), 4500); return; }
   trackEvent('pro_buy_click', { feature: proModalFeature, location: 'app_modal' });
   closeProModal();
   window.open(PRO_PURCHASE_URL, '_blank', 'noopener');
@@ -3950,6 +4621,10 @@ function traceClick(p){
   }
   tracePts.push({x:p.x, y:p.y});
   updateTraceUI();
+  updateTraceBanner();
+  canvas.requestRenderAll();
+}
+function updateTraceBanner(){
   const s=activeSheet();
   if(tracePts.length>=3){
     const a=polygonAreaMm(tracePts.map(q=>[q.x*s.mmPerPixel, q.y*s.mmPerPixel]));
@@ -3959,7 +4634,6 @@ function traceClick(p){
     document.getElementById('calBanner').textContent =
       t('✎ トレース：{n}点（3点以上で閉じられます／Escで中止）',{n:tracePts.length});
   }
-  canvas.requestRenderAll();
 }
 function finishTrace(){
   if(tracePts.length<3){ showHint(t('3点以上必要です')); return; }
@@ -4916,6 +5590,7 @@ uiChoice.addEventListener('change',()=>{
     }catch(_){}
   }
   document.documentElement.lang=lang;
+  setEditorIndexing();
   document.title=t('MiseFits｜店舗・間取りの2Dレイアウト｜ここ企画');
   PRO_PURCHASE_URL=MF_LANG==='en'?PRO_PURCHASE_URL_EN:PRO_PURCHASE_URL_JA;
   renderUiLabels();
@@ -4933,6 +5608,12 @@ uiChoice.addEventListener('change',()=>{
       el.querySelector('.cat-h').setAttribute('aria-expanded',String(expanded[i]));
     });
     renderQuickParts(); renderSheetList(); updateSummary(); updateScaleBox(); updateProps();
+    updateMeasureUI();
+    const banner=document.getElementById('calBanner');
+    if(calMode) banner.textContent=t(calP1?'📏 2点目をクリック':'📏 縮尺設定モード：1点目をクリック（キャンセルはEsc）');
+    else if(measMode) banner.textContent=t(measP1?'📐 2点目をクリック（終了はEsc）':'📐 計測モード：1点目をクリック／既存の線をクリックで削除（終了はEsc）');
+    else if(traceMode && tracePts.length) updateTraceBanner();
+    else if(traceMode) banner.textContent=t('✎ トレース：輪郭に沿ってクリック（最初の点で閉じる／Escで中止）');
     layoutStatus(currentLayoutStatus);
   }
   window.dispatchEvent(new Event('mise-language'));
@@ -5138,7 +5819,7 @@ function bindEvents(){
 /* A read-only example. No editor objects, storage keys or user prices enter the demo. */
 (()=>{
   const play=document.documentElement.hasAttribute('data-fits-play');
-  const L=(ja,eng)=>MF_LANG==='en'?eng:ja;
+  const L=(ja,eng)=>MF_LANG==='en'?editorCopy(eng):ja;
   const el=id=>document.getElementById(id);
   const entry=el('fitsEntry');
   const feature='area_trace';
@@ -5417,7 +6098,8 @@ function bindEvents(){
     if (document.querySelector('.koko-ask,.koko-ask-dialog')) return;
     const footer = document.querySelector('footer');
     if (!footer || typeof HTMLDialogElement === 'undefined') return;
-    const en = !!product.en && /^en/i.test(document.documentElement.lang);
+    const activeLocale = document.documentElement.lang;
+    const en = !!product.en && /^(en|fr|it)/i.test(activeLocale);
     const language = en ? 'en' : 'ja', words = ui[language], content = product[language];
     const canonical = document.querySelector('link[rel="canonical"]');
     const page = pageContext(productId, language, location.href, canonical && canonical.href);
@@ -5473,6 +6155,8 @@ function bindEvents(){
         appRow = element('div', 'koko-ask-app-row'); appRow.append(appTrigger);
         (help.closest('.row') || help).after(appRow);
       }
+      if(activeLocale==='fr') appTrigger.textContent='Demander à ChatGPT (anglais)';
+      if(activeLocale==='it') appTrigger.textContent='Chiedi a ChatGPT (inglese)';
       appTrigger.addEventListener('click', show);
     }
     // Share only published references. Never include editor state, query strings or fragments.
@@ -5510,8 +6194,7 @@ function bindEvents(){
       else { status.textContent = words.failed; manualLabel.hidden = false; manual.hidden = false; manual.value = text; manual.focus(); manual.select(); }
     });
     const observer = new MutationObserver(() => {
-      const nextEn = !!product.en && /^en/i.test(document.documentElement.lang);
-      if (nextEn === en) return;
+      if (activeLocale === document.documentElement.lang) return;
       observer.disconnect(); shareObserver.disconnect(); dialog.remove(); root.remove(); css.remove();
       if (appRow) appRow.remove(); else if (appTrigger) appTrigger.remove();
       document.querySelectorAll('.koko-threads-share').forEach(a => a.remove()); mount();
@@ -5539,25 +6222,27 @@ function bindEvents(){
   const details = document.getElementById('releaseNoticeDetails');
   const dismiss = document.getElementById('releaseNoticeDismiss');
   function renderReleaseText(){
-    const en = document.documentElement.lang === 'en';
+    const displayLanguage = document.documentElement.lang;
+    const en = displayLanguage !== 'ja';
+    const local = text=>(displayLanguage==='fr'||displayLanguage==='it')?editorCopy(text):text;
     const date = document.getElementById('releaseLatestDate');
-    const label = en ? "What's new" : '更新情報';
+    const label = en ? local("What's new") : '更新情報';
     date.dateTime = release.date;
-    date.textContent = new Date(release.date).toLocaleDateString(en ? 'en-GB' : 'ja-JP', {
+    date.textContent = new Date(release.date).toLocaleDateString(en ? (displayLanguage==='en'?'en-GB':displayLanguage) : 'ja-JP', {
       year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
     });
     document.getElementById('releaseLatestLabel').textContent = label;
-    const releaseTitle = en ? release.title.en : release.title.ja;
+    const releaseTitle = en ? local(release.title.en) : release.title.ja;
     document.getElementById('releaseLatestTitle').textContent = releaseTitle;
-    document.getElementById('releaseLatestLink').textContent = en ? 'Notes (Japanese)' : '更新履歴を見る';
+    document.getElementById('releaseLatestLink').textContent = en ? local('Notes (Japanese)') : '更新履歴を見る';
     latest.href = release.history;
     latest.hidden = false;
     document.getElementById('releaseNoticeLabel').textContent = label + ' · ' + date.textContent;
     document.getElementById('releaseNoticeLabel').textContent += ' · ' + releaseTitle;
-    document.getElementById('releaseNoticeText').textContent = en ? release.en : release.ja;
-    details.textContent = en ? 'Release notes (Japanese)' : '更新履歴を見る';
+    document.getElementById('releaseNoticeText').textContent = en ? local(release.en) : release.ja;
+    details.textContent = en ? local('Release notes (Japanese)') : '更新履歴を見る';
     details.href = release.history;
-    dismiss.textContent = en ? 'Dismiss' : '閉じる';
+    dismiss.textContent = en ? local('Dismiss') : '閉じる';
   }
   const latest = document.getElementById('releaseLatest');
   renderReleaseText();

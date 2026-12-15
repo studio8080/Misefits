@@ -42,3 +42,30 @@ test('selector is outside the collapsed guide nav; switching never reloads or se
   assert.doesNotMatch(handler,/location\.(assign|replace|reload)|location\.href\s*=|saveProject\(|persistProject\(|loadProjectData\(|serializeProject\(|autosave\(|switchSheet\(|goHome\(/);
   assert.doesNotMatch(html,/href="\?lang=en"/);
 });
+
+test('editor keys, placeholders and supported markup are available in French and Italian',()=>{
+  const objects=html.slice(html.indexOf('const PRO_PRICE_EN ='),html.indexOf('function t(s, v){'));
+  const ctx={};vm.runInNewContext(objects+'\nthis.pairs=I18N_FR_IT;this.en=I18N_EN;this.extra=I18N_OTHER_LABELS;',ctx);
+  const syntax=s=>(s.match(/\{\w+\}|<[^>]+>/g)||[]).sort();
+  assert.deepEqual(Object.keys(ctx.pairs).sort(),Object.keys(ctx.en).sort());
+  assert.ok(Object.keys(ctx.pairs).length>=591);
+  for(const [key,translations] of [...Object.entries(ctx.pairs),...Object.entries(ctx.extra)]){
+    assert.equal(translations.length,2);
+    for(const text of translations){
+      assert.ok(text.length>0);
+      assert.deepEqual(syntax(text),syntax(ctx.en[key]??key),key);
+      assert.equal((text.match(/%PRICE%/g)||[]).length,((ctx.en[key]??key).match(/US\$19/g)||[]).length);
+    }
+  }
+});
+test('both preview locales keep the international regional checks, never create public alternate pages',()=>{
+  for(const lang of ['fr','it']){
+    assert.equal(start({query:'?lang='+lang}).lang,lang);
+    assert.equal(start({query:'?lang='+lang}).mode,'en');
+    assert.equal(start({saved:lang,query:'?lang=ja',app:true}).lang,lang);
+    assert.doesNotMatch(html,new RegExp('hreflang="'+lang+'"'));
+    assert.match(html,new RegExp('<option value="'+lang+'" lang="'+lang+'">'));
+  }
+  assert.match(html,/editorRobots.content=MF_UI_LANG==='ja'\?originalIndexing:'noindex,follow'/);
+  assert.match(html,/if\(MF_LANG!=='en'\) return false;/);
+});
