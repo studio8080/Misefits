@@ -7,7 +7,7 @@ const dictionary=JSON.parse(archive.match(/const copy = (\{[\s\S]+?\});\r?\n/)[1
 const actual=Array.from(archive.matchAll(/<div class="rel" id="([^"]+)">/g),m=>m[1]);
 const languages=['en','fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'];
 
-test('the current release and its five most recent notes are translated; old IDs still have a Japanese archive',()=>{
+test('the current Web release and six recent notes are translated; old IDs still have a Japanese archive',()=>{
   assert.equal(ids[0], newest, 'Translate and add the newest history entry in all supported UI languages');
   assert.deepEqual(ids,actual.slice(0,ids.length));
   assert.deepEqual(Object.keys(dictionary).sort(),[...languages].sort());
@@ -22,8 +22,8 @@ test('the current release and its five most recent notes are translated; old IDs
     assert.equal(cards.length, ids.length);
     for(const [i,card] of cards.entries()){
       assert.ok(card[0].trim()&&card[1].trim());
-      if(i!==5)assert.ok(card[2].trim()); // older Nov 24 guide only has one note
-      if(i>=4){
+      if(ids[i]!=='r2026-11-24')assert.ok(card[2].trim()); // the November guide only has one note
+      if(['r2026-12-15-android-090','r2026-12-13','r2026-11-24'].includes(ids[i])){
         assert.equal(card[1].split('{link}').length,2);
         assert.ok(card[3].trim());
       }
@@ -32,6 +32,25 @@ test('the current release and its five most recent notes are translated; old IDs
   assert.match(archive, /<section lang="ja" aria-labelledby="historyArchiveLabel">\s*<div class="rel" id="r2026-10-25">/);
   assert.match(archive, /<link rel="canonical" href="https:\/\/misefits\.kokokikaku\.com\/releases\.html">/);
   assert.match(landing, /href="\.\.\/releases\.html\?lang=en#r2026-12-15-measurement-units" hreflang="en"/);
+});
+
+test('Android 0.9.0 has a separate localized history entry without retargeting the Web notice',()=>{
+  const android='r2026-12-15-android-090';
+  const at=ids.indexOf(android);
+  assert.equal(at,1);
+  assert.equal(ids[0],'r2026-12-15-measurement-units');
+  const section=archive.split('<div class="rel" id="'+android+'">')[1].split('<div class="rel" id=')[0];
+  assert.match(section,/Android版 0\.9\.0を公開/);
+  assert.match(section,/href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.kokokikaku\.misefits"/);
+  for(const l of languages){
+    const card=dictionary[l][12][at];
+    assert.notEqual(card[0],dictionary[l][12][0][0]);
+    assert.match(card[0],/Android.*0\.9\.0|0\.9\.0.*Android/,l);
+    assert.match(card[2],/4\.5 m.*4,5 m/,l);
+    assert.match(card[3],/Google Play/,l);
+  }
+  assert.equal(home.includes(android),false);
+  assert.equal(landing.includes(android),false);
 });
 
 test('explicit known history locales are read even with no storage and query variants are not indexed',()=>{
