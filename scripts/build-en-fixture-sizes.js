@@ -82,6 +82,10 @@ const faq = [
   ['Do these sizes include clearance around the item?', 'No. They are the footprint of the item itself. Leave room for chairs to pull out, doors to open and people to pass — measure the gaps with the aisle tool in the app.'],
 ];
 const free = LIBRARY.reduce((n, c) => n + c.items.filter((i) => !i.pro).length, 0);
+const fixtures = LIBRARY.filter(c => c.cat !== '自由図形').flatMap(c => c.items);
+const fixtureCount = fixtures.length;
+const freeFixtures = fixtures.filter(p => !p.pro).length;
+const fixtureSummary = `Check ${fixtureCount} fixture sizes in mm and inches, from restaurant tables to office desks. The Web planner includes ${freeFixtures} free fixtures and ${fixtureCount - freeFixtures} Pro fixtures.`;
 const faqFilled = faq.map(([q, a]) => [q, a.replace('${FREE}', free)]);
 const faqLd = faqFilled.map(([q, a]) => `        { "@type": "Question", "name": ${JSON.stringify(q)},
           "acceptedAnswer": { "@type": "Answer", "text": ${JSON.stringify(a)} } }`).join(',\n');
@@ -93,8 +97,8 @@ const out = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Restaurant &amp; Shop Fixture Sizes (mm) — ${total} tables, counters and kitchen equipment | MiseFits</title>
-<meta name="description" content="Standard sizes in mm for ${total} restaurant, café, retail, salon, office and commercial kitchen fixtures — tables, booths, counters, sinks and fridges. Free to place at real size.">
+<title>Restaurant, Shop &amp; Office Fixture Sizes (mm and inches) | MiseFits</title>
+<meta name="description" content="${fixtureSummary}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://misefits.kokokikaku.com/en/fixture-sizes.html">
 <link rel="alternate" hreflang="en" href="https://misefits.kokokikaku.com/en/fixture-sizes.html">
@@ -104,8 +108,8 @@ const out = `<!DOCTYPE html>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MiseFits">
-<meta property="og:title" content="Restaurant &amp; shop fixture sizes (mm) — ${total} items">
-<meta property="og:description" content="Standard sizes for tables, counters, shelving and kitchen equipment, ready to place on your floor plan.">
+<meta property="og:title" content="Restaurant, shop and office fixture sizes (mm and inches)">
+<meta property="og:description" content="${fixtureSummary}">
 <meta property="og:url" content="https://misefits.kokokikaku.com/en/fixture-sizes.html">
 <meta property="og:image" content="https://misefits.kokokikaku.com/assets/misefits-ogp.jpg">
 <meta property="og:image:alt" content="MiseFits floor plan and layout planner">
@@ -120,7 +124,8 @@ const out = `<!DOCTYPE html>
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Restaurant & shop fixture sizes (mm)",
+      "headline": "Restaurant, shop and office fixture sizes",
+      "description": "${fixtureSummary}",
       "inLanguage": "en",
       "mainEntityOfPage": "https://misefits.kokokikaku.com/en/fixture-sizes.html",
       "image": "https://misefits.kokokikaku.com/assets/misefits-ogp.jpg",
@@ -250,9 +255,9 @@ ${faqLd}
   <div class="crumb"><a href="./">MiseFits</a> › Fixture sizes</div>
   <div class="hero">
     <div class="kicker">${total} items · millimetres</div>
-    <h1>Restaurant, shop and kitchen fixture sizes</h1>
-    <p class="lead">The standard footprint of every part in the MiseFits library — dining tables, booths, counters, retail shelving, salon chairs, office desks and commercial kitchen equipment. Each one can be dropped onto your floor plan at real size and resized to the exact model you are buying.</p>
-    <a class="btn" href="../?lang=en">Place them on your plan — free</a>
+    <h1>Restaurant, shop and office fixture sizes</h1>
+    <p class="lead">${fixtureSummary} The ${total} entries below also include ${total - fixtureCount} drawing tools. These are planning defaults, not manufacturer specifications. Allow extra space for chairs and doors.</p>
+    <a class="btn" href="../?lang=en">Open the free planner</a>
   </div>
 
   <label class="sz-search"><span aria-hidden="true">🔍</span><input id="szFilter" type="search" placeholder="Filter by name or size (e.g. booth, fridge, 1200)" aria-label="Filter fixtures"></label>
@@ -282,6 +287,7 @@ ${faqHtml}
     <a href="./">Home</a>
     <a href="../?lang=en">App</a>
     <a href="restaurant-floor-plan.html">Restaurant floor plans</a>
+    <a href="office-classroom-desk-spacing.html">Desk spacing and aisles</a>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms &amp; refunds</a>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">Contact</a>

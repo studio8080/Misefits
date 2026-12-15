@@ -189,6 +189,15 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 .latest-update .update-info div+div{margin-top:6px}
 .latest-update a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:var(--news)}
 @media print{.latest-update{display:none!important}}
+.ui-language{display:inline-flex;position:relative;align-items:center;flex:none;color:#07539b;font:600 13px/1.2 system-ui,sans-serif;white-space:nowrap;gap:7px}
+.ui-language svg{position:absolute;pointer-events:none;inset-inline-start:9px;z-index:1}
+.ui-language span{font-size:11px;order:1;color:#465972}
+.ui-lang-choice{min-height:44px;min-width:108px;cursor:pointer;background:#f3f8ff;color:inherit;border-radius:9px;border:1px solid #bfd5ed;font:inherit;padding:0 3px 0 29px;max-width:none}
+.ui-lang-choice:focus-visible{outline:3px solid #07539b;outline-offset:2px}
+@media(max-width:1660px){.ui-language span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media print{.ui-language{display:none!important}}
+@media(max-width:760px){.page-top .outline,.brand small{display:none}.page-top{gap:8px;padding-inline:9px}.page-top .brand-name{white-space:nowrap}}
+@media(max-width:480px){.page-top .brand-icon{display:none}.page-top .brand-name{font-size:17px}.page-top .btn{padding-inline:8px}.ui-language select{min-width:0;font-size:12px}.page-top{gap:5px;padding-inline:6px}}
 </style>
 <script>
 /* アクセス解析（GA4）。日本語ページと同じローダー。オプトアウトと Do Not Track を尊重する。 */
@@ -231,6 +240,12 @@ function trackEvent(name, params){
     </span>
   </a>
   <span class="top-sp"></span>
+  <label class="ui-language" translate="no"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg><span>言語 / Language</span><select class="ui-lang-choice" aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" selected lang="en">English</option></select></label>
+  <script>
+    document.querySelector(".ui-lang-choice").addEventListener("change",function(){
+      if(["ja","en"].includes(this.value))location.assign("../?lang="+this.value);
+    });
+  </script>
   <a class="btn outline" href="#pricing">Pricing</a>
   <a class="btn" href="../?lang=en" onclick="trackEvent('en_open_app',{location:'header'})">Start free</a>
 </header>
@@ -258,7 +273,7 @@ function trackEvent(name, params){
       <div class="card"><b>Your plan, at real size</b><span>Import a PDF or photo of the plan and calibrate it from a single dimension line. Everything you place is then true to scale in millimetres.</span></div>
       <div class="card"><b>Seats and areas, live</b><span>The summary counts seats from each table's capacity and shows fixture area, floor area and coverage — in m² and sq ft.</span></div>
       <div class="card"><b>Aisle check</b><span>Measure between any two points. Lines turn red under 600 mm, orange under 900 mm and green from 900 mm, as a quick visual guide.</span></div>
-      <div class="card"><b>140+ fixtures ready to drop</b><span>Restaurant tables, booths, counters, kitchen equipment, retail shelving, salon chairs, office desks and more. Every size can be edited.</span></div>
+      <div class="card"><b>147 fixtures across Free and Pro</b><span>Restaurant tables, booths, counters, kitchen equipment, retail shelving, salon chairs, office desks and more. Every size can be edited.</span></div>
       <div class="card"><b>Private by design</b><span>Your plans never leave your device. No account, nothing uploaded — work is auto-saved in your browser.</span></div>
       <div class="card"><b>Share and print</b><span>Export PNG or PDF, print, or send an image straight from your phone's share menu.</span></div>
     </div>
@@ -326,8 +341,9 @@ function trackEvent(name, params){
   <section class="blk">
     <h2>Guides</h2>
     <div class="rel">
+      <a href="office-classroom-desk-spacing.html">Office and classroom desk spacing<span>Check room for chairs and a clear route behind them</span></a>
       <a href="restaurant-floor-plan.html">Restaurant floor plans<span>Seats, tables, aisles and the kitchen balance</span></a>
-      <a href="fixture-sizes.html">Fixture &amp; equipment sizes<span>140+ tables, counters and kitchen items in mm</span></a>
+      <a href="fixture-sizes.html">Fixture &amp; equipment sizes<span>147 fixtures in millimetres and inches</span></a>
       <a href="../?lang=en" onclick="trackEvent('en_open_app',{location:'related'})">Open the planner<span>Free, in your browser</span></a>
     </div>
   </section>

@@ -106,17 +106,30 @@ function trackLayoutStarted(){
     layoutStartedTracked = true;
   }catch(e){} // 計測拒否・例外は配置処理へ影響させない
 }
-/* 表示言語。既定は日本語で、?lang=en か、以前に英語を選んだときだけ英語にする。
-   ブラウザの言語設定では自動で切り替えない（Googlebotは英語環境でレンダリングするため、
-   日本語のトップが英語で索引される事故を防ぐ）。 */
-var MF_LANG = (function(){
-  var q = null;
-  try{ q = new URLSearchParams(location.search).get('lang'); }catch(e){}
-  if(q==='en' || q==='ja'){ try{ localStorage.setItem('misefitsLang', q); }catch(e){} return q; }
-  try{ if(localStorage.getItem('misefitsLang')==='en') return 'en'; }catch(e){}
-  return 'ja';
+/* 表示言語。ブラウザ言語で自動転送しない。Android 起動時の ?lang は端末の初期値。
+   デモでは保存先をセッションに限り、通常の図面・言語設定に触れない。 */
+const MF_UI_LANGUAGES = ['ja','en'];
+const mfPackaged = document.documentElement.hasAttribute('data-fits-play');
+const mfLanguageKey = mfPackaged ? 'misefitsUiLanguage' : 'misefitsLang';
+function mfLanguageStore(){
+  return mfPackaged && location.origin==='https://demo.appassets.androidplatform.net' ? sessionStorage : localStorage;
+}
+function rememberUiLanguage(lang){
+  try{ mfLanguageStore().setItem(mfLanguageKey,lang); }catch(_){}
+}
+var MF_UI_LANG=(function(){
+  let requested,saved;
+  try{ requested=new URLSearchParams(location.search).get('lang'); }catch(_){}
+  try{ saved=mfLanguageStore().getItem(mfLanguageKey); }catch(_){}
+  if(mfPackaged && MF_UI_LANGUAGES.includes(saved)) return saved;
+  if(MF_UI_LANGUAGES.includes(requested)){
+    if(!mfPackaged) rememberUiLanguage(requested);
+    return requested;
+  }
+  return MF_UI_LANGUAGES.includes(saved)?saved:'ja';
 })();
-if(MF_LANG==='en') document.documentElement.lang = 'en';
+var MF_LANG = MF_UI_LANG==='ja'?'ja':'en';
+document.documentElement.lang=MF_UI_LANG;
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"
   integrity="sha384-sLpuECXYCB5TUyTbC06pftm/rgurDambREZmV4eRHwEqJzCQtU6lxI2Ve00z4XW5"
@@ -923,6 +936,19 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 @media(max-width:860px){.foot-main .foot-company{white-space:nowrap}}
 .foot-main .foot-text{min-width:0}
 @media(max-width:860px){.foot-main{flex:1}.foot-main .foot-text b{display:none}.foot-main a.koko-brand{gap:4px;padding:2px 6px 2px 2px}.foot-main a.koko-brand img:last-child{width:65px}}
+.ui-language{display:inline-flex;position:relative;align-items:center;flex:none;color:#07539b;font:600 13px/1.2 system-ui,sans-serif;white-space:nowrap;gap:7px}
+.ui-language svg{position:absolute;pointer-events:none;inset-inline-start:9px;z-index:1}
+.ui-language span{font-size:11px;order:1;color:#465972}
+.ui-lang-choice{min-height:44px;min-width:108px;cursor:pointer;background:#f3f8ff;color:inherit;border-radius:9px;border:1px solid #bfd5ed;font:inherit;padding:0 3px 0 29px;max-width:none}
+.ui-lang-choice:focus-visible{outline:3px solid #07539b;outline-offset:2px}
+@media(max-width:1660px){.ui-language span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media print{.ui-language{display:none!important}}
+.page-top .brand{min-width:0;flex-shrink:1}.page-top .brand-name{white-space:nowrap}
+.page-top .brand small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:315px}
+@media(min-width:861px) and (max-width:1190px){.page-top{gap:10px;padding:0 12px}.brand-copy small{display:none}.top-actions .hbtn{padding-inline:6px}.top-actions .lbl{font-size:12px}}
+@media(min-width:861px) and (max-width:935px){.page-top .brand-icon{display:none}.top-actions .hbtn{font-size:12px}.page-top .brand-name{font-size:22px}}
+@media(max-width:560px){.page-top{gap:6px;padding-inline:7px}.page-top .brand small{display:none}.page-top .brand-icon{display:none}.page-top .brand-name{font-size:18px}.page-top .hbtn{padding-inline:6px;min-height:38px}.page-top .top-actions{gap:3px}}
+@media(max-width:395px){.page-top{gap:4px;padding-inline:5px}.page-top .brand-name{font-size:15px;letter-spacing:0}.page-top .brand-name .dot{display:none}.page-top .menu-btn{flex:none;width:34px}.page-top .ui-lang-choice{min-width:0;font-size:12px;padding-inline:23px 0}.page-top .ui-language svg{width:15px;inset-inline-start:5px}.page-top .top-actions .hbtn{padding-inline:3px;width:33px;justify-content:center}.page-top .top-actions{gap:2px}}
 </style>
 </head>
 <body>
@@ -945,8 +971,8 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
     <a href="guide.html#export" data-href-en="en/#how-to">出力</a>
     <a class="guide" href="guide.html" data-href-en="en/#how-to">使い方ガイド</a>
     <a class="pro" href="pro.html" data-href-en="en/#pricing">料金・Pro</a>
-    <a class="guide" href="?lang=en" data-href-en="?lang=ja">English</a>
   </nav>
+  <label class="ui-language" translate="no"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg><span>言語 / Language</span><select class="ui-lang-choice" aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option></select></label>
   <div class="top-actions">
     <button class="btn hbtn share-file-btn" onclick="shareLayoutImage()" title="図面を画像で共有（写真・ドライブ・AirDrop など）" aria-label="図面を画像で共有"><span class="ico">📤</span><span class="lbl"> 共有</span></button>
     <button class="btn ghost hbtn" onclick="saveProject()" title="プロジェクトをJSONで保存" aria-label="プロジェクトをJSONで保存"><span class="ico">💾</span><span class="lbl"> 保存(JSON)</span></button>
@@ -985,7 +1011,6 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
         <button class="start-card" onclick="createBlankSheet()"><b>白紙から</b><span>サイズ指定で作成</span></button>
       </div>
       <a class="intro-guide" href="guide.html" data-href-en="en/#how-to">📘 はじめての方へ：使い方ガイド</a>
-      <a class="intro-guide" href="?lang=en" data-href-en="?lang=ja">🌐 English</a>
       <div class="industry-tags" aria-label="対応業種">
         <span>飲食</span><span>美容</span><span>教室</span><span>物販</span><span>医療</span><span>オフィス</span><span>会議室</span><span>貸会場</span><span>宿泊</span><span>ギャラリー</span><span>アパレル</span><span>イベント</span>
       </div>
@@ -1493,7 +1518,6 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
         <a class="only-ja" href="https://zenginpon.kokokikaku.com/" target="_blank" rel="noopener">姉妹ツール 全銀ポン（振込データ変換）</a>
         <a class="only-ja" href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">お問い合わせ</a>
         <a class="only-en" href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">Contact</a>
-        <a href="?lang=en" data-href-en="?lang=ja">English</a>
       </div>
     </div>
   </div>
@@ -2114,35 +2138,42 @@ function areaNum(mm2, digits){
   return MF_LANG==='en' ? `${n} m² (${Math.round(mm2/1e6*SQFT_PER_M2).toLocaleString('en')} sq ft)` : n;
 }
 function areaStr(mm2, digits){ return MF_LANG==='en' ? areaNum(mm2, digits) : `${(mm2/1e6).toFixed(digits)} m²`; }
-function applyI18nDom(root){
-  if(MF_LANG!=='en') return;
-  const has = k => Object.prototype.hasOwnProperty.call(I18N_EN, k);
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => {
-    const tag = n.parentNode && n.parentNode.nodeName;
-    if(tag==='SCRIPT' || tag==='STYLE') return NodeFilter.FILTER_REJECT;
-    return /\S/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-  }});
-  const nodes = []; while(walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(n=>{
-    const raw = n.nodeValue, key = raw.replace(/\s+/g,' ').trim();
-    const en = has(key) ? I18N_EN[key] : (key==='。' ? '.' : null);
-    if(en==null) return;
-    n.nodeValue = raw.match(/^\s*/)[0] + en + raw.match(/\s*$/)[0];
-  });
-  root.querySelectorAll('[title],[aria-label],[placeholder]').forEach(el=>{
-    ['title','aria-label','placeholder'].forEach(a=>{
-      const v = el.getAttribute(a); if(v && has(v)) el.setAttribute(a, I18N_EN[v]);
-    });
-  });
-  root.querySelectorAll('[data-href-en]').forEach(a=> a.setAttribute('href', a.getAttribute('data-href-en')));
+// Record only source labels in the static markup, before sheets, editable values and notes exist.
+// A language change never traverses user content, submits a form or reloads the editor.
+function captureUiLabels(root){
+  const has=k=>Object.hasOwn(I18N_EN,k);
+  const labels=[];
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  for(let node=walker.nextNode();node;node=walker.nextNode()){
+    if(node.parentElement.closest('script,style,[translate=no],select#starterLang,textarea')) continue;
+    const raw=node.nodeValue, key=raw.replace(/\s+/g,' ').trim();
+    if(!has(key) && key!=='。') continue;
+    const before=raw.match(/^\s*/)[0], after=raw.match(/\s*$/)[0];
+    labels.push(()=>{if(node.isConnected) node.nodeValue=MF_LANG==='ja'?raw:before+(key==='。'?'.':t(key))+after;});
+  }
+  for(const el of root.querySelectorAll('[title],[aria-label],[placeholder],[data-href-en]')){
+    for(const name of ['title','aria-label','placeholder']){
+      const key=el.getAttribute(name);
+      if(key && has(key)) labels.push(()=>el.setAttribute(name,t(key)));
+    }
+    if(el.hasAttribute('data-href-en')){
+      const ja=el.getAttribute('href');
+      labels.push(()=>el.setAttribute('href',MF_LANG==='ja'?ja:el.dataset.hrefEn));
+    }
+  }
+  return ()=>labels.forEach(update=>update());
 }
+const uiChoice=document.querySelector('.ui-lang-choice');
+uiChoice.value=MF_UI_LANG;
+const renderUiLabels=captureUiLabels(document.body);
+renderUiLabels();
 if(MF_LANG==='en'){
   document.title = t('MiseFits｜店舗・間取りの2Dレイアウト｜ここ企画');
   const md = document.querySelector('meta[name="description"]');
   if(md) md.setAttribute('content', I18N_EN.__META_DESC__);
   const mf = document.querySelector('link[rel="manifest"]');
   if(mf) mf.setAttribute('href', 'manifest-en.webmanifest');
-  applyI18nDom(document.body);
+
   try{
     if(new URLSearchParams(location.search).get('lang')==='en'){
       const rb=document.createElement('meta'); rb.name='robots'; rb.content='noindex,follow'; document.head.appendChild(rb);
@@ -2390,7 +2421,13 @@ const LIBRARY = [
 ];
 const ITEM_INDEX = {};
 LIBRARY.forEach(c=>c.items.forEach(it=>ITEM_INDEX[it.key]=it));
-if(MF_LANG==='en') LIBRARY.forEach(c=>{ c.cat=t(c.cat); c.items.forEach(it=>{ it.nameJa=it.name; it.name=t(it.name); }); });
+function localizeCatalog(){
+  LIBRARY.forEach(c=>{
+    c.catJa ??= c.cat; c.cat=t(c.catJa);
+    c.items.forEach(it=>{ it.nameJa ??= it.name; it.name=t(it.nameJa); });
+  });
+}
+localizeCatalog();
 
 /* ================= 状態 ================= */
 let canvas;
@@ -2429,19 +2466,19 @@ const PRO_PURCHASE_URL_JA = 'https://buy.stripe.com/cNi7sEb0eg2g7HtcOv9R600';
 // 英語版（海外向け）は Stripe Managed Payments（US$19）の Payment Link。作成後にURLを入れる。
 // 空のあいだは購入ボタンを出さず、ロック機能に触れたらキー入力欄へ案内する（従来の挙動）。
 const PRO_PURCHASE_URL_EN = 'https://buy.stripe.com/3cI5kw8S68zO5zldSz9R606';
-const PRO_PURCHASE_URL = MF_LANG==='en' ? PRO_PURCHASE_URL_EN : PRO_PURCHASE_URL_JA;
+let PRO_PURCHASE_URL = MF_LANG==='en' ? PRO_PURCHASE_URL_EN : PRO_PURCHASE_URL_JA;
 let proModalFeature = 'unknown';
 const PRO_FEATURE_LABELS = {
-  plan_starter:t('配置テンプレート'), free_shape:t('自由形状エディタ'), area_trace:t('面積トレース'),
-  memo_add:t('メモ機能'), memo_edit:t('メモ機能'),
-  export_scale:t('実寸スケール印刷・高解像度出力')
+  plan_starter:'配置テンプレート', free_shape:'自由形状エディタ', area_trace:'面積トレース',
+  memo_add:'メモ機能', memo_edit:'メモ機能',
+  export_scale:'実寸スケール印刷・高解像度出力'
 };
 function proFeatureLabel(feature){
   if(feature && feature.indexOf('fixture:')===0){
     const it = ITEM_INDEX[feature.slice(8)];
     return it ? it.name : t('Pro什器');
   }
-  return PRO_FEATURE_LABELS[feature] || '';
+  return t(PRO_FEATURE_LABELS[feature] || '');
 }
 function requestProPurchase(feature){
   const from = feature || 'unknown';
@@ -2481,7 +2518,7 @@ function openProModal(feature){
     li.classList.toggle('hit', (li.dataset.f||'').split(' ').indexOf(hit) >= 0);
   });
   const buy=document.querySelector('#proModalBackdrop .modal-actions .btn.pop');
-  if(buy && enRegionBlocked()){ buy.disabled=true; buy.textContent='Not yet available in your region'; }
+  if(buy){ buy.disabled=enRegionBlocked(); buy.textContent=buy.disabled?'Not yet available in your region':t('¥1,480で購入する'); }
   document.getElementById('proModalBackdrop').classList.add('show');
 }
 function closeProModal(){ document.getElementById('proModalBackdrop').classList.remove('show'); }
@@ -2982,7 +3019,7 @@ function drawShapeRaster(ctx, pxW, pxH, vertsPx, blankMmpp){
   ctx.restore();
   ctx.strokeStyle='#93a2b6'; ctx.lineWidth=3; ctx.stroke(path);
 }
-const SHAPE_LABEL = { rect:t('矩形'), L:t('L字'), U:t('コの字'), free:t('自由形状') };
+const SHAPE_LABEL = { get rect(){ return t('矩形'); }, get L(){ return t('L字'); }, get U(){ return t('コの字'); }, get free(){ return t('自由形状'); } };
 
 /* ---- Pro: 自由形状エディタ（プレビュー上で頂点を直接編集する） ---- */
 let freeDragIdx=-1;                 // ドラッグ中の頂点
@@ -3213,7 +3250,9 @@ const planStarters=[
   {pro:true,w:8000,h:6000,parts:[[3,690,420],[16,2600,530],[16,4500,530],[3,7050,420],[0,1000,2650],[15,3100,2650],[15,4750,2650],[17,7200,5200]]}
 ];
 const planLang=document.getElementById('starterLang');
-planLang.value=MF_LANG==='en'?'en':'ja';
+planLang.value=MF_UI_LANG;
+let customPlanLanguage=false;
+planLang.addEventListener('change',()=>{ customPlanLanguage=true; });
 function renderPlanStarters(){
   const box=document.getElementById('starterCards');
   const labels=planLabels[planLang.value];
@@ -4861,10 +4900,51 @@ function updateHistoryBtns(){
   if(r) r.disabled=!(s&&s._hist&&s._histIdx<s._hist.length-1);
 }
 
+// Update in place: do not change sheet, selection, unsaved content, history or the plan's own labels.
+uiChoice.addEventListener('keydown',event=>event.stopPropagation());
+uiChoice.addEventListener('change',()=>{
+  const lang=uiChoice.value;
+  if(!MF_UI_LANGUAGES.includes(lang) || lang===MF_UI_LANG){ uiChoice.value=MF_UI_LANG; return; }
+  MF_UI_LANG=lang;
+  MF_LANG=lang==='ja'?'ja':'en';
+  rememberUiLanguage(lang);
+  if(!mfPackaged && /^https?:$/.test(location.protocol)){
+    try{
+      const url=new URL(location.href);
+      url.searchParams.set('lang',lang);
+      history.replaceState(history.state,'',url);
+    }catch(_){}
+  }
+  document.documentElement.lang=lang;
+  document.title=t('MiseFits｜店舗・間取りの2Dレイアウト｜ここ企画');
+  PRO_PURCHASE_URL=MF_LANG==='en'?PRO_PURCHASE_URL_EN:PRO_PURCHASE_URL_JA;
+  renderUiLabels();
+  localizeCatalog();
+  if(!customPlanLanguage){
+    planLang.value=lang;
+    renderPlanStarters();
+  }
+  if(canvas){
+    const expanded=Array.from(document.querySelectorAll('#library .cat'),el=>!el.classList.contains('collapsed'));
+    updateWebProUI();
+    document.querySelectorAll('#library .cat').forEach((el,i)=>{
+      if(expanded[i]===undefined || el.dataset.wasClosed!==undefined) return;
+      el.classList.toggle('collapsed',!expanded[i]);
+      el.querySelector('.cat-h').setAttribute('aria-expanded',String(expanded[i]));
+    });
+    renderQuickParts(); renderSheetList(); updateSummary(); updateScaleBox(); updateProps();
+    layoutStatus(currentLayoutStatus);
+  }
+  window.dispatchEvent(new Event('mise-language'));
+});
+
+
 /* ================= autosave (localStorage) ================= */
 let saveTimer=null, latestSaveTimer=null, layoutRecoveryRaw=null;
 let autosaveFailed=false, autosaveWarned=false;
+let currentLayoutStatus='';
 function layoutStatus(label){
+  currentLayoutStatus=label;
   const el=document.getElementById('layoutSave');
   el.textContent=t(label);
   el.classList.toggle('failed',autosaveFailed);
@@ -5058,8 +5138,7 @@ function bindEvents(){
 /* A read-only example. No editor objects, storage keys or user prices enter the demo. */
 (()=>{
   const play=document.documentElement.hasAttribute('data-fits-play');
-  const en=document.documentElement.lang==='en';
-  const L=(ja,eng)=>en?eng:ja;
+  const L=(ja,eng)=>MF_LANG==='en'?eng:ja;
   const el=id=>document.getElementById(id);
   const entry=el('fitsEntry');
   const feature='area_trace';
@@ -5078,13 +5157,13 @@ function bindEvents(){
   const free=L('図面に家具を置いて配置を検討','Place furniture on a floor plan.');
   const benefit=L('図面上で囲った範囲の面積計算・実寸印刷','Trace an area and print to scale.');
   const example=L('客席に何㎡使える？','How much room for seating?');
-  const again=L('購入を復元','Restore purchase');
+  const again=()=>L('購入を復元','Restore purchase');
   const back=L('編集に戻る','Back to editor');
   dialog.innerHTML='<div class="demo-head"><span>MISEFITS PRO　/　'+L('体験見本','PREVIEW')+'</span><button id="fitsClose" aria-label="'+L('閉じる','Close')+'">✕</button></div>'+
     '<p id="fitsSource" hidden></p><h2 id="fitsTitle">'+example+'</h2><p>'+L('見本で試せます。編集中の内容は変わりません。','Try the sample without changing your work.')+'</p>'+
     '<div class="example">'+sample+'<div class="demo-control">'+choices.map(s=>'<button aria-pressed="false">'+s+'</button>').join('')+'</div></div>'+
     '<ul class="demo-list"><li><b>'+L('無料　','Free · ')+'</b>'+free+'</li><li><b>Pro　</b>'+benefit+'</li></ul>'+
-    '<p role="status" id="fitsStatus"></p><div class="demo-actions"><button id="fitsBuy" hidden></button><button id="fitsRestore" hidden>'+again+'</button><button id="fitsBack">'+back+'</button></div>';
+    '<p role="status" id="fitsStatus"></p><div class="demo-actions"><button id="fitsBuy" hidden></button><button id="fitsRestore" hidden>'+again()+'</button><button id="fitsBack">'+back+'</button></div>';
   document.body.appendChild(dialog);
   dialog.addEventListener('keydown',e=>e.stopPropagation());
   const buy=el('fitsBuy'),restore=el('fitsRestore'),status=el('fitsStatus');
@@ -5093,7 +5172,7 @@ function bindEvents(){
     if(play || window.ReactNativeWebView || navigator.doNotTrack==='1' || window.doNotTrack==='1' || navigator.globalPrivacyControl===true)return;
     try{
       if(localStorage.getItem('misefitsAnalyticsOptOut')==='1')return;
-      trackEvent(name,{feature,location:source,language:en?'en':'ja'});
+      trackEvent(name,{feature,location:source,language:MF_LANG});
     }catch(_){}
   }
   const buttons=dialog.querySelectorAll('.demo-control button');
@@ -5106,23 +5185,23 @@ function bindEvents(){
     if(!tried){tried=true;event('pro_demo_try');}
   });
   const states={
-    disabled:L('この開発版は購入・復元の設定前です。無料編集を続けられます。','Purchases and restore are not configured in this build. You can keep editing for free.'),
-    unavailable:L('現在、Google Play で購入できません。無料編集はそのまま使えます。','Purchases are unavailable. Free editing still works.'),
-    checking:L('購入状況を確認中…','Checking Google Play…'),
-    retry:L('Google Play に接続して購入状況を再確認してください。','Reconnect to Google Play and check again.'),
-    verification:L('購入を確認できません。再購入せず復元をお試しください。','Could not verify your purchase. Try restoring it.'),
-    pending:L('お支払いは保留中です。完了後に復元できます。','Payment pending. Restore once payment is complete.'),
-    owned:L('このアプリの Pro は有効です。','Pro is active in this app.'),
-    ack:L('購入の確認処理中です。','Confirming your purchase…'),
-    ackRetry:L('購入の確認が未完了です。接続後に復元してください。','Confirmation incomplete. Reconnect and restore.'),
-    ready:L('Android版の買い切りです。Web版のライセンスは含みません。','One-time purchase for Android. Web licence sold separately.'),
-    launching:L('Google Play を開いています…','Opening Google Play…'),
-    cancelled:L('購入をキャンセルしました。','Purchase cancelled.')
+    get disabled(){return L('この開発版は購入・復元の設定前です。無料編集を続けられます。','Purchases and restore are not configured in this build. You can keep editing for free.');},
+    get unavailable(){return L('現在、Google Play で購入できません。無料編集はそのまま使えます。','Purchases are unavailable. Free editing still works.');},
+    get checking(){return L('購入状況を確認中…','Checking Google Play…');},
+    get retry(){return L('Google Play に接続して購入状況を再確認してください。','Reconnect to Google Play and check again.');},
+    get verification(){return L('購入を確認できません。再購入せず復元をお試しください。','Could not verify your purchase. Try restoring it.');},
+    get pending(){return L('お支払いは保留中です。完了後に復元できます。','Payment pending. Restore once payment is complete.');},
+    get owned(){return L('このアプリの Pro は有効です。','Pro is active in this app.');},
+    get ack(){return L('購入の確認処理中です。','Confirming your purchase…');},
+    get ackRetry(){return L('購入の確認が未完了です。接続後に復元してください。','Confirmation incomplete. Reconnect and restore.');},
+    get ready(){return L('Android版の買い切りです。Web版のライセンスは含みません。','One-time purchase for Android. Web licence sold separately.');},
+    get launching(){return L('Google Play を開いています…','Opening Google Play…');},
+    get cancelled(){return L('購入をキャンセルしました。','Purchase cancelled.');}
   };
   function label(){
     entry.hidden=!play && (isPro() || !!window.ReactNativeWebView);
     el('fitsLabel').textContent=isPro()?L('Pro を管理','Manage Pro'):L('区画の面積を比べる','Compare floor areas');
-    el('fitsCaption').textContent=isPro()?again:L('Pro の見本を試す','Try the Pro sample');
+    el('fitsCaption').textContent=isPro()?again():L('Pro の見本を試す','Try the Pro sample');
   }
   function send(action){
     if(window.FitsHost)window.FitsHost.postMessage(JSON.stringify({action}));
@@ -5140,14 +5219,14 @@ function bindEvents(){
       buy.hidden=!valid;
       buy.textContent=valid?L('Pro を購入 ・ ','Buy Pro · ')+price:'';
       restore.hidden=['disabled','checking','launching','ack'].includes(state);
-      restore.textContent=state==='cancelled'?L('もう一度見る','Check again'):again;
+      restore.textContent=state==='cancelled'?L('もう一度見る','Check again'):again();
     };
     restore.onclick=()=>send('playRefresh');
     buy.onclick=()=>{if(!buy.hidden){buy.hidden=true;restore.hidden=true;send('playBuy');}};
     status.textContent=states.unavailable;
   }else{
     status.textContent=L('Web版の買い切りです。月額料金はかかりません。','One-time Web licence. No subscription.');
-    const webPrice=en?PRO_PRICE_EN:'¥1,480';
+    const webPrice=MF_LANG==='en'?PRO_PRICE_EN:'¥1,480';
     buy.textContent=L('購入条件を見る ・ ','Review Pro · ')+webPrice;
     buy.hidden=false;
     buy.onclick=()=>{
@@ -5175,7 +5254,36 @@ function bindEvents(){
   el('fitsTry').onclick=()=>open('sidebar');
   el('fitsClose').onclick=el('fitsBack').onclick=()=>dialog.close();
   label();
-
+  // Refresh only the labels, keeping the Play restore session and purchase controls intact.
+  window.addEventListener('mise-language',()=>{
+    label();
+    const within=selector=>dialog.querySelector(selector);
+    within('.demo-head span').textContent='MISEFITS PRO　/　'+L('体験見本','PREVIEW');
+    el('fitsClose').setAttribute('aria-label',L('閉じる','Close'));
+    el('fitsTitle').textContent=L('客席に何㎡使える？','How much room for seating?');
+    within('#fitsTitle+p').textContent=L('見本で試せます。編集中の内容は変わりません。','Try the sample without changing your work.');
+    within('.demo-line small').textContent=L('選んだ区画','Selected area');
+    within('.demo-line small:last-child').textContent=L('全体 48 m²','Total 48 m²');
+    within('.demo-list b').textContent=L('無料　','Free · ');
+    within('.demo-list li').lastChild.nodeValue=L('図面に家具を置いて配置を検討','Place furniture on a floor plan.');
+    within('.demo-list li+li').lastChild.nodeValue=L('図面上で囲った範囲の面積計算・実寸印刷','Trace an area and print to scale.');
+    el('fitsBack').textContent=L('編集に戻る','Back to editor');
+    if(play){
+      restore.textContent=again();
+      const demo=location.origin==='https://demo.appassets.androidplatform.net';
+      const put=(id,s)=>{if(el(id)) el(id).textContent=s;};
+      put('fitsPrivacyOpen',L('プライバシーポリシー','Privacy policy'));
+      put('fitsAppSupport',L('更新情報・お問い合わせ','Updates & support'));
+      put('fitsDemoAccess',demo?L('Pro デモを終了','Pro demo · Exit'):L('Pro デモにサインイン','Sign in to Pro demo'));
+      put('fitsDemoNote',L('Pro デモの一時作業画面です。残したい内容は終了前に書き出してください。','Pro demo · Temporary workspace. Export before leaving.'));
+      const form=el('fitsPrivacy')?.querySelector('form');
+      if(form){ form.querySelector('button').textContent=L('閉じる','Close'); form.after(el(MF_LANG==='ja'?'fitsPrivacyJa':'fitsPrivacyEn')); }
+    }else{
+      status.textContent=L('Web版の買い切りです。月額料金はかかりません。','One-time Web licence. No subscription.');
+      buy.textContent=L('購入条件を見る ・ ','Review Pro · ')+(MF_LANG==='en'?PRO_PRICE_EN:'¥1,480');
+      el('fitsAreaDemo').textContent=L('面積計算を試す','Try area calculation');
+    }
+  });
 })();
 </script>
 <!-- koko-ask-chatgpt -->
@@ -5430,26 +5538,30 @@ function bindEvents(){
   const notice = document.getElementById('releaseNotice');
   const details = document.getElementById('releaseNoticeDetails');
   const dismiss = document.getElementById('releaseNoticeDismiss');
-  const en = document.documentElement.lang === 'en';
+  function renderReleaseText(){
+    const en = document.documentElement.lang === 'en';
+    const date = document.getElementById('releaseLatestDate');
+    const label = en ? "What's new" : '更新情報';
+    date.dateTime = release.date;
+    date.textContent = new Date(release.date).toLocaleDateString(en ? 'en-GB' : 'ja-JP', {
+      year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
+    });
+    document.getElementById('releaseLatestLabel').textContent = label;
+    const releaseTitle = en ? release.title.en : release.title.ja;
+    document.getElementById('releaseLatestTitle').textContent = releaseTitle;
+    document.getElementById('releaseLatestLink').textContent = en ? 'Notes (Japanese)' : '更新履歴を見る';
+    latest.href = release.history;
+    latest.hidden = false;
+    document.getElementById('releaseNoticeLabel').textContent = label + ' · ' + date.textContent;
+    document.getElementById('releaseNoticeLabel').textContent += ' · ' + releaseTitle;
+    document.getElementById('releaseNoticeText').textContent = en ? release.en : release.ja;
+    details.textContent = en ? 'Release notes (Japanese)' : '更新履歴を見る';
+    details.href = release.history;
+    dismiss.textContent = en ? 'Dismiss' : '閉じる';
+  }
   const latest = document.getElementById('releaseLatest');
-  const date = document.getElementById('releaseLatestDate');
-  const label = en ? "What's new" : '更新情報';
-  date.dateTime = release.date;
-  date.textContent = new Date(release.date).toLocaleDateString(en ? 'en-GB' : 'ja-JP', {
-    year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
-  });
-  document.getElementById('releaseLatestLabel').textContent = label;
-  const releaseTitle = en ? release.title.en : release.title.ja;
-  document.getElementById('releaseLatestTitle').textContent = releaseTitle;
-  document.getElementById('releaseLatestLink').textContent = en ? 'Notes (Japanese)' : '更新履歴を見る';
-  latest.href = release.history;
-  latest.hidden = false;
-  document.getElementById('releaseNoticeLabel').textContent = label + ' · ' + date.textContent;
-  document.getElementById('releaseNoticeLabel').textContent += ' · ' + releaseTitle;
-  document.getElementById('releaseNoticeText').textContent = en ? release.en : release.ja;
-  details.textContent = en ? 'Release notes (Japanese)' : '更新履歴を見る';
-  details.href = release.history;
-  dismiss.textContent = en ? 'Dismiss' : '閉じる';
+  renderReleaseText();
+  window.addEventListener?.('mise-language', renderReleaseText);
   dismiss.addEventListener('click', () => {
     notice.hidden = true;
     if (latest.getClientRects().length) latest.focus({ preventScroll: true });
