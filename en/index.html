@@ -39,7 +39,7 @@
       "name": "MiseFits",
       "url": "https://misefits.kokokikaku.com/en/",
       "applicationCategory": "DesignApplication",
-      "operatingSystem": "Any (web browser)",
+      "operatingSystem": "Web",
       "inLanguage": "en",
       "description": "Browser-based 2D floor plan and store layout planner. Load a PDF or image floor plan, calibrate the scale, and place restaurant, retail and office fixtures at real size.",
       "offers": [
@@ -54,11 +54,11 @@
         { "@type": "Question", "name": "Is MiseFits free?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. Loading plans, setting the scale, placing fixtures, measuring aisles, seat counts and PNG/PDF export are free with no sign-up. MiseFits Pro is an optional one-time purchase that adds extra tools." } },
         { "@type": "Question", "name": "Do I need to create an account?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. MiseFits runs in your browser. Your work is saved on your own device, and you can save a project file (JSON) to continue later." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "No. MiseFits runs in your browser. Auto-save is local to this browser and profile, not a cloud sync. Private browsing, clearing site data or limited storage can remove or prevent auto-save. Save a JSON backup and open it manually to move a project." } },
         { "@type": "Question", "name": "Is my floor plan uploaded anywhere?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. Plans and layouts are processed only inside your browser and are never sent to our servers." } },
         { "@type": "Question", "name": "Can I see areas in square feet?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. In the English version, every area is shown in both m² and sq ft, so you can compare a layout with a listing quoted per square foot." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "The summary shows areas in square metres (m²) and approximate square feet (sq ft) in English and other non-Japanese display languages. Layout dimensions stay metric: enter room and fixture sizes in millimetres (mm). The scale prompt also accepts cm or m (e.g. 4.5 m); use a decimal point, not a comma. Feet and inches are not accepted input units." } },
         { "@type": "Question", "name": "Is it a subscription?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. MiseFits Pro is a one-time payment of US$19. One license key works on up to five devices." } }
       ]
@@ -274,8 +274,8 @@ function trackEvent(name, params){
       <div class="card"><b>Seats and areas, live</b><span>The summary counts seats from each table's capacity and shows fixture area, floor area and coverage — in m² and sq ft.</span></div>
       <div class="card"><b>Aisle check</b><span>Measure between any two points. Lines turn red under 600 mm, orange under 900 mm and green from 900 mm, as a quick visual guide.</span></div>
       <div class="card"><b>147 fixtures across Free and Pro</b><span>Restaurant tables, booths, counters, kitchen equipment, retail shelving, salon chairs, office desks and more. Every size can be edited.</span></div>
-      <div class="card"><b>Private by design</b><span>Your plans never leave your device. No account, nothing uploaded — work is auto-saved in your browser.</span></div>
-      <div class="card"><b>Share and print</b><span>Export PNG or PDF, print, or send an image straight from your phone's share menu.</span></div>
+      <div class="card"><b>Private by design</b><span>Plans are processed in your browser. Save a JSON backup before moving to another device or clearing browser data.</span></div>
+      <div class="card"><b>Share and print</b><span>Export PNG or PDF to a file. On browsers and devices that support file sharing, you can also use the system share menu. Otherwise, download the file and share it from your device.</span></div>
     </div>
   </section>
 
@@ -286,7 +286,7 @@ function trackEvent(name, params){
       <li><b>Set the scale.</b> Click “Set scale by clicking 2 points”, click both ends of a dimension you know (a wall, a door, a dimension line) and type the real length in mm. From then on, everything on the sheet is measured at real size.</li>
       <li><b>Place fixtures.</b> Pick a category in the side panel and click a part to add it, or drag it onto the canvas. Tap a fixture to change its width, depth or angle. Parts snap to walls and to each other with pink guide lines.</li>
       <li><b>Check aisles and seats.</b> Press <b>M</b> (or 📐 Measure) and click two points. The Summary panel shows seats, fixture area, floor area and coverage.</li>
-      <li><b>Save and export.</b> Save the project as JSON to keep editing later, or export PNG/PDF. The grid is never printed.</li>
+      <li><b>Save and export.</b> Save a JSON backup to keep editing later, or export PNG/PDF. The editing grid and measurement lines are not included in regular PNG/PDF exports or prints. Faint 1 m guide lines on blank sheets and lines in imported plans remain visible.</li>
     </ol>
     <div class="note"><b>Tip:</b> calibrate on the longest dimension you can find. A small clicking error on a short door width becomes a big error across the whole room.</div>
   </section>
@@ -328,11 +328,11 @@ function trackEvent(name, params){
     <h2>FAQ</h2>
     <details class="qa"><summary>What happens if I clear browser data or lose my key?</summary><p>Clearing site data removes locally saved plans and Pro activation. Keep a JSON backup and your license email. Entering your key again uses a new activation slot; if you reach the five-slot limit, contact <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">our support form</a> with the email address used for purchase. Private browsing may not retain your work after the session ends. Do not publish your license key or payment confirmation URL.</p></details>
     <details class="qa"><summary>Can I use Pro in both Chrome and Edge?</summary><p>Yes. Enter the same MiseFits license key in each browser. Chrome and Edge on the same computer use two of your five activation slots. Plans and layouts do not sync automatically between browsers: save a JSON file and open it in the other browser. MiseFits and MenuFits have separate license keys.</p></details>
-    <details class="qa"><summary>Which browser and device should I use?</summary><p>For placing fixtures and checking dimensions, we recommend the latest Chrome or Edge on a computer with a mouse or trackpad. An internet connection is required to load the drawing libraries. On Safari, Firefox, phones or tablets, try loading, placing and exporting with the free version before buying Pro.</p><p>If saving or exporting does not work inside a social or other app, open this site directly in Chrome or Edge. Auto-saved work is separate on each device and browser; save a JSON file as a backup. For actual-size printing, check the paper size and scale specified by the export.</p></details>
+    <details class="qa" id="environment"><summary>Which browser and device should I use?</summary><p>The Web planner works best in a current desktop Chrome or Edge with a mouse or trackpad. It needs an internet connection to load its drawing and PDF libraries. Test opening plans, placing fixtures, saving JSON and exporting in the free version before buying Pro on Safari, Firefox, phones or tablets.</p><p>If a link opened inside another app won’t save or export, open it in the device’s regular browser. Export PNG or PDF to a file. On browsers and devices that support file sharing, you can also use the system share menu. Otherwise, download the file and share it from your device. PDF paper sizes include A4, A3, A5 and US Letter. For actual-size printing from a Pro export, select the right paper and print at 100%, not Fit to page.</p><p>The Google Play Android app is separate from the Web planner: saved plans and Pro purchases do not sync. Use JSON export and import to move plans. Check Google Play for device and country availability.</p></details>
     <details class="qa"><summary>Is MiseFits free?</summary><p>Yes. Loading plans, setting the scale, placing fixtures, measuring aisles, seat counts and PNG/PDF export are free, with no sign-up and no watermark. MiseFits Pro is an optional one-time purchase that adds extra tools.</p></details>
-    <details class="qa"><summary>Do I need to create an account?</summary><p>No. MiseFits runs in your browser. Your work is auto-saved on your own device, and you can save a project file (JSON) to continue later or on another computer.</p></details>
+    <details class="qa"><summary>Do I need to create an account?</summary><p>No. MiseFits runs in your browser. Auto-save is local to this browser and profile, not a cloud sync. Private browsing, clearing site data or limited storage can remove or prevent auto-save. Save a JSON backup and open it manually to move a project.</p></details>
     <details class="qa"><summary>Is my floor plan uploaded anywhere?</summary><p>No. Plans and layouts are processed only inside your browser and are never sent to our servers. See the <a href="privacy.html">privacy policy</a>.</p></details>
-    <details class="qa"><summary>Can I see areas in square feet?</summary><p>Yes. In the English version every area is shown in both m² and sq ft, so you can compare a layout with a listing quoted per square foot. Lengths are entered and shown in millimetres.</p></details>
+    <details class="qa"><summary>Can I see areas in square feet?</summary><p>The summary shows areas in square metres (m²) and approximate square feet (sq ft) in English and other non-Japanese display languages. Layout dimensions stay metric: enter room and fixture sizes in millimetres (mm). The scale prompt also accepts cm or m (e.g. 4.5 m); use a decimal point, not a comma. Feet and inches are not accepted input units.</p></details>
     <details class="qa"><summary>Does it tell me whether my layout meets building or fire codes?</summary><p>No. Seat counts and aisle colours are planning estimates. Accessibility, egress and fire requirements depend on your country, city and type of business — always confirm the final layout with a local architect, certifier or authority.</p></details>
     <details class="qa"><summary>Is Pro a subscription?</summary><p>No. MiseFits Pro is a one-time payment of US$19. Your license key is shown after checkout and emailed to you; one key works on up to five devices (counted per browser).</p></details>
     <details class="qa"><summary>Is MiseFits accessible?</summary><p>We are working towards WCAG 2.2 AA. You can zoom the page, add parts from the library with Tab and Enter, move a selected part with the arrow keys (10 mm, or 100 mm with Shift), select parts in turn with N, rotate with R and undo with Ctrl+Z. Known limitations: calibrating the scale, measuring and tracing outlines still need a mouse or touch. Seat counts and areas are shown as text in the Summary panel. If something doesn't work for you, use <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">our support form</a> and we will help.</p></details>
