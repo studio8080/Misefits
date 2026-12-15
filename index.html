@@ -893,6 +893,21 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 /* The one-time notice is in document flow, not in the drawing or under the drawer. */
 .release-notice{--notice-accent:#075baf;box-sizing:border-box;flex:none;display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;padding:5px 16px;background:#f4f8ff;border-bottom:1px solid #d6e4f5;color:#262831;font:14px/1.45 system-ui,sans-serif}
 .release-notice[hidden]{display:none}
+/* The home page keeps a compact link after the one-time notice. Don't shrink the drawing area. */
+.release-latest{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:4px 12px;flex:none;min-height:44px;padding:6px 16px;background:#fff;border-bottom:1px solid #d6e4f5;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.release-latest[hidden],.release-notice:not([hidden])+.release-latest,.plan-open .release-latest{display:none}
+.release-latest b{background:#075baf;color:white;font-size:12px;padding:2px 7px;border-radius:4px}
+.release-latest time{font-size:12px;color:#495e79;font-variant-numeric:tabular-nums}
+.release-latest strong{overflow-wrap:anywhere}
+.release-latest .release-link{justify-self:end;color:var(--accent2);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.release-latest .release-link::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 1px 6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.release-latest:hover{background:#f4f8ff}
+.release-latest:focus-visible{outline:3px solid var(--accent2);outline-offset:-3px}
+@media(max-width:680px){
+  .release-latest{grid-template-columns:auto auto 1fr;gap:3px 8px;padding:7px 10px}
+  .release-latest strong{grid-area:2/1/3/-1}
+  .release-latest .release-link{font-size:12px}
+}
 .release-notice-copy{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
 .release-notice-copy strong{display:inline-block;margin-inline-end:.4em;color:#174e84}
 .release-notice-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -902,9 +917,10 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 .release-notice-actions :focus-visible{outline:2px solid var(--notice-accent);outline-offset:2px}
 .release-history{display:inline-flex;align-items:center;min-height:44px;margin:0 14px;color:#075baf;text-decoration:underline}
 @media(max-width:480px){.release-notice{padding-inline:10px;gap:0 10px}}
-@media print{.release-notice{display:none!important}}
+@media print{.release-notice,.release-latest{display:none!important}}
 .empty-panel{margin-block:auto;grid-template-columns:minmax(0,1fr)}
 .foot-main .foot-company{overflow-x:auto}
+@media(max-width:860px){.foot-main .foot-company{white-space:nowrap}}
 .foot-main .foot-text{min-width:0}
 @media(max-width:860px){.foot-main{flex:1}.foot-main .foot-text b{display:none}.foot-main a.koko-brand{gap:4px;padding:2px 6px 2px 2px}.foot-main a.koko-brand img:last-child{width:65px}}
 </style>
@@ -948,6 +964,12 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
     <button type="button" id="releaseNoticeDismiss"></button>
   </div>
 </section>
+<a class="release-latest" id="releaseLatest" href="releases.html" hidden>
+  <b id="releaseLatestLabel"></b>
+  <time id="releaseLatestDate"></time>
+  <strong id="releaseLatestTitle"></strong>
+  <span class="release-link" id="releaseLatestLink"></span>
+</a>
 
 <div id="backdrop" onclick="closeDrawer()"></div>
 
@@ -5398,6 +5420,8 @@ function bindEvents(){
   const release = {
     version: '2026-12-13-pro-layouts',
     history: 'releases.html#r2026-12-13-pro',
+    date: '2026-12-13',
+    title: { ja: 'Proに配置例3種・什器9点を追加', en: '3 new Pro layouts and 9 fixtures' },
     ja: 'Proにパン店・花店・テイクアウト店の配置例と、什器9点を追加しました。',
     en: 'Pro now has bakery, florist and takeaway layouts, plus 9 new fixtures.'
   };
@@ -5407,15 +5431,32 @@ function bindEvents(){
   const details = document.getElementById('releaseNoticeDetails');
   const dismiss = document.getElementById('releaseNoticeDismiss');
   const en = document.documentElement.lang === 'en';
-  document.getElementById('releaseNoticeLabel').textContent = en ? 'Latest update' : '最新の更新';
+  const latest = document.getElementById('releaseLatest');
+  const date = document.getElementById('releaseLatestDate');
+  const label = en ? "What's new" : '更新情報';
+  date.dateTime = release.date;
+  date.textContent = new Date(release.date).toLocaleDateString(en ? 'en-GB' : 'ja-JP', {
+    year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
+  });
+  document.getElementById('releaseLatestLabel').textContent = label;
+  document.getElementById('releaseLatestTitle').textContent = en ? release.title.en : release.title.ja;
+  document.getElementById('releaseLatestLink').textContent = en ? 'Notes (Japanese)' : '更新履歴を見る';
+  latest.href = release.history;
+  latest.hidden = false;
+  document.getElementById('releaseNoticeLabel').textContent = label + ' · ' + date.textContent;
   document.getElementById('releaseNoticeText').textContent = en ? release.en : release.ja;
   details.textContent = en ? 'Release notes (Japanese)' : '更新履歴を見る';
   details.href = release.history;
   dismiss.textContent = en ? 'Dismiss' : '閉じる';
-  dismiss.addEventListener('click', () => { notice.hidden = true; });
-  notice.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+  dismiss.addEventListener('click', () => {
+    notice.hidden = true;
+    if (latest.getClientRects().length) latest.focus({ preventScroll: true });
   });
+  for (const entry of [notice, latest]) {
+    entry.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+    });
+  }
 
   function showOnce() {
     // Do not consume the notice in a background tab or if it would not be visible.
