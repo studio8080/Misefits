@@ -58,7 +58,7 @@
         { "@type": "Question", "name": "Is my floor plan uploaded anywhere?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. Plans and layouts are processed only inside your browser and are never sent to our servers." } },
         { "@type": "Question", "name": "Can I see areas in square feet?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The summary shows areas in square metres (m²) and approximate square feet (sq ft) in English and other non-Japanese display languages. Layout dimensions stay metric: enter room and fixture sizes in millimetres (mm). The scale prompt also accepts cm or m and either a dot or comma for decimals (4.5 m or 4,5 m). Omit thousands separators: use 4500 mm instead of an ambiguous 4,500. Feet and inches are not accepted input units." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Choose ft / in / sq ft under Measurement units to enter or display US customary measurements. For example, enter 12 ft 6 in to set a length of 3810 mm. Metric is the default (mm / m²), and plans are always saved in millimetres. The paper size is independent. Omit thousands separators: use 4500 mm instead of an ambiguous 4,500. Both decimal styles are accepted, for example 4.5 m or 4,5 m." } },
         { "@type": "Question", "name": "Is it a subscription?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. MiseFits Pro is a one-time payment of US$19. One license key works on up to five devices." } }
       ]
@@ -252,8 +252,8 @@ function trackEvent(name, params){
 
 <main>
   <details class="latest-update">
-    <summary><span><b>What’s new</b><time datetime="2026-12-15">15 Dec 2026</time></span><strong>Ten display languages</strong></summary>
-    <div class="update-info"><div>In the web planner, open Language to preview Brazilian Portuguese, Korean, Simplified Chinese and Traditional Chinese.</div><div>Some help and Pro information remains in English. Switching display language does not translate or change your plans or labels.</div><a href="../releases.html?lang=en#r2026-12-15-display-languages" hreflang="en">Release notes</a></div>
+    <summary><span><b>What’s new</b><time datetime="2026-12-15">15 Dec 2026</time></span><strong>Feet and inches in the planner</strong></summary>
+    <div class="update-info"><div>Switch Measurement units to feet, inches and square feet. Plans still save in millimetres.</div><div>Invalid dimensions no longer change a fixture. Browser printing now requests the selected paper size.</div><a href="../releases.html?lang=en#r2026-12-15-measurement-units" hreflang="en">Release notes</a></div>
   </details>
   <div class="hero">
     <div class="kicker">Free · no sign-up · runs in your browser</div>
@@ -263,7 +263,7 @@ function trackEvent(name, params){
       <a class="btn" href="../?lang=en" onclick="trackEvent('en_open_app',{location:'hero'})">Create a floor plan — free</a>
       <a class="btn outline" href="#how-to">How it works</a>
     </div>
-    <div class="ticks"><span>✓ Trace over your PDF plan</span><span>✓ Seat count</span><span>✓ Aisle width check</span><span>✓ m² and sq ft</span></div>
+    <div class="ticks"><span>✓ Trace over your PDF plan</span><span>✓ Seat count</span><span>✓ Aisle width check</span><span>✓ m² or sq ft</span></div>
   </div>
 
   <section class="blk" id="why">
@@ -271,7 +271,7 @@ function trackEvent(name, params){
     <p>Spreadsheets and slide shapes are painful for layouts, and full CAD is too much when you only want to know whether twelve tables fit. MiseFits sits in between: a lightweight planner that works on top of the plan you already have.</p>
     <div class="grid">
       <div class="card"><b>Your plan, at real size</b><span>Import a PDF or photo of the plan and calibrate it from a single dimension line. Everything you place is then true to scale in millimetres.</span></div>
-      <div class="card"><b>Seats and areas, live</b><span>The summary counts seats from each table's capacity and shows fixture area, floor area and coverage — in m² and sq ft.</span></div>
+      <div class="card"><b>Seats and areas, live</b><span>The summary counts seats from each table's capacity and shows fixture area, floor area and coverage — in m² or sq ft.</span></div>
       <div class="card"><b>Aisle check</b><span>Measure between any two points. Lines turn red under 600 mm, orange under 900 mm and green from 900 mm, as a quick visual guide.</span></div>
       <div class="card"><b>147 fixtures across Free and Pro</b><span>Restaurant tables, booths, counters, kitchen equipment, retail shelving, salon chairs, office desks and more. Every size can be edited.</span></div>
       <div class="card"><b>Private by design</b><span>Plans are processed in your browser. Save a JSON backup before moving to another device or clearing browser data.</span></div>
@@ -300,7 +300,7 @@ function trackEvent(name, params){
         <ul>
           <li>PDF / image plans and blank sheets</li>
           <li>Scale calibration and real-size fixtures</li>
-          <li>Seat count, areas in m² and sq ft</li>
+          <li>Seat count, areas in m² or sq ft</li>
           <li>Aisle measuring</li>
           <li>PNG / PDF export and printing (fit to page)</li>
         </ul>
@@ -332,7 +332,7 @@ function trackEvent(name, params){
     <details class="qa"><summary>Is MiseFits free?</summary><p>Yes. Loading plans, setting the scale, placing fixtures, measuring aisles, seat counts and PNG/PDF export are free, with no sign-up and no watermark. MiseFits Pro is an optional one-time purchase that adds extra tools.</p></details>
     <details class="qa"><summary>Do I need to create an account?</summary><p>No. MiseFits runs in your browser. Auto-save is local to this browser and profile, not a cloud sync. Private browsing, clearing site data or limited storage can remove or prevent auto-save. Save a JSON backup and open it manually to move a project.</p></details>
     <details class="qa"><summary>Is my floor plan uploaded anywhere?</summary><p>No. Plans and layouts are processed only inside your browser and are never sent to our servers. See the <a href="privacy.html">privacy policy</a>.</p></details>
-    <details class="qa"><summary>Can I see areas in square feet?</summary><p>The summary shows areas in square metres (m²) and approximate square feet (sq ft) in English and other non-Japanese display languages. Layout dimensions stay metric: enter room and fixture sizes in millimetres (mm). The scale prompt also accepts cm or m and either a dot or comma for decimals (4.5 m or 4,5 m). Omit thousands separators: use 4500 mm instead of an ambiguous 4,500. Feet and inches are not accepted input units.</p></details>
+    <details class="qa"><summary>Can I see areas in square feet?</summary><p>Choose ft / in / sq ft under Measurement units to enter or display US customary measurements. For example, enter 12 ft 6 in to set a length of 3810 mm. Metric is the default (mm / m²), and plans are always saved in millimetres. The paper size is independent. Omit thousands separators: use 4500 mm instead of an ambiguous 4,500. Both decimal styles are accepted, for example 4.5 m or 4,5 m.</p></details>
     <details class="qa"><summary>Does it tell me whether my layout meets building or fire codes?</summary><p>No. Seat counts and aisle colours are planning estimates. Accessibility, egress and fire requirements depend on your country, city and type of business — always confirm the final layout with a local architect, certifier or authority.</p></details>
     <details class="qa"><summary>Is Pro a subscription?</summary><p>No. MiseFits Pro is a one-time payment of US$19. Your license key is shown after checkout and emailed to you; one key works on up to five devices (counted per browser).</p></details>
     <details class="qa"><summary>Is MiseFits accessible?</summary><p>We are working towards WCAG 2.2 AA. You can zoom the page, add parts from the library with Tab and Enter, move a selected part with the arrow keys (10 mm, or 100 mm with Shift), select parts in turn with N, rotate with R and undo with Ctrl+Z. Known limitations: calibrating the scale, measuring and tracing outlines still need a mouse or touch. Seat counts and areas are shown as text in the Summary panel. If something doesn't work for you, use <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">our support form</a> and we will help.</p></details>

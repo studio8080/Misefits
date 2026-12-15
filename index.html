@@ -942,6 +942,13 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
 .ui-language svg{position:absolute;pointer-events:none;inset-inline-start:9px;z-index:1}
 .ui-language span{font-size:11px;order:1;color:#465972}
 .ui-lang-choice{min-height:44px;min-width:108px;cursor:pointer;background:#f3f8ff;color:inherit;border-radius:9px;border:1px solid #bfd5ed;font:inherit;padding:0 3px 0 29px;max-width:none}
+.unitControl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.unitControl label{font-weight:700}
+.unitControl select{min-height:44px;max-width:100%}
+.unitControl small{grid-column:1/-1}
+.unitControl select:focus-visible,[data-length-field]:focus-visible{outline:3px solid #07539b;outline-offset:2px}
+[data-length-field][aria-invalid="true"]{border-color:#ab2626!important}
+body.units-imperial :is(#pW,#pD){width:100px;max-width:32vw}
 .ui-lang-choice:focus-visible{outline:3px solid #07539b;outline-offset:2px}
 @media(max-width:1660px){.ui-language span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media print{.ui-language{display:none!important}}
@@ -1067,12 +1074,20 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
       </div>
     </div>
 
+    <div class="section unitControl" translate="no">
+      <label for="displayUnits" id="displayUnitsLabel">寸法の単位</label>
+      <select id="displayUnits" class="inp" aria-describedby="displayUnitsHelp">
+        <option value="metric">mm / m²</option>
+        <option value="imperial">ft / in / sq ft</option>
+      </select>
+      <small class="muted" id="displayUnitsHelp"></small>
+    </div>
     <!-- Scale -->
     <div class="section">
       <h3>縮尺（実寸設定）</h3>
       <div class="scale-box" id="scaleBox">図面が未選択です</div>
       <button class="btn sm full" id="calBtn" onclick="startCalibration()">📏 2点クリックで縮尺を設定</button>
-      <div class="muted" style="margin-top:7px;">図面上で長さの分かる2点（寸法線の端など）をクリックし、実寸(mm)を入力します。</div>
+      <div id="calUnitHint" class="muted" style="margin-top:7px;">図面上で長さの分かる2点（寸法線の端など）をクリックし、実寸(mm)を入力します。</div>
     </div>
 
     <!-- Grid -->
@@ -1340,8 +1355,8 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
       </div>
       <div class="props-details" id="propsDetails">
       <div class="pf">
-        <label>幅 W(mm)<input type="number" class="inp" id="pW" min="1" step="10"></label>
-        <label id="pDwrap">奥行 D(mm)<input type="number" class="inp" id="pD" min="1" step="10"></label>
+        <label>幅 W(mm)<input type="text" inputmode="text" class="inp" id="pW" data-length-field aria-describedby="displayUnitsHelp"></label>
+        <label id="pDwrap">奥行 D(mm)<input type="text" inputmode="text" class="inp" id="pD" data-length-field aria-describedby="displayUnitsHelp"></label>
         <label>色<input type="color" class="colorswatch" id="pColor"></label>
       </div>
       <div class="rotrow">
@@ -1412,19 +1427,19 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
 
     <div class="shape-fields" data-for="rect">
       <div class="shape-row">
-        <label>横幅 W(mm)<input type="number" min="1" step="10" id="shpW" oninput="updateShapeField('W',this.value)"></label>
-        <label>奥行 D(mm)<input type="number" min="1" step="10" id="shpD" oninput="updateShapeField('D',this.value)"></label>
+        <label>横幅 W(mm)<input type="text" inputmode="text" data-length-field id="shpW" oninput="updateShapeField('W',this)"></label>
+        <label>奥行 D(mm)<input type="text" inputmode="text" data-length-field id="shpD" oninput="updateShapeField('D',this)"></label>
       </div>
     </div>
 
     <div class="shape-fields" data-for="L">
       <div class="shape-row">
-        <label>全体の横幅 W(mm)<input type="number" min="1" step="10" id="shpW_L" oninput="updateShapeField('W',this.value)"></label>
-        <label>全体の奥行 D(mm)<input type="number" min="1" step="10" id="shpD_L" oninput="updateShapeField('D',this.value)"></label>
+        <label>全体の横幅 W(mm)<input type="text" inputmode="text" data-length-field id="shpW_L" oninput="updateShapeField('W',this)"></label>
+        <label>全体の奥行 D(mm)<input type="text" inputmode="text" data-length-field id="shpD_L" oninput="updateShapeField('D',this)"></label>
       </div>
       <div class="shape-row">
-        <label>欠けの幅(mm)<input type="number" min="1" step="10" id="shpNw_L" oninput="updateShapeField('nw',this.value)"></label>
-        <label>欠けの奥行(mm)<input type="number" min="1" step="10" id="shpNd_L" oninput="updateShapeField('nd',this.value)"></label>
+        <label>欠けの幅(mm)<input type="text" inputmode="text" data-length-field id="shpNw_L" oninput="updateShapeField('nw',this)"></label>
+        <label>欠けの奥行(mm)<input type="text" inputmode="text" data-length-field id="shpNd_L" oninput="updateShapeField('nd',this)"></label>
       </div>
       <div class="notch-pick sides4" id="lCornerPick" aria-label="欠けの位置">
         <button data-v="tl" onclick="pickCorner('tl')">左上</button>
@@ -1436,12 +1451,12 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
 
     <div class="shape-fields" data-for="U">
       <div class="shape-row">
-        <label>全体の横幅 W(mm)<input type="number" min="1" step="10" id="shpW_U" oninput="updateShapeField('W',this.value)"></label>
-        <label>全体の奥行 D(mm)<input type="number" min="1" step="10" id="shpD_U" oninput="updateShapeField('D',this.value)"></label>
+        <label>全体の横幅 W(mm)<input type="text" inputmode="text" data-length-field id="shpW_U" oninput="updateShapeField('W',this)"></label>
+        <label>全体の奥行 D(mm)<input type="text" inputmode="text" data-length-field id="shpD_U" oninput="updateShapeField('D',this)"></label>
       </div>
       <div class="shape-row">
-        <label>開口部の幅(mm)<input type="number" min="1" step="10" id="shpNw_U" oninput="updateShapeField('nw',this.value)"></label>
-        <label>凹みの深さ(mm)<input type="number" min="1" step="10" id="shpNd_U" oninput="updateShapeField('nd',this.value)"></label>
+        <label>開口部の幅(mm)<input type="text" inputmode="text" data-length-field id="shpNw_U" oninput="updateShapeField('nw',this)"></label>
+        <label>凹みの深さ(mm)<input type="text" inputmode="text" data-length-field id="shpNd_U" oninput="updateShapeField('nd',this)"></label>
       </div>
       <div class="notch-pick sides4" id="uSidePick" aria-label="開口部の向き">
         <button data-v="top" onclick="pickSide('top')">上が開口</button>
@@ -1453,8 +1468,8 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
 
     <div class="shape-fields" data-for="free">
       <div class="shape-row">
-        <label>全体の横幅 W(mm)<input type="number" min="1" step="10" id="shpW_free" oninput="updateFreeBBox('W',this.value)"></label>
-        <label>全体の奥行 D(mm)<input type="number" min="1" step="10" id="shpD_free" oninput="updateFreeBBox('D',this.value)"></label>
+        <label>全体の横幅 W(mm)<input type="text" inputmode="text" data-length-field id="shpW_free" oninput="updateFreeBBox('W',this)"></label>
+        <label>全体の奥行 D(mm)<input type="text" inputmode="text" data-length-field id="shpD_free" oninput="updateFreeBBox('D',this)"></label>
       </div>
       <div class="free-tools">
         <button type="button" class="btn sm ghost" onclick="resetFreeShape()">形をリセット</button>
@@ -2797,6 +2812,8 @@ const I18N_OTHER_LABELS = {
   "Not yet available in your region": ["Indisponible dans votre région","Non disponibile nella tua regione","Aún no disponible en tu región","In Ihrer Region noch nicht verfügbar"],
   "MiseFits Pro is not yet available in your region.": ["MiseFits Pro n’est pas encore disponible dans votre région.","MiseFits Pro non è ancora disponibile nella tua regione.","MiseFits Pro aún no está disponible en tu región.","MiseFits Pro ist in Ihrer Region noch nicht verfügbar."],
   "What's new": ["Nouveautés","Novità","Novedades","Neuigkeiten","Novidades","새 소식","更新内容","更新內容"],
+  "Feet and inches in the planner": ["Pieds et pouces dans le planificateur", "Piedi e pollici nell’editor", "Pies y pulgadas en el editor", "Fuß und Zoll im Planer", "Pés e polegadas no editor", "도면 편집에서 피트와 인치 지원", "图纸编辑支持英尺和英寸", "圖面編輯支援英呎與英吋"],
+  "Switch Measurement units to feet, inches and square feet. Plans still save in millimetres.": ["Choisissez les pieds, pouces et pieds carrés dans Unités de mesure. Les plans restent enregistrés en millimètres.", "In Unità di misura puoi scegliere piedi, pollici e piedi quadrati. Le planimetrie si salvano ancora in millimetri.", "En Unidades de medida puedes elegir pies, pulgadas y pies cuadrados. Los planos se siguen guardando en milímetros.", "Wähle Fuß, Zoll und Quadratfuß unter Maßeinheiten. Die Pläne werden weiter in Millimetern gespeichert.", "Escolha pés, polegadas e pés quadrados em Unidades de medida. As plantas continuam sendo salvas em milímetros.", "측정 단위에서 피트, 인치, 제곱피트로 바꿀 수 있습니다. 도면은 계속 밀리미터로 저장됩니다.", "在度量单位中切换英尺、英寸和平方英尺。图纸仍以毫米保存。", "在度量單位中切換英呎、英吋和平方英呎。圖面仍以毫米儲存。"],
   "Ten display languages": ["Dix langues d’affichage","Dieci lingue per l’interfaccia","Diez idiomas de interfaz","Zehn Anzeigesprachen","Dez idiomas de exibição","표시 언어 10개 지원","支持 10 种界面语言","支援 10 種介面語言"],
   "Editor preview scope": ["Certaines informations d’aide et sur Pro restent en anglais. Le changement de langue ne traduit ni ne modifie vos plans ou libellés.","Parte della guida e delle informazioni su Pro resta in inglese. Cambiare lingua non traduce né modifica piante o etichette.","Parte de la ayuda y la información de Pro sigue en inglés. Cambiar el idioma no traduce ni modifica los planos ni sus rótulos.","Einige Hilfe- und Pro-Informationen bleiben auf Englisch. Die Sprachwahl übersetzt oder ändert keine Pläne oder Beschriftungen.","Parte da ajuda e das informações sobre o Pro continua em inglês. Mudar o idioma não traduz nem altera plantas ou rótulos.","도움말과 Pro 안내 일부는 영어로 표시됩니다. 표시 언어를 바꿔도 도면과 입력한 라벨이 번역되거나 달라지지 않습니다.","部分帮助和 Pro 说明仍为英文。切换语言不会翻译或改动图纸及已输入的标签。","部分說明和 Pro 資訊仍為英文。切換語言不會翻譯或更改圖面及已輸入的標籤。"],
   "Release notes": ["Notes de version","Note di rilascio","Notas de versión","Versionshinweise","Notas de versão","출시 노트","版本说明","版本說明"],
@@ -2825,13 +2842,15 @@ function t(s, v){
   return r;
 }
 /* 面積。英語版はシンガポール・UAE・英国などテナント面積を sq ft で見る地域があるので併記する。
-   areaNum は文中の差し込み用（日本語は数値だけ）、areaStr は単位まで含めた単独表示用。 */
-const SQFT_PER_M2 = 10.7639;
-function areaNum(mm2, digits){
-  const n = (mm2/1e6).toFixed(digits);
-  return MF_LANG==='en' ? `${n} m² (${Math.round(mm2/1e6*SQFT_PER_M2).toLocaleString('en')} sq ft)` : n;
+   面積の単位は表示設定に従う。図面上の寸法とデータ形式は mm / mm² のまま。 */
+function areaStr(mm2, digits){
+  if(displayUnits==='imperial') return window.MFUnits.formatSquareFeet(mm2,digits);
+  return (mm2/1e6).toFixed(digits)+' m²';
 }
-function areaStr(mm2, digits){ return MF_LANG==='en' ? areaNum(mm2, digits) : `${(mm2/1e6).toFixed(digits)} m²`; }
+function tArea(key, mm2, digits, values={}){
+  const mark='__MF_AREA_VALUE__';
+  return t(key,{...values,a:mark}).replace(/__MF_AREA_VALUE__(?:[\s\u00a0]*m(?:²|2))?/u,()=>areaStr(mm2,digits));
+}
 // Record only source labels in the static markup, before sheets, editable values and notes exist.
 // A language change never traverses user content, submits a form or reloads the editor.
 function captureUiLabels(root){
@@ -2883,7 +2902,201 @@ if(MF_LANG==='en'){
   setMeta('meta[name="twitter:description"]', I18N_EN.__META_DESC__);
 }
 </script>
+<script id="misefits-measurement-units">
+/* MiseFits dimensions. Internally all lengths and areas remain in mm and mm².
+ * This dependency-free source can be embedded in the standalone editor.
+ */
+(function(root, make){
+  'use strict';
+  const api = make();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.MFUnits = api;
+})(globalThis, function(){
+  'use strict';
+  const MM_PER_INCH = 25.4;
+  const MM_PER_FOOT = 304.8;
+  const MM2_PER_SQFT = 92903.04;
+  const DEFAULT_MAX_MM = 1000000; // 1 km is ample for ordinary floor plans.
+  const MAX_CONFIGURED_MM = 1000000000;
+  const KNOWN = ['mm','cm','m','ft','in'];
+  const IMPERIAL = ['ft','in'];
+  const NUMBER = String.raw`(\d[\d.,、\s]*?)`;
+  const FOOT = String.raw`(?:ft\.?|feet|foot|')`;
+  const INCH = String.raw`(?:in\.?|inches|inch|"|'')`;
+  const FEET_INCHES = new RegExp('^'+NUMBER+'\\s*'+FOOT+'\\s*'+NUMBER+'\\s*'+INCH+'$','u');
+  const FEET = new RegExp('^'+NUMBER+'\\s*'+FOOT+'$','u');
+  const INCHES = new RegExp('^'+NUMBER+'\\s*'+INCH+'$','u');
+  const METRIC = new RegExp('^'+NUMBER+'\\s*(mm|cm|m)$','u');
+  const BARE = new RegExp('^'+NUMBER+'$','u');
+  const GROUP_LIKE = /^[1-9]\d{0,2}[.,]\d{3}$/;
+
+  function clean(text) {
+    return text.trim().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+      .replace(/[‘’′ʼ]/gu,"'").replace(/[“”″]/gu,'"').toLowerCase();
+  }
+  function parseAmount(raw) {
+    const amount = raw.trim();
+    // Never strip grouping marks. "1,200" and "1.200" have two plausible readings.
+    if (/[\s、]/u.test(amount) || (amount.match(/[.,]/g)||[]).length>1 || GROUP_LIKE.test(amount)) {
+      return {value:NaN, error:'ambiguous'};
+    }
+    if (!/^\d+(?:[.,]\d+)?$/.test(amount)) return {value:NaN,error:'invalid'};
+    const value = Number(amount.replace(',','.'));
+    return Number.isFinite(value) ? {value,error:null} : {value:NaN,error:'out-of-range'};
+  }
+  function limits(options) {
+    const requested = options.maxMm;
+    return Number.isFinite(requested) && requested >= 0 ? Math.min(requested,MAX_CONFIGURED_MM) : DEFAULT_MAX_MM;
+  }
+  function mmFrom(value, unit) {
+    // An exact decimal ratio avoids a rounding discrepancy at whole millimetres.
+    if (unit==='ft') return value*3048/10;
+    if (unit==='in') return value*254/10;
+    if (unit==='m') return value*1000;
+    if (unit==='cm') return value*10;
+    return value;
+  }
+  const reject=error=>({mm:NaN,unit:null,error});
+  function accepted(mm,unit,options) {
+    if (!Number.isFinite(mm) || mm>limits(options)) return reject('out-of-range');
+    if (mm<0 || (mm===0 && !options.allowZero)) return reject('invalid');
+    return {mm,unit,error:null};
+  }
+  function dimension(raw,options,onlyImperial){
+    const defaultUnit = (onlyImperial?IMPERIAL:KNOWN).includes(options.defaultUnit)?options.defaultUnit:null;
+    if (typeof raw === 'number') {
+      if (!defaultUnit || !Number.isFinite(raw)) return reject('invalid');
+      return accepted(mmFrom(raw,defaultUnit),null,options);
+    }
+    if (typeof raw !== 'string') return reject('invalid');
+    if (raw.length>96) return reject('out-of-range');
+    const value = clean(raw);
+    let parts = value.match(FEET_INCHES);
+    if (parts) {
+      const feet = parseAmount(parts[1]), inches = parseAmount(parts[2]);
+      if (feet.error || inches.error) return reject(feet.error || inches.error);
+      if (!/^\d+$/.test(parts[1].trim()) || inches.value>=12) return reject('compound');
+      return accepted(mmFrom(feet.value*12+inches.value,'in'),'ft-in',options);
+    }
+    let unit = 'ft';
+    parts = value.match(FEET);
+    if (!parts){unit='in';parts=value.match(INCHES);}
+    if (!parts && !onlyImperial){parts=value.match(METRIC);if(parts)unit=parts[2];}
+    if (!parts && defaultUnit){parts=value.match(BARE);unit=null;}
+    if (!parts) return reject('invalid');
+    const amount = parseAmount(parts[1]);
+    return amount.error ? reject(amount.error) : accepted(mmFrom(amount.value,unit||defaultUnit),unit,options);
+  }
+  function parseImperialLength(raw,options={}){
+    return dimension(raw,options,true);
+  }
+  function parseLength(raw,options={}){
+    return dimension(raw,{defaultUnit:'mm',...options},false);
+  }
+
+  function digitsOf(options) {
+    const digits=options.fractionDigits;
+    return Number.isInteger(digits) ? Math.max(0,Math.min(digits,6)) : 2;
+  }
+  function humanNumber(number,digits,isLength=false) {
+    const s=number.toFixed(digits).replace(/(\.\d+?)0+$/,'$1').replace(/\.0+$/,'');
+    // A display string used as an input must never look like ambiguous thousands grouping.
+    return isLength && GROUP_LIKE.test(s) ? s+'0' : s;
+  }
+  function allowedForDisplay(mm,options){
+    return Number.isFinite(mm) && mm>=0 && mm<=limits(options);
+  }
+  function formatImperialLength(mm,options={}){
+    if (!allowedForDisplay(mm,options)) return '';
+    const digits = digitsOf(options), factor = 10**digits;
+    const limitTicks = Math.floor(limits(options)*10/254*factor);
+    const ticks = Math.min(limitTicks,Math.round(mm*10/254*factor));
+    const ticksPerFoot=12*factor;
+    const feet=Math.floor(ticks/ticksPerFoot), remainder=ticks-feet*ticksPerFoot;
+    const inches=humanNumber(remainder/factor,digits,true);
+    if (!feet) return inches+' in';
+    return remainder ? feet+' ft '+inches+' in' : feet+' ft';
+  }
+  function formatLength(mm,options={}){
+    if(options.system==='imperial') return formatImperialLength(mm,options);
+    if(!allowedForDisplay(mm,options)) return '';
+    const digits=digitsOf(options), factor=10**digits;
+    const ticks=Math.min(Math.floor(limits(options)*factor),Math.round(mm*factor));
+    return humanNumber(ticks/factor,digits,true)+' mm';
+  }
+  function formatSquareFeet(mm2,digits=2){
+    return Number.isFinite(mm2) && mm2>=0 && mm2<=MAX_CONFIGURED_MM**2
+      ? humanNumber(mm2/MM2_PER_SQFT,digitsOf({fractionDigits:digits}))+' sq ft' : '';
+  }
+  function formatArea(mm2,options={}){
+    if(options.system==='imperial') return formatSquareFeet(mm2,digitsOf(options));
+    if(!Number.isFinite(mm2) || mm2<0 || mm2>MAX_CONFIGURED_MM**2) return '';
+    return humanNumber(mm2/1e6,digitsOf(options))+' m²';
+  }
+
+  return Object.freeze({parseImperialLength,formatImperialLength,formatSquareFeet,parseLength,formatLength,formatArea,
+    MM_PER_INCH,MM_PER_FOOT,MM2_PER_SQFT,DEFAULT_MAX_MM});
+});
+</script>
 <script>
+const DISPLAY_UNITS_KEY='misefitsDisplayUnits:v1';
+let displayUnits='metric';
+try{ if(window.MFUnits && localStorage.getItem(DISPLAY_UNITS_KEY)==='imperial') displayUnits='imperial'; }catch(_){ /* optional display preference */ }
+const UNIT_COPY={
+ ja:['寸法の単位','単位は表示と入力だけに使います。図面はミリメートルで保存します。','例：12 ft 6 in、150 in、3810 mm。単位なしはインチ。','長さを正しく入力してください。例：12 ft 6 in、150 in、3810 mm。','入力サイズが大きすぎます。図面を分けるか、縮尺の単位を確認してください。'],
+ en:['Measurement units','Only input and display change. Plans are saved in millimetres.','Examples: 12 ft 6 in, 150 in, 3810 mm. No unit means inches.','Enter a valid length, e.g. 12 ft 6 in, 150 in or 3810 mm.','This room is too large to draw. Split it into sheets or check the units.'],
+ fr:['Unités de mesure','Seules la saisie et l’affichage changent. Les plans sont enregistrés en millimètres.','Ex. : 12 ft 6 in, 150 in, 3810 mm. Sans unité : pouces.','Saisissez une longueur valide, par ex. 12 ft 6 in, 150 in ou 3810 mm.','Le plan est trop grand. Divisez-le en feuilles ou vérifiez les unités.'],
+ it:['Unità di misura','Cambiano solo inserimento e visualizzazione. Le planimetrie sono salvate in millimetri.','Es.: 12 ft 6 in, 150 in, 3810 mm. Senza unità: pollici.','Inserisci una lunghezza valida, come 12 ft 6 in, 150 in o 3810 mm.','La pianta è troppo grande. Dividila in fogli o controlla le unità.'],
+ es:['Unidades de medida','Solo cambian la entrada y la visualización. Los planos se guardan en milímetros.','Ej.: 12 ft 6 in, 150 in, 3810 mm. Sin unidad: pulgadas.','Escribe una longitud válida, como 12 ft 6 in, 150 in o 3810 mm.','El plano es demasiado grande. Divídelo en hojas o comprueba las unidades.'],
+ de:['Maßeinheiten','Nur Eingabe und Anzeige ändern sich. Pläne werden in Millimetern gespeichert.','Beispiele: 12 ft 6 in, 150 in, 3810 mm. Ohne Einheit: Zoll.','Gültige Länge eingeben, z. B. 12 ft 6 in, 150 in oder 3810 mm.','Der Plan ist zu groß. Teile ihn auf oder prüfe die Maßeinheiten.'],
+ 'pt-BR':['Unidades de medida','Só mudam a entrada e a exibição. As plantas são salvas em milímetros.','Ex.: 12 ft 6 in, 150 in, 3810 mm. Sem unidade: polegadas.','Digite um comprimento válido, como 12 ft 6 in, 150 in ou 3810 mm.','A planta é grande demais. Divida em folhas ou verifique as unidades.'],
+ ko:['측정 단위','입력과 표시만 달라집니다. 도면은 밀리미터로 저장됩니다.','예: 12 ft 6 in, 150 in, 3810 mm. 단위가 없으면 인치입니다.','12 ft 6 in, 150 in, 3810 mm처럼 올바른 길이를 입력하세요.','도면이 너무 큽니다. 시트를 나누거나 단위를 확인하세요.'],
+ 'zh-Hans':['度量单位','仅更改输入与显示。图纸仍以毫米保存。','例如：12 ft 6 in、150 in、3810 mm。无单位时按英寸。','请输入有效长度，例如 12 ft 6 in、150 in 或 3810 mm。','图纸过大，请拆分图纸或检查单位。'],
+ 'zh-Hant':['度量單位','只更改輸入與顯示。圖面仍以毫米儲存。','例如：12 ft 6 in、150 in、3810 mm。未標示單位視為英吋。','請輸入有效長度，例如 12 ft 6 in、150 in 或 3810 mm。','圖面過大，請拆分圖面或檢查單位。']
+};
+function unitsCopy(){ return UNIT_COPY[MF_UI_LANG]||UNIT_COPY.en; }
+function fieldLength(mm){
+  return displayUnits==='imperial' ? window.MFUnits.formatImperialLength(mm,{fractionDigits:4}) : String(mm);
+}
+function uiLength(mm){
+  return displayUnits==='imperial' ? window.MFUnits.formatImperialLength(mm) : String(mm)+' mm';
+}
+function scalePerPixel(mm,digits){
+  return displayUnits==='imperial' ? (mm/25.4).toFixed(Math.max(3,digits))+' in' : mm.toFixed(digits)+' mm';
+}
+function uiDimensions(w,d){
+  return displayUnits==='imperial' ? uiLength(w)+' × '+uiLength(d) : w+' × '+d+' mm';
+}
+function renderUnitFields(){
+  const units=document.getElementById('displayUnits');
+  units.value=displayUnits;
+  units.disabled=!window.MFUnits;
+  document.body.classList.toggle('units-imperial',displayUnits==='imperial');
+  document.getElementById('displayUnitsLabel').textContent=unitsCopy()[0];
+  document.getElementById('displayUnitsHelp').textContent=unitsCopy()[displayUnits==='imperial'?2:1];
+  document.getElementById('calUnitHint').textContent=displayUnits==='imperial'?unitsCopy()[2]:t('図面上で長さの分かる2点（寸法線の端など）をクリックし、実寸(mm)を入力します。');
+  document.querySelectorAll('#shapeModalBackdrop input[data-length-field],#pD').forEach(input=>{
+    const label=input.parentElement.firstChild;
+    if(label?.nodeType===3) label.nodeValue=label.nodeValue.replace(/\((?:mm|ft\/in)\)/gi,displayUnits==='imperial'?'(ft/in)':'(mm)');
+  });
+}
+function setDisplayUnits(value){
+  if(!window.MFUnits || !['metric','imperial'].includes(value) || value===displayUnits) return;
+  displayUnits=value;
+  try{ localStorage.setItem(DISPLAY_UNITS_KEY,value); }catch(_){ /* display still works */ }
+  renderUnitFields();
+  if(shapeModalOpen) syncShapeForm();
+  updateScaleBox(); updateWorkStatus(); updateProps(); renderPlanStarters();
+  document.querySelectorAll('#library [data-dimension-key]').forEach(part=>{
+    const it=ITEM_INDEX[part.dataset.dimensionKey];
+    if(it) part.querySelector('.dim').textContent=partDim(it);
+  });
+  canvas.requestRenderAll();
+}
+function partDim(it){
+  if(it.shape==='circle') return 'φ'+uiLength(it.w);
+  return uiDimensions(it.w,it.d);
+}
 /* ================= サンプル図面データ（100DPI, 実寸 6.35 mm/px = 1:25） ================= */
 const SAMPLES = {};
 
@@ -3338,6 +3551,7 @@ window.addEventListener('load', ()=>{
   }
   if('ResizeObserver' in window) new ResizeObserver(refitWorkspace).observe(workspace);
   else window.addEventListener('resize',refitWorkspace);
+  renderUnitFields();
   buildLibrary();
   applyShareSupport();
   renderQuickParts();
@@ -3377,7 +3591,7 @@ function buildLibrary(){
         const maxW=46, maxH=30; let pw=maxW, ph=maxW/ratio;
         if(ph>maxH){ ph=maxH; pw=maxH*ratio; }
         pw=Math.max(6,Math.round(pw)); ph=Math.max(6,Math.round(ph));
-        dim = it.shape==='circle'?`φ${it.w}`:`${it.w}×${it.d}`;
+        dim = partDim(it); p.dataset.dimensionKey=it.key;
         const radius = it.shape==='circle'?'border-radius:50%;':'border-radius:2px;';
         sw=`<span class="sw" style="width:${pw}px;height:${ph}px;background:${it.color};${radius}"></span>`;
       }
@@ -3485,7 +3699,7 @@ function updateWorkStatus(){
   // 注記（メモ・トレース範囲）は什器ではないのでパーツ数に含めない（集計パネルと揃える）
   const countable=o=>o.data && o.data.shape!=='text' && o.data.kind!=='memo' && o.data.kind!=='trace';
   const count=canvas ? canvas.getObjects().filter(countable).length : ((s.objects||[]).filter(countable).length);
-  const scaleLabel=s.calibrated ? `${s.mmPerPixel.toFixed(3)}mm/px` : t('未校正');
+  const scaleLabel=s.calibrated ? scalePerPixel(s.mmPerPixel,3)+'/px' : t('未校正');
   const next=s.calibrated ? (count ? t('配置を調整できます') : t('次: パーツを追加')) : t('次: 縮尺を設定');
   const seats=computeSummary().seats;
   const seatPill=seats? `<span class="status-pill">${t('席 {n}',{n:seats})}</span>` : '';
@@ -3775,11 +3989,14 @@ function resetFreeShape(){
   normalizeFreeVerts(shapeState); syncShapeForm(); renderShapePreview();
 }
 // W/D入力で自由形状全体を相似変形する（各頂点の相対位置を保つ）
-function updateFreeBBox(key, val){
-  const n=Math.round(Number(val));
-  if(!Number.isFinite(n) || n<=0) return;
+function updateFreeBBox(key, field){
+  const parsed=validateLengthField(field,100000);
+  if(parsed.error) return;
+  const n=Math.round(parsed.mm);
+  if(n<=0){field.setCustomValidity(displayLengthHint({error:'invalid'},true));field.setAttribute('aria-invalid','true');return;}
   const vs=shapeState.verts; if(!vs||vs.length<3) return;
   const bb=vertsBBox(vs);
+  if(n===bb[key]) return;
   const sx = key==='W' ? n/bb.W : 1;
   const sy = key==='D' ? n/bb.D : 1;
   pushFreeUndo();
@@ -3858,10 +4075,12 @@ function pickShape(type){
 }
 function pickCorner(v){ shapeState.corner=v; syncShapeForm(); renderShapePreview(); }
 function pickSide(v){ shapeState.side=v; syncShapeForm(); renderShapePreview(); }
-function updateShapeField(key, val){
-  const n=Math.round(Number(val));
-  if(Number.isFinite(n) && n>0) shapeState[key]=n;
-  renderShapePreview();
+function updateShapeField(key, field){
+  const parsed=validateLengthField(field,100000);
+  if(parsed.error) return;
+  const n=Math.round(parsed.mm);
+  if(n<=0){field.setCustomValidity(displayLengthHint({error:'invalid'},true));field.setAttribute('aria-invalid','true');return;}
+  if(shapeState[key]!==n){shapeState[key]=n; renderShapePreview();}
 }
 function syncShapeForm(){
   document.querySelectorAll('.shape-opt').forEach(b=>b.classList.toggle('active', b.dataset.shape===shapeState.type));
@@ -3873,17 +4092,17 @@ function syncShapeForm(){
   if(shapeState.type==='free'){
     const wf=document.getElementById('shpW_free'), df=document.getElementById('shpD_free');
     const bb=vertsBBox(shapeState.verts||defaultFreeVerts());
-    if(wf) wf.value=bb.W; if(df) df.value=bb.D;
+    writeLengthField(wf,bb.W); writeLengthField(df,bb.D);
     const cnt=document.getElementById('freeVertCount');
     if(cnt) cnt.textContent=t('頂点 {n}',{n:(shapeState.verts||[]).length});
     return;
   }
   const suf = shapeState.type==='L'?'_L': shapeState.type==='U'?'_U':'';
   const wEl=document.getElementById('shpW'+suf), dEl=document.getElementById('shpD'+suf);
-  if(wEl) wEl.value=shapeState.W; if(dEl) dEl.value=shapeState.D;
+  writeLengthField(wEl,shapeState.W); writeLengthField(dEl,shapeState.D);
   if(shapeState.type!=='rect'){
     const nwEl=document.getElementById('shpNw'+suf), ndEl=document.getElementById('shpNd'+suf);
-    if(nwEl) nwEl.value=shapeState.nw; if(ndEl) ndEl.value=shapeState.nd;
+    writeLengthField(nwEl,shapeState.nw); writeLengthField(ndEl,shapeState.nd);
   }
   if(shapeState.type==='L') document.querySelectorAll('#lCornerPick button').forEach(b=>b.classList.toggle('active', b.dataset.v===shapeState.corner));
   if(shapeState.type==='U') document.querySelectorAll('#uSidePick button').forEach(b=>b.classList.toggle('active', b.dataset.v===shapeState.side));
@@ -3920,7 +4139,7 @@ function renderShapePreview(){
       ctx.lineWidth=2; ctx.strokeStyle='#0066cc'; ctx.stroke();
     });
   }
-  if(note) note.textContent = t('延べ床面積の目安：約 {a} m²',{a:areaNum(polygonAreaMm(verts),1)});
+  if(note) note.textContent = tArea('延べ床面積の目安：約 {a} m²',polygonAreaMm(verts),1);
 }
 // Coordinates are fixture centres in mm. Tables/desks already include seats.
 const planLabels={
@@ -3963,7 +4182,7 @@ function renderPlanStarters(){
     button.innerHTML='<svg aria-hidden="true" width="57" height="43" viewBox="0 0 8000 6000" style="border:1px solid var(--line)">'+blocks.join('')+'</svg>';
     const name=document.createElement('span');
     name.textContent=labels[i]; name.lang=planLang.value;
-    const size=document.createElement('small'); size.textContent=(w/1000)+' × '+(h/1000)+' m';
+    const size=document.createElement('small'); size.textContent=displayUnits==='imperial'?uiDimensions(w,h):(w/1000)+' × '+(h/1000)+' m';
     name.append(size); button.append(name);
     if(pro){
       const tag=document.createElement('b');
@@ -3993,6 +4212,8 @@ renderPlanStarters();
 
 function confirmCreateBlankSheet(){
   const st=shapeState;
+  const invalid=[...document.querySelectorAll('.shape-fields.show input[data-length-field]')].find(field=>!field.validity.valid);
+  if(invalid){invalid.reportValidity();return;}
   if(st.type==='free'){
     if(!st.verts || st.verts.length<3){ showHint(t('頂点が足りません（3つ以上必要です）')); return; }
     normalizeFreeVerts(st);
@@ -4009,6 +4230,7 @@ function confirmCreateBlankSheet(){
   const pxW=Math.max(240, Math.round(st.W/blankMmpp));
   const pxH=Math.max(180, Math.round(st.D/blankMmpp));
   const vertsPx=vertsMm.map(([x,y])=>[x/blankMmpp, y/blankMmpp]);
+  if(pxW>10000 || pxH>10000 || pxW*pxH>16000000){ showHint(unitsCopy()[4],4500); return; }
   const cv=document.createElement('canvas'); cv.width=pxW; cv.height=pxH;
   drawShapeRaster(cv.getContext('2d'), pxW, pxH, vertsPx, blankMmpp);
   const realArea=polygonAreaMm(vertsMm);
@@ -4029,7 +4251,7 @@ function confirmCreateBlankSheet(){
     objects: []
   });
   closeShapeModal();
-  showHint(t('白紙レイアウト（{shape}）を作成しました：延べ床 約{a}m²{keep}',{shape:shapeLabel,a:areaNum(realArea,1),keep:keepNote(hadExisting)}), hadExisting?4400:3000);
+  showHint(tArea('白紙レイアウト（{shape}）を作成しました：延べ床 約{a}m²{keep}',realArea,1,{shape:shapeLabel,keep:keepNote(hadExisting)}), hadExisting?4400:3000);
 }
 
 // User-entered scale length, not saved project data or numeric fixture fields.
@@ -4050,6 +4272,37 @@ function parseMetricLength(raw){
 }
 // Retained numeric helper for callers that don't need the diagnostic or explicit unit.
 function parseLengthMm(raw){ return parseMetricLength(raw).mm; }
+function parseDisplayLength(raw,{max=1000000}={}){
+  let out=parseMetricLength(raw);
+  if(window.MFUnits && out.error==='invalid'){
+    const other=window.MFUnits.parseImperialLength(raw);
+    if(!other.error || other.error==='ambiguous') out=other;
+  }else if(!out.error && !out.unit && displayUnits==='imperial'){
+    out={mm:out.mm*25.4,unit:'in',error:null};
+  }
+  if(out.error==='out-of-range' || (!out.error && (!Number.isFinite(out.mm) || out.mm<=0 || out.mm>max))) return {mm:NaN,unit:out.unit,error:'range'};
+  return out;
+}
+function displayLengthHint(result,shape=false){
+  if(result.error==='range' && shape) return unitsCopy()[4];
+  if(result.error==='ambiguous') return metricLengthHint(result);
+  if(displayUnits==='imperial' || result.error==='range') return unitsCopy()[3];
+  return metricLengthHint(result);
+}
+function validateLengthField(field,max){
+  const result=parseDisplayLength(field.value,{max});
+  field.setCustomValidity(result.error?displayLengthHint(result,max===100000):'');
+  if(result.error) field.setAttribute('aria-invalid','true');
+  else field.removeAttribute('aria-invalid');
+  return result;
+}
+function writeLengthField(field,mm){
+  if(!field) return;
+  field.value=fieldLength(mm);
+  field.setCustomValidity('');
+  field.removeAttribute('aria-invalid');
+}
+
 function metricLengthHint(result){
   return t(result.error==='ambiguous'
     ? '小数点と桁区切りを判別できません。1200 mm や 1.2 m のように、桁区切りを使わず入力し直してください。'
@@ -4277,18 +4530,19 @@ function viewCenterScene(){
 }
 
 /* ================= 寸法・プロパティ ================= */
-function objRealSize(o, scale=mmpp()){
+function objRealSize(o, scale=mmpp(), precise=false){
+  const precision = precise ? (v=>Math.round(v*1000)/1000) : Math.round;
   const d=o.data||{};
   if(d.kind==='memo'||d.kind==='trace') return {w:0,d:0,text:true};   // 注記に「什器としての実寸」は無い
   if(d.shape==='text') return {w:0,d:0,text:true};
   // 基準ジオメトリ(線幅を含まない)×スケールで実寸を算出
   if(d.baseW){
-    const w=Math.round(d.baseW*Math.abs(o.scaleX)*scale);
-    const h=Math.round(d.baseH*Math.abs(o.scaleY)*scale);
+    const w=precision(d.baseW*Math.abs(o.scaleX)*scale);
+    const h=precision(d.baseH*Math.abs(o.scaleY)*scale);
     return {w, d:h, circle:d.shape==='circle'};
   }
-  const w=Math.round(o.getScaledWidth()*scale);
-  const h=Math.round(o.getScaledHeight()*scale);
+  const w=precision(o.getScaledWidth()*scale);
+  const h=precision(o.getScaledHeight()*scale);
   return {w, d:h, circle:d.shape==='circle'};
 }
 
@@ -4315,22 +4569,22 @@ function updateProps(){
   const trace = d.kind==='trace';
   const annot = memo || trace;   // 注記は什器としての寸法欄を持たない
   document.getElementById('pName').textContent = trace
-    ? t('{name}（約{a}m²）',{name:d.name||t('トレース範囲'),a:areaNum(d.areaMm2||0,2)})
+    ? tArea('{name}（約{a}m²）',d.areaMm2||0,2,{name:d.name||t('トレース範囲')})
     : (d.name||t('オブジェクト'));
   document.getElementById('pTag').textContent = memo ? t('メモ') : (trace ? t('範囲') : t('什器'));
   // メモは内容の編集ボタンを出す（トレースは面積表示のみ）
   document.getElementById('pMemoEdit').style.display = memo ? '' : 'none';
   const wLabel=document.getElementById('pW').parentElement;
   wLabel.style.display = annot ? 'none' : '';
-  const sz=objRealSize(o);
+  const sz=objRealSize(o,mmpp(),displayUnits==='imperial');
   const isText = d.shape==='text';
   const isCircle = d.shape==='circle';
   document.getElementById('pDwrap').style.display = (annot||isText||isCircle)?'none':'flex';
   const wl=document.getElementById('pW').parentElement;
-  if(!annot) wl.childNodes[0].nodeValue = isCircle? t('直径 φ(mm)') : (isText?t('文字サイズ(px)'):t('幅 W(mm)'));
+  if(!annot) wl.childNodes[0].nodeValue = (isCircle? t('直径 φ(mm)') : (isText?t('文字サイズ(px)'):t('幅 W(mm)'))).replace(/\(mm\)/gi,displayUnits==='imperial'?'(ft/in)':'(mm)');
   if(annot){ /* サイズ欄は使わない */ }
-  else if(isText){ document.getElementById('pW').value=Math.round(o.fontSize); }
-  else { document.getElementById('pW').value=sz.w; document.getElementById('pD').value=sz.d; }
+  else if(isText){ writeLengthField(document.getElementById('pW'),Math.round(o.fontSize)); document.getElementById('pW').value=Math.round(o.fontSize); }
+  else { writeLengthField(document.getElementById('pW'),sz.w); writeLengthField(document.getElementById('pD'),sz.d); }
   const ang=Math.round(o.angle);
   document.getElementById('pA').value=ang;
   document.getElementById('pASlider').value=ang;
@@ -4353,7 +4607,7 @@ function rgbToHex(c){
   return '#'+m.slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join('');
 }
 
-function applyProps(){
+function applyProps(event){
   const o=canvas.getActiveObject(); if(!o) return;
   const d=o.data||{}; const scale=mmpp();
   if(d.kind==='memo'||d.kind==='trace'){
@@ -4365,18 +4619,35 @@ function applyProps(){
     o.setCoords(); canvas.requestRenderAll(); autosave();
     return;
   }
-  if(d.shape==='text'){ o.set('fontSize', Math.max(1,+document.getElementById('pW').value||14)); }
-  else {
-    const wmm=+document.getElementById('pW').value||100;
-    const bw=d.baseW||o.width, bh=d.baseH||o.height;
-    if(d.shape==='circle'){
-      const s=(wmm/scale)/bw; o.scaleX=s; o.scaleY=s;
-      d.realW=wmm; d.realD=wmm;
-    } else {
-      const dmm=+document.getElementById('pD').value||100;
-      o.scaleX=(wmm/scale)/bw; o.scaleY=(dmm/scale)/bh;
-      d.realW=wmm; d.realD=dmm;
+  const id=event?.target?.id;
+  if(id==='pW'||id==='pD'){
+    const field=event.target;
+    if(d.shape==='text'){
+      const numeric=Number(field.value);
+      if(!Number.isFinite(numeric)||numeric<1||numeric>4000){
+        field.setCustomValidity(t('1以上の数値(mm)を入力してください').replace('mm','px'));
+        field.setAttribute('aria-invalid','true');field.reportValidity();return;
+      }
+      field.setCustomValidity('');field.removeAttribute('aria-invalid');
+      o.set('fontSize',numeric);
+    }else{
+      const horizontal=id==='pW';
+      const current=objRealSize(o,scale,displayUnits==='imperial');
+      if(field.value===fieldLength(horizontal?current.w:current.d)){ field.setCustomValidity(''); field.removeAttribute('aria-invalid'); return; }
+      const value=validateLengthField(field,1000000);
+      if(value.error){field.reportValidity();return;}
+      const mm=value.mm;
+      if(d.shape==='circle'){
+        const factor=(mm/scale)/(d.baseW||o.width);
+        o.scaleX=factor; o.scaleY=factor; d.realW=mm; d.realD=mm;
+      }else if(horizontal){
+        o.scaleX=(mm/scale)/(d.baseW||o.width); d.realW=mm;
+      }else{
+        o.scaleY=(mm/scale)/(d.baseH||o.height); d.realD=mm;
+      }
     }
+    o.setCoords(); canvas.requestRenderAll(); autosave();
+    return;
   }
   let a=+document.getElementById('pA').value||0; a=((a%360)+360)%360; o.rotate(a);
   document.getElementById('pA').value=Math.round(a); document.getElementById('pASlider').value=Math.round(a);
@@ -4416,11 +4687,14 @@ function calClick(p){
     calLine=new fabric.Line([calP1.x,calP1.y,p.x,p.y],{stroke:'#2a9d8f',strokeWidth:2/canvas.getZoom(),
       selectable:false,evented:false}); canvas.add(calLine); canvas.requestRenderAll();
     const dist=Math.hypot(p.x-calP1.x, p.y-calP1.y);
+    const sheetAtClick=activeSheet(), from=calP1;
     setTimeout(()=>{
-      const ans=prompt(t('この2点間の実際の長さを入力してください（例：1200 mm、120 cm、1.2 m）。小数点は「.」または「,」、桁区切りなし。'), '1000');
+      if(!calMode || calP1!==from || activeSheet()!==sheetAtClick) return;
+      const metricPrompt=t('この2点間の実際の長さを入力してください（例：1200 mm、120 cm、1.2 m）。小数点は「.」または「,」、桁区切りなし。');
+      const ans=prompt(displayUnits==='imperial'?unitsCopy()[2]:metricPrompt,displayUnits==='imperial'?'12 ft 6 in':'1000');
       if(ans!==null){
-        const parsed=parseMetricLength(ans);
-        if(parsed.error){ showHint(metricLengthHint(parsed), 4500); }
+        const parsed=parseDisplayLength(ans);
+        if(parsed.error){ showHint(displayLengthHint(parsed), 4500); }
         else{
           let mm=parsed.mm;
           // With an explicit unit, never reinterpret a short length as metres.
@@ -4454,7 +4728,7 @@ function applyCalibration(newMmpp){
   });
   updateScaleBox(); canvas.requestRenderAll(); autosave(); historyMark();
   updateWorkStatus();
-  showHint(t('縮尺を設定しました：1px = {v} mm',{v:newMmpp.toFixed(3)}));
+  showHint(t('縮尺を設定しました：1px = {v} mm',{v:'__MF_SCALE__'}).replace(/__MF_SCALE__\s*mm/gu,()=>scalePerPixel(newMmpp,3)));
 }
 
 function updateScaleBox(){
@@ -4465,12 +4739,13 @@ function updateScaleBox(){
   const gpx=(+document.getElementById('gridMM').value)/mppv;
   if(s.blank){
     const shapeTag = (s.shape && s.shape!=='rect') ? t('（{shape}）',{shape:SHAPE_LABEL[s.shape]||s.shape}) : '';
-    const areaLine = s.realArea ? `<br><span class="muted">${t('延べ床 約{a}m²',{a:areaNum(s.realArea,1)})}</span>` : '';
-    box.innerHTML = `${t('白紙サイズ{shape} <b>外形 {w} × {h} mm</b>',{shape:shapeTag,w:s.realW,h:s.realH})}${areaLine}<br><span class="muted">${t('1px = {v} mm / グリッド1マス ≈ {g}px',{v:mppv.toFixed(1),g:gpx.toFixed(1)})}</span>`;
+    const areaLine = s.realArea ? `<br><span class="muted">${tArea('延べ床 約{a}m²',s.realArea,1)}</span>` : '';
+    const exterior=t('白紙サイズ{shape} <b>外形 {w} × {h} mm</b>',{shape:shapeTag,w:'__MF_W__',h:'__MF_H__'}).replace(/__MF_W__[^<]*?__MF_H__(?:\s*mm)?/u,()=>uiDimensions(s.realW,s.realH));
+    box.innerHTML = `${exterior}${areaLine}<br><span class="muted">${t('1px = {v} mm / グリッド1マス ≈ {g}px',{v:'__MF_SCALE__',g:gpx.toFixed(1)}).replace(/__MF_SCALE__\s*mm/gu,()=>scalePerPixel(mppv,1))}</span>`;
     return;
   }
   box.innerHTML = s.calibrated
-    ? `1px = <b>${mppv.toFixed(3)} mm</b><br><span class="muted">${t('グリッド1マス ≈ {g}px',{g:gpx.toFixed(1)})}</span>`
+    ? `1px = <b>${scalePerPixel(mppv,3)}</b><br><span class="muted">${t('グリッド1マス ≈ {g}px',{g:gpx.toFixed(1)})}</span>`
     : `<span class="warn">${t('未校正')}</span> ${t('仮に 1px={v}mm',{v:mppv.toFixed(2)})}<br><span class="muted">${t('「縮尺を設定」で実寸を合わせてください')}</span>`;
 }
 
@@ -4671,7 +4946,7 @@ function updateTraceBanner(){
   if(tracePts.length>=3){
     const a=polygonAreaMm(tracePts.map(q=>[q.x*s.mmPerPixel, q.y*s.mmPerPixel]));
     document.getElementById('calBanner').textContent =
-      t('✎ トレース：{n}点／現在 約{a}m²（最初の点で閉じる）',{n:tracePts.length,a:areaNum(a,2)});
+      tArea('✎ トレース：{n}点／現在 約{a}m²（最初の点で閉じる）',a,2,{n:tracePts.length});
   }else{
     document.getElementById('calBanner').textContent =
       t('✎ トレース：{n}点（3点以上で閉じられます／Escで中止）',{n:tracePts.length});
@@ -4702,7 +4977,7 @@ function finishTrace(){
   endTrace(true);
   canvas.setActiveObject(g); canvas.requestRenderAll();
   updateWorkStatus(); autosave(); historyMark();
-  showHint(t('トレース範囲：約 {a} m²',{a:areaNum(areaMm2,2)}), 4000);
+  showHint(tArea('トレース範囲：約 {a} m²',areaMm2,2), 4000);
 }
 // 確定前の途中経過を描く（after:render から呼ぶ）
 function drawTracePreview(){
@@ -4790,7 +5065,7 @@ function drawMeasureLines(ctx,list,vpt,z,scale){
     ctx.setLineDash([]);
     ctx.beginPath(); ctx.moveTo(x1-nx,y1-ny); ctx.lineTo(x1+nx,y1+ny);
     ctx.moveTo(x2-nx,y2-ny); ctx.lineTo(x2+nx,y2+ny); ctx.stroke();
-    const txt=mm>=1000? `${mm.toLocaleString(MF_LANG==='en'?'en':'ja')} mm (${(mm/1000).toFixed(2)} m)` : `${mm} mm`;
+    const txt=displayUnits==='imperial' ? uiLength(mm) : mm>=1000? `${mm.toLocaleString(MF_LANG==='en'?'en':'ja')} mm (${(mm/1000).toFixed(2)} m)` : uiLength(mm);
     ctx.font='bold 12px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
     const w=ctx.measureText(txt).width+14;
     const cx=(x1+x2)/2, cy=(y1+y2)/2;
@@ -4870,7 +5145,7 @@ function drawDimBadge(){
   if(o.data.kind==='memo'||o.data.kind==='trace') return;   // 注記は実寸を持たない
   const sz=objRealSize(o);
   const ang=Math.round(o.angle||0);
-  const base = sz.circle? `φ${sz.w}` : `${sz.w} × ${sz.d} mm`;
+  const base = sz.circle? 'φ'+uiLength(sz.w) : uiDimensions(sz.w,sz.d);
   const txt = ang? `${base}  ∠${ang}°` : base;
   const ctx=canvas.getContext();
   const br=o.getBoundingRect(true,true); // in scene coords
@@ -5003,7 +5278,7 @@ function wireCanvas(){
 
 function syncRealSize(){
   const o=canvas.getActiveObject(); if(!o||!o.data) return;
-  const sz=objRealSize(o); if(sz.text) return;
+  const sz=objRealSize(o,mmpp(),true); if(sz.text) return;
   o.data.realW=sz.w; o.data.realD=sz.d;
 }
 
@@ -5290,8 +5565,10 @@ function comparisonPairs(){
 }
 const COMPARISON_NOTICE='席数・通路幅は検討の目安です。法令適合や安全を保証しません。最終判断は建築士・施工会社・所轄窓口へ確認してください。';
 function comparisonLines(sheet){
-  const lines=sanitizeMeasures(sheet._meas).map((line,index)=>t('通路幅（{n}）: {mm} mm',{n:index+1,mm:Math.round(Math.hypot(line.x2-line.x1,line.y2-line.y1)*sheet.mmPerPixel)}));
+  const lines=sanitizeMeasures(sheet._meas).map((line,index)=>t('通路幅（{n}）: {mm} mm',{n:index+1,mm:'__MF_DISTANCE__'}).replace(/__MF_DISTANCE__\s*mm/gu,()=>uiLength(Math.round(Math.hypot(line.x2-line.x1,line.y2-line.y1)*sheet.mmPerPixel))));
   if(!lines.length) lines.push(t('通路幅の計測なし'));
+  const summaryArea=sheet.realArea||((sheet.realW||0)*(sheet.realH||0));
+  if(summaryArea>0 && Number.isFinite(summaryArea)) lines.unshift(t('白紙サイズ')+': '+areaStr(summaryArea,2));
   const memos=(sheet.objects||[]).filter(obj=>obj.data&&obj.data.kind==='memo');
   lines.push('',t('メモ'));
   if(!memos.length) lines.push(t('メモなし'));
@@ -5326,7 +5603,7 @@ async function openComparison(){
       if(current!==generation||!dialog.open) return;
       results=rendered;
       const host=document.getElementById('comparisonResult'); host.className='compare-grid';
-      host.innerHTML=results.map((result,index)=>`<article><h3>${'AB'[index]} — ${escapeHtml(result.sheet.name)}</h3><img alt="${escapeHtml(result.sheet.name)}" src="${result.url}"><p><b>${result.summary.seats}</b> ${t('席・人数の目安')} / ${result.summary.items} ${t('配置パーツ数')}</p><p>${escapeHtml(result.sheet.calibrated?t('縮尺: 1px = {mm} mm',{mm:result.sheet.mmPerPixel.toFixed(3)}):t('縮尺未校正：寸法は要確認'))}</p><pre>${escapeHtml(comparisonLines(result.sheet).join('\n'))}</pre></article>`).join('');
+      host.innerHTML=results.map((result,index)=>`<article><h3>${'AB'[index]} — ${escapeHtml(result.sheet.name)}</h3><img alt="${escapeHtml(result.sheet.name)}" src="${result.url}"><p><b>${result.summary.seats}</b> ${t('席・人数の目安')} / ${result.summary.items} ${t('配置パーツ数')}</p><p>${escapeHtml(result.sheet.calibrated?t('縮尺: 1px = {mm} mm',{mm:'__MF_SCALE__'}).replace(/__MF_SCALE__\s*mm/gu,()=>scalePerPixel(result.sheet.mmPerPixel,3)):t('縮尺未校正：寸法は要確認'))}</p><pre>${escapeHtml(comparisonLines(result.sheet).join('\n'))}</pre></article>`).join('');
       document.getElementById('comparisonPDF').disabled=false;
     }catch(error){ if(current===generation) document.getElementById('comparisonResult').textContent=t('比較画像を作れませんでした。図面を確認して開き直してください。'); }
   };
@@ -5369,7 +5646,7 @@ async function buildComparisonPDF(results){
     const img=new Image(); await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=result.url;});
     const ratio=Math.min(720/result.w,650/result.h);context.drawImage(img,x+(720-result.w*ratio)/2,220,result.w*ratio,result.h*ratio);
     context.font='22px sans-serif';context.fillText(result.summary.seats+' '+t('席・人数の目安')+' / '+result.summary.items+' '+t('配置パーツ数'),x,916);
-    context.font='19px sans-serif';context.fillText(result.sheet.calibrated?t('縮尺: 1px = {mm} mm',{mm:result.sheet.mmPerPixel.toFixed(3)}):t('縮尺未校正：寸法は要確認'),x,951);
+    context.font='19px sans-serif';context.fillText(result.sheet.calibrated?t('縮尺: 1px = {mm} mm',{mm:'__MF_SCALE__'}).replace(/__MF_SCALE__\s*mm/gu,()=>scalePerPixel(result.sheet.mmPerPixel,3)):t('縮尺未校正：寸法は要確認'),x,951);
   }
   addPage(first,true);
   const measureContext=first.context; measureContext.font='20px sans-serif';
@@ -5503,24 +5780,38 @@ function buildPDF(cb){
 }
 
 function printLayout(){
+  // Use the same named paper sizes as PDF export. This requests the paper size
+  // from the browser; the print dialog and printer settings may override it.
+  const format=document.getElementById('paperSize')?.value;
+  const paper=['a3','a5','letter'].includes(format) ? format : 'a4';
   const denom=selectedScaleDenom();
   if(denom){
     const reason=scaleBlockReason(activeSheet());
     if(reason){ showHint(reason, 5000); return; }
   }
   renderComposite((url,w,h,s)=>{
+    const orient = w>=h ? 'landscape':'portrait';
+    if(denom){
+      const [short,long]={a4:[210,297],a3:[297,420],a5:[148,210],letter:[215.9,279.4]}[paper];
+      const Landscape=orient==='landscape';
+      const dw=w*s.mmPerPixel/denom,dh=h*s.mmPerPixel/denom;
+      if(dw>(Landscape?long:short)-16 || dh>(Landscape?short:long)-16){
+        showHint(t('1:{s} では用紙に収まりません（必要 {w}×{h}mm）。',{s:denom,w:dw.toFixed(0),h:dh.toFixed(0)})
+          +t('用紙を大きくするか、縮尺の分母を大きくしてください。'),6000);
+        return;
+      }
+    }
     let f=document.getElementById('printFrame'); if(f) f.remove();
     f=document.createElement('iframe'); f.id='printFrame';
     f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
     document.body.appendChild(f);
-    const orient = w>=h ? 'landscape':'portrait';
     // 実寸スケールのときは mm 固定でサイズを指定する（自動フィットは従来どおり）
     const imgCss = denom
       ? `img{width:${((w*s.mmPerPixel)/denom).toFixed(2)}mm;height:${((h*s.mmPerPixel)/denom).toFixed(2)}mm;display:block;margin:0 auto}`
       : 'img{max-width:100%;max-height:100vh;display:block;margin:0 auto}';
     const doc=f.contentWindow.document; doc.open();
     doc.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+escapeHtml(s.name||'layout')+
-      '</title><style>@page{size:'+orient+';margin:8mm}html,body{margin:0;padding:0}'+
+      '</title><style>@page{size:'+paper+' '+orient+';margin:8mm}html,body{margin:0;padding:0}'+
       imgCss+'</style></head><body>'+
       '<img src="'+url+'"></body></html>');
     doc.close();
@@ -5636,6 +5927,7 @@ uiChoice.addEventListener('change',()=>{
   document.title=t('MiseFits｜店舗・間取りの2Dレイアウト｜ここ企画');
   PRO_PURCHASE_URL=MF_LANG==='en'?PRO_PURCHASE_URL_EN:PRO_PURCHASE_URL_JA;
   renderUiLabels();
+  renderUnitFields();
   localizeCatalog();
   if(!customPlanLanguage){
     planLang.value=defaultPlanLanguage(lang);
@@ -5795,6 +6087,7 @@ async function copyShareLink(){
 }
 
 function bindEvents(){
+  document.getElementById('displayUnits').addEventListener('change',e=>setDisplayUnits(e.target.value));
   document.getElementById('addPdf').addEventListener('change',e=>{ if(e.target.files[0]) handlePdfFile(e.target.files[0]); e.target.value=''; });
   document.getElementById('addImg').addEventListener('change',e=>{ if(e.target.files[0]) handleImageFile(e.target.files[0]); e.target.value=''; });
   document.getElementById('loadProj').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return;
@@ -6257,12 +6550,12 @@ function bindEvents(){
 (() => {
   // Latest major Web release: replace this single record and ensure the linked history entry exists.
   const release = {
-    version: '2026-12-15-display-languages',
-    history: 'releases.html#r2026-12-15-display-languages',
+    version: '2026-12-15-measurement-units',
+    history: 'releases.html#r2026-12-15-measurement-units',
     date: '2026-12-15',
-    title: { ja: '表示言語を10言語に拡充', en: 'Ten display languages' },
-    ja: 'Web版の「言語」から、ポルトガル語（ブラジル）・韓国語・中国語（簡体字・繁体字）をプレビューできます。',
-    en: 'In the web planner, open Language to preview Brazilian Portuguese, Korean, Simplified Chinese and Traditional Chinese.'
+    title: { ja: 'フィート・インチで図面を編集', en: 'Feet and inches in the planner' },
+    ja: '「寸法の単位」でフィート・インチと平方フィートに切り替えられます。図面の保存はミリメートルのままです。',
+    en: 'Switch Measurement units to feet, inches and square feet. Plans still save in millimetres.'
   };
   if (!/^https?:$/.test(location.protocol) || window.MiseFitsNative?.isApp) return;
   const key = 'misefits-web:seen-release:' + release.version;

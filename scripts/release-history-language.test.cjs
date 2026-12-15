@@ -22,8 +22,8 @@ test('the current release and its five most recent notes are translated; old IDs
     assert.equal(cards.length, ids.length);
     for(const [i,card] of cards.entries()){
       assert.ok(card[0].trim()&&card[1].trim());
-      if(i!==4)assert.ok(card[2].trim()); // older Nov 24 guide only has one note
-      if(i>=3){
+      if(i!==5)assert.ok(card[2].trim()); // older Nov 24 guide only has one note
+      if(i>=4){
         assert.equal(card[1].split('{link}').length,2);
         assert.ok(card[3].trim());
       }
@@ -31,7 +31,7 @@ test('the current release and its five most recent notes are translated; old IDs
   }
   assert.match(archive, /<section lang="ja" aria-labelledby="historyArchiveLabel">\s*<div class="rel" id="r2026-10-25">/);
   assert.match(archive, /<link rel="canonical" href="https:\/\/misefits\.kokokikaku\.com\/releases\.html">/);
-  assert.match(landing, /href="\.\.\/releases\.html\?lang=en#r2026-12-15-display-languages" hreflang="en"/);
+  assert.match(landing, /href="\.\.\/releases\.html\?lang=en#r2026-12-15-measurement-units" hreflang="en"/);
 });
 
 test('explicit known history locales are read even with no storage and query variants are not indexed',()=>{
