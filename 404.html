@@ -62,6 +62,7 @@
   document.head.appendChild(s);
 })();
 </script>
+<link rel="stylesheet" href="/assets/brand/koko-footer.css">
 </head>
 <body>
   <div class="box">
@@ -81,7 +82,7 @@
       <a class="btn outline" href="/releases.html">リリースノート</a>
       <a class="btn outline" href="/privacy.html">プライバシー・免責</a>
     </div>
-    <div class="foot">Produced by <a href="https://kokokikaku.com/" target="_blank" rel="noopener">ここ企画</a></div>
+    <div class="foot"><span>Produced by</span> <a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener"><img src="/assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="/assets/brand/koko-wordmark.webp" alt="ここ企画" width="81" height="33"></a></div>
   </div>
 <script>
 /* /en/ 配下、または英語を選んだことがある人には英語で案内する */
@@ -101,7 +102,8 @@
     + '<a class="btn outline" href="/en/restaurant-floor-plan.html">Restaurant floor plans</a>'
     + '<a class="btn outline" href="/en/fixture-sizes.html">Fixture sizes</a>'
     + '<a class="btn outline" href="/en/privacy.html">Privacy</a>';
-  q('.foot').innerHTML = 'Made by Koko Kikaku, Japan';
+  q('.foot span').textContent = 'Made by';
+  q('.foot .koko-brand img:last-child').alt = 'Koko Kikaku, Japan';
   q('.brand').setAttribute('href', '/en/');
 })();
 </script>
