@@ -43,14 +43,14 @@ test('selector is outside the collapsed guide nav; switching never reloads or se
   assert.doesNotMatch(html,/href="\?lang=en"/);
 });
 
-test('editor keys, placeholders and supported markup are available in French and Italian',()=>{
+test('editor keys, placeholders and supported markup are available in French, Italian, Spanish and German',()=>{
   const objects=html.slice(html.indexOf('const PRO_PRICE_EN ='),html.indexOf('function t(s, v){'));
-  const ctx={};vm.runInNewContext(objects+'\nthis.pairs=I18N_FR_IT;this.en=I18N_EN;this.extra=I18N_OTHER_LABELS;',ctx);
+  const ctx={};vm.runInNewContext(objects+'\nthis.pairs=I18N_PREVIEW;this.en=I18N_EN;this.extra=I18N_OTHER_LABELS;',ctx);
   const syntax=s=>(s.match(/\{\w+\}|<[^>]+>/g)||[]).sort();
   assert.deepEqual(Object.keys(ctx.pairs).sort(),Object.keys(ctx.en).sort());
   assert.ok(Object.keys(ctx.pairs).length>=591);
   for(const [key,translations] of [...Object.entries(ctx.pairs),...Object.entries(ctx.extra)]){
-    assert.equal(translations.length,2);
+    assert.equal(translations.length,4);
     for(const text of translations){
       assert.ok(text.length>0);
       assert.deepEqual(syntax(text),syntax(ctx.en[key]??key),key);
@@ -58,8 +58,8 @@ test('editor keys, placeholders and supported markup are available in French and
     }
   }
 });
-test('both preview locales keep the international regional checks, never create public alternate pages',()=>{
-  for(const lang of ['fr','it']){
+test('all preview locales keep the international regional checks, never create public alternate pages',()=>{
+  for(const lang of ['fr','it','es','de']){
     assert.equal(start({query:'?lang='+lang}).lang,lang);
     assert.equal(start({query:'?lang='+lang}).mode,'en');
     assert.equal(start({saved:lang,query:'?lang=ja',app:true}).lang,lang);
@@ -68,4 +68,30 @@ test('both preview locales keep the international regional checks, never create 
   }
   assert.match(html,/editorRobots.content=MF_UI_LANG==='ja'\?originalIndexing:'noindex,follow'/);
   assert.match(html,/if\(MF_LANG!=='en'\) return false;/);
+});
+
+test('Spanish and German resolve their own controls, fixture names, placeholders and purchase copy',()=>{
+  const editor=html.slice(html.indexOf('const PRO_PRICE_EN ='),html.indexOf('/* 面積。'));
+  const matrix=html.match(/const MF_PREVIEW_LANGUAGES = \[[^\]]*\];/)[0];
+  const runtime={MF_LANG:'en'};
+  vm.runInNewContext(matrix+'\n'+editor,runtime);
+  for(const [locale,label,flower,singular,plural,restore] of [
+    ['es','Plantillas de plano','Vitrina refrigerada para flores','1 plaza','2 plazas','Restaurar compra'],
+    ['de','Grundrissvorlagen','Blumenkühlvitrine','1 Sitzplatz','2 Sitzplätze','Kauf wiederherstellen']
+  ]){
+    runtime.MF_UI_LANG=locale;
+    assert.equal(runtime.t('配置テンプレート'),label);
+    assert.equal(runtime.t('生花冷蔵庫'),flower);
+    assert.equal(runtime.t('席 {n}',{n:1}),singular);
+    assert.equal(runtime.t('席 {n}',{n:2}),plural);
+    assert.match(runtime.t('通路幅（{n}）: {mm} mm',{n:2,mm:900}),/\(2\): 900 mm$/);
+    assert.equal(runtime.t('¥1,480'),'US$19');
+    assert.equal(runtime.editorCopy('Restore purchase'),restore);
+    assert.equal(runtime.editorCopy('Unknown key'),'Unknown key');
+  }
+  runtime.MF_UI_LANG='en';
+  assert.equal(runtime.t('配置テンプレート'),'Layout starters');
+  runtime.MF_UI_LANG=runtime.MF_LANG='ja';
+  assert.equal(runtime.t('配置テンプレート'),'配置テンプレート');
+  assert.equal(runtime.t('¥1,480'),'¥1,480');
 });
