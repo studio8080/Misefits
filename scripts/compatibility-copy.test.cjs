@@ -6,7 +6,7 @@ test('compatibility and sharing guidance distinguishes recommendations from supp
  assert.doesNotMatch(lp,/Any \(web browser\)|The grid is never printed/);
  assert.match(lp,/Test opening plans, placing fixtures, saving JSON and exporting in the free version/);
  assert.match(lp,/The Google Play Android app is separate from the Web planner/);
- assert.match(lp,/use a decimal point, not a comma/);
+ assert.match(lp,/4\.5 m or 4,5 m/);
  assert.match(lp,/A4, A3, A5 and US Letter/);
  assert.match(terms,/Desktop Chrome or Edge is recommended/);
  for(const doc of [faq,guide]){
