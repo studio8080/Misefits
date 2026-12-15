@@ -890,23 +890,20 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
  a.koko-brand:is(:hover,:focus-visible) img:first-child{transform:translateY(-2px) rotate(-6deg)}
 }
 @media print{a.koko-brand{display:none!important}}
-.latest-update{--news:#075baf;box-sizing:border-box;background:#fff;border:1px solid #0002;border-left:4px solid var(--news);border-radius:9px;text-align:left;max-width:760px;width:100%;margin:14px auto;color:#262831;font:14px/1.55 system-ui,sans-serif}
-.latest-update summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;list-style:none;cursor:pointer;min-height:44px;padding:8px 36px 8px 12px;position:relative}
-.latest-update summary::-webkit-details-marker{display:none}
-.latest-update summary::after{content:"";width:8px;height:8px;border:solid var(--news);border-width:0 2px 2px 0;position:absolute;right:16px;top:calc(50% - 6px);transform:rotate(45deg)}
-.latest-update[open] summary::after{transform:rotate(225deg);top:calc(50% - 2px)}
-.latest-update summary:focus-visible{outline:3px solid var(--news);outline-offset:2px}
-.latest-update summary span{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px;color:#505663}
-.latest-update summary b{background:var(--news);color:white;font-size:12px;padding:2px 7px;border-radius:4px}
-.latest-update strong{font-size:14px;line-height:1.5;letter-spacing:normal}
-.latest-update .update-info{padding:4px 14px 14px;line-height:1.7}
-.latest-update .update-info div+div{margin-top:6px}
-.latest-update a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;color:var(--news)}
-@media print{.latest-update{display:none!important}}
- .empty-panel{margin-block:auto;grid-template-columns:minmax(0,1fr)}
-.empty-panel .latest-update{margin:0;max-width:none}
-body:not(.plan-open) .sidebar .latest-update{display:none}
-.sidebar .latest-update{width:calc(100% - 28px);margin:12px 14px}
+/* The one-time notice is in document flow, not in the drawing or under the drawer. */
+.release-notice{--notice-accent:#075baf;box-sizing:border-box;flex:none;display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;padding:5px 16px;background:#f4f8ff;border-bottom:1px solid #d6e4f5;color:#262831;font:14px/1.45 system-ui,sans-serif}
+.release-notice[hidden]{display:none}
+.release-notice-copy{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+.release-notice-copy strong{display:inline-block;margin-inline-end:.4em;color:#174e84}
+.release-notice-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.release-notice-actions a,.release-notice-actions button{display:inline-flex;align-items:center;min-height:44px;color:var(--notice-accent);font:inherit}
+.release-notice-actions a{text-decoration:underline}
+.release-notice-actions button{justify-content:center;min-width:44px;padding:0 9px;border:1px solid #b9cce4;border-radius:6px;background:white;cursor:pointer}
+.release-notice-actions :focus-visible{outline:2px solid var(--notice-accent);outline-offset:2px}
+.release-history{display:inline-flex;align-items:center;min-height:44px;margin:0 14px;color:#075baf;text-decoration:underline}
+@media(max-width:480px){.release-notice{padding-inline:10px;gap:0 10px}}
+@media print{.release-notice{display:none!important}}
+.empty-panel{margin-block:auto;grid-template-columns:minmax(0,1fr)}
 .foot-main .foot-company{overflow-x:auto}
 .foot-main .foot-text{min-width:0}
 @media(max-width:860px){.foot-main{flex:1}.foot-main .foot-text b{display:none}.foot-main a.koko-brand{gap:4px;padding:2px 6px 2px 2px}.foot-main a.koko-brand img:last-child{width:65px}}
@@ -944,6 +941,13 @@ body:not(.plan-open) .sidebar .latest-update{display:none}
     <button class="btn hbtn" onclick="printLayout()" title="印刷する" aria-label="印刷する"><span class="ico">🖨</span><span class="lbl"> 印刷</span></button>
   </div>
 </header>
+<section class="release-notice" id="releaseNotice" aria-labelledby="releaseNoticeLabel" hidden>
+  <div class="release-notice-copy"><strong id="releaseNoticeLabel"></strong><span id="releaseNoticeText"></span></div>
+  <div class="release-notice-actions">
+    <a id="releaseNoticeDetails" href="releases.html"></a>
+    <button type="button" id="releaseNoticeDismiss"></button>
+  </div>
+</section>
 
 <div id="backdrop" onclick="closeDrawer()"></div>
 
@@ -964,7 +968,8 @@ body:not(.plan-open) .sidebar .latest-update{display:none}
         <span>飲食</span><span>美容</span><span>教室</span><span>物販</span><span>医療</span><span>オフィス</span><span>会議室</span><span>貸会場</span><span>宿泊</span><span>ギャラリー</span><span>アパレル</span><span>イベント</span>
       </div>
     </div>
-    <div id="editorUpdate"></div>
+    <a class="release-history only-ja" href="releases.html">更新履歴</a>
+    <a class="release-history only-en" href="releases.html" lang="en">Release notes (Japanese)</a>
     <details class="starters"><summary><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"/><path d="M2 7h14M8 7v9"/></svg><span data-en="Layout starters">配置テンプレート</span></summary>
       <label><span data-en="Plan labels">図面の表記</span><select id="starterLang"><option lang="ja" value="ja">日本語</option><option lang="en" value="en">English</option><option lang="ko" value="ko">한국어</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option></select></label>
       <div id="starterCards"></div>
@@ -1171,10 +1176,6 @@ body:not(.plan-open) .sidebar .latest-update{display:none}
 
     <div class="empty" id="emptyState">
       <div class="empty-panel">
-        <details class="latest-update">
-      <summary><span><b>最新の更新</b><time datetime="2026-12-13">2026年12月13日</time></span><strong>Proに配置例3種・什器9点を追加</strong></summary>
-      <div class="update-info"><div>「配置テンプレート」からパン店・花店・テイクアウト店を新しいシートに追加できます。パン陳列棚や生花冷蔵庫、注文品受取棚などは「物販・花・食料品」から個別に置けます。</div><div>連続編集の途中でも図面を保存し、読み込めないJSONを開いても作業中の図面を保持します。</div><a href="releases.html" target="_blank" rel="noopener">更新履歴を見る</a></div>
-    </details>
         <div class="hero-slider" aria-label="MiseFitsの概要">
           <div class="hero-bg-stack" aria-hidden="true">
             <div class="hero-brand-watermark brand-name"><span class="mise">Mise</span><span class="fit">Fits</span><span class="dot"></span></div>
@@ -1459,6 +1460,7 @@ body:not(.plan-open) .sidebar .latest-update{display:none}
         <a class="only-ja" href="pro.html">Proガイド</a>
         <a class="only-ja" href="faq.html">FAQ</a>
         <a class="only-ja" href="releases.html">リリースノート</a>
+        <a class="only-en" href="releases.html">Release notes (Japanese)</a>
         <a class="only-en" href="en/restaurant-floor-plan.html">Restaurant floor plans</a>
         <a class="only-en" href="en/fixture-sizes.html">Fixture sizes</a>
         <a class="only-en" href="en/#pricing">Pricing</a>
@@ -5391,28 +5393,55 @@ function bindEvents(){
 })();
 </script>
 <script>
-{
-  const update=document.querySelector('.latest-update');
-  const copy=update.cloneNode(true);
-  if(document.documentElement.lang==='en'){
-    const summary=copy.querySelector('summary');
-    summary.querySelector('b').textContent='Latest update';
-    summary.querySelector('time').textContent='13 Dec 2026';
-    summary.querySelector('strong').textContent='3 new Pro layouts and 9 fixtures';
-    copy.querySelector('.update-info div').textContent='Open Layout starters to add a bakery, florist or takeaway shop on a new sheet. Find the bread rack, flower cooler and order pickup shelf under Retail, florist & grocery.';
-    copy.querySelector('.update-info div+div').textContent='Plans now save during continuous edits. An unreadable JSON file leaves your drawing intact.';
-    copy.querySelector('a')?.remove();
-    update.replaceWith(copy.cloneNode(true));
-  }
-  document.getElementById('editorUpdate').replaceWith(copy);
-  document.querySelectorAll('.latest-update').forEach(panel=>{
-    panel.addEventListener('keydown',event=>{
-      if(event.key==='Escape' && panel.open){
-        event.stopPropagation(); panel.open=false; panel.querySelector('summary').focus();
+(() => {
+  // Latest major Web release: replace this single record and ensure the linked history entry exists.
+  const release = {
+    version: '2026-12-13-pro-layouts',
+    history: 'releases.html#r2026-12-13-pro',
+    ja: 'Proにパン店・花店・テイクアウト店の配置例と、什器9点を追加しました。',
+    en: 'Pro now has bakery, florist and takeaway layouts, plus 9 new fixtures.'
+  };
+  if (!/^https?:$/.test(location.protocol) || window.MiseFitsNative?.isApp) return;
+  const key = 'misefits-web:seen-release:' + release.version;
+  const notice = document.getElementById('releaseNotice');
+  const details = document.getElementById('releaseNoticeDetails');
+  const dismiss = document.getElementById('releaseNoticeDismiss');
+  const en = document.documentElement.lang === 'en';
+  document.getElementById('releaseNoticeLabel').textContent = en ? 'Latest update' : '最新の更新';
+  document.getElementById('releaseNoticeText').textContent = en ? release.en : release.ja;
+  details.textContent = en ? 'Release notes (Japanese)' : '更新履歴を見る';
+  details.href = release.history;
+  dismiss.textContent = en ? 'Dismiss' : '閉じる';
+  dismiss.addEventListener('click', () => { notice.hidden = true; });
+  notice.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+  });
+
+  function showOnce() {
+    // Do not consume the notice in a background tab or if it would not be visible.
+    if (document.visibilityState !== 'visible') {
+      document.addEventListener('visibilitychange', showOnce, { once: true });
+      return;
+    }
+    requestAnimationFrame(() => {
+      if (document.visibilityState !== 'visible') return showOnce();
+      try {
+        if (localStorage.getItem(key) === '1') return;
+        notice.hidden = false;
+        const rect = notice.getBoundingClientRect();
+        if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= window.innerHeight) {
+          notice.hidden = true;
+          return;
+        }
+        localStorage.setItem(key, '1');
+      } catch (_) {
+        // No persistent storage: keep only the permanent history links, rather than resurfacing.
+        notice.hidden = true;
       }
     });
-  });
-}
+  }
+  showOnce();
+})();
 </script>
 </body>
 </html>
