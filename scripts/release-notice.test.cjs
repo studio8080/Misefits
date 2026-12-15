@@ -67,7 +67,7 @@ test('new version is visible for the same browser; history points to an existing
   const b = setup({ values: a.values, next: true, en: true }); b.paint();
   assert.equal(b.notice.hidden, false);
   assert.equal(b.values.size, 2);
-  assert.match(b.elements.releaseNoticeText.textContent, /feet, inches and square feet/);
+  assert.match(b.elements.releaseNoticeText.textContent, /Skipping restore keeps your previous plan.*grid spacing/);
   const [, anchor] = b.elements.releaseNoticeDetails.href.split('#');
   assert.ok(fs.readFileSync(path.join(__dirname, '../releases.html'), 'utf8').includes('id="' + anchor + '"'));
 });

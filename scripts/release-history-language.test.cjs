@@ -7,7 +7,7 @@ const dictionary=JSON.parse(archive.match(/const copy = (\{[\s\S]+?\});\r?\n/)[1
 const actual=Array.from(archive.matchAll(/<div class="rel" id="([^"]+)">/g),m=>m[1]);
 const languages=['en','fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant'];
 
-test('the current Web release and six recent notes are translated; old IDs still have a Japanese archive',()=>{
+test('the current Web release and seven recent notes are translated; old IDs still have a Japanese archive',()=>{
   assert.equal(ids[0], newest, 'Translate and add the newest history entry in all supported UI languages');
   assert.deepEqual(ids,actual.slice(0,ids.length));
   assert.deepEqual(Object.keys(dictionary).sort(),[...languages].sort());
@@ -31,14 +31,14 @@ test('the current Web release and six recent notes are translated; old IDs still
   }
   assert.match(archive, /<section lang="ja" aria-labelledby="historyArchiveLabel">\s*<div class="rel" id="r2026-10-25">/);
   assert.match(archive, /<link rel="canonical" href="https:\/\/misefits\.kokokikaku\.com\/releases\.html">/);
-  assert.match(landing, /href="\.\.\/releases\.html\?lang=en#r2026-12-15-measurement-units" hreflang="en"/);
+  assert.match(landing, /href="\.\.\/releases\.html\?lang=en#r2026-12-15-save-and-unit-labels" hreflang="en"/);
 });
 
 test('Android 0.9.0 has a separate localized history entry without retargeting the Web notice',()=>{
   const android='r2026-12-15-android-090';
   const at=ids.indexOf(android);
-  assert.equal(at,1);
-  assert.equal(ids[0],'r2026-12-15-measurement-units');
+  assert.equal(at,2);
+  assert.equal(ids[1],'r2026-12-15-measurement-units');
   const section=archive.split('<div class="rel" id="'+android+'">')[1].split('<div class="rel" id=')[0];
   assert.match(section,/Android版 0\.9\.0を公開/);
   assert.match(section,/href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.kokokikaku\.misefits"/);
@@ -64,7 +64,9 @@ test('explicit known history locales are read even with no storage and query var
 });
 
 test('release notes distinguish Web units and printing from Android updates and recommend a JSON backup',()=>{
-  const newEntry = archive.split('<div class="rel" id="'+newest+'">')[1].split('<div class="rel" id=')[0];
+  const measurement = 'r2026-12-15-measurement-units';
+  const at = ids.indexOf(measurement);
+  const newEntry = archive.split('<div class="rel" id="'+measurement+'">')[1].split('<div class="rel" id=')[0];
   const intro = archive.match(/id="historyLead">([^<]+)</)[1];
   assert.match(intro,/Web版に手動の更新操作は不要.*Android版はGoogle Playで更新.*JSONファイルで控え/);
   assert.match(newEntry,/Web版の「寸法の単位」.*Android版 0\.9\.0にはありません/);
@@ -76,8 +78,25 @@ test('release notes distinguish Web units and printing from Android updates and 
   for (const [i,l] of languages.entries()){
     const localized = dictionary[l];
     for(const word of [webIntro[i], /Google Play/, /JSON/]) assert.match(localized[2],word,l);
-    assert.match(localized[12][0][1],webWords[i],l);
-    assert.match(localized[12][0][1],androidBoundary[i],l);
-    assert.match(localized[12][0][2],paperCheck[i],l);
+    assert.match(localized[12][at][1],webWords[i],l);
+    assert.match(localized[12][at][1],androidBoundary[i],l);
+    assert.match(localized[12][at][2],paperCheck[i],l);
+  }
+});
+
+test('the new Web notice covers the two actual fixes and contains no Android release claim',()=>{
+  const section=archive.split('<div class="rel" id="'+newest+'">')[1].split('<div class="rel" id=')[0];
+  assert.match(section,/上書きしません.*JSON.*確認する/);
+  assert.match(section,/グリッド間隔.*インチとして扱い.*ミリメートル/);
+  assert.doesNotMatch(section,/Android|Google Play/);
+  const summary=home.match(/en: '(Skipping restore[^']+)'/)[1];
+  const line=home.split('\n').find(l=>l.trim().startsWith(JSON.stringify(summary)+': '));
+  const matrix=JSON.parse(line.trim().slice(JSON.stringify(summary).length+1).replace(/,$/,''));
+  assert.equal(matrix.length,languages.length-1);
+  assert.equal(new Set(matrix).size,matrix.length);
+  for(const l of languages){
+    const card=dictionary[l][12][0];
+    assert.match(card[1],/JSON/);
+    assert.doesNotMatch(card.join(' '),/Android|Google Play/);
   }
 });

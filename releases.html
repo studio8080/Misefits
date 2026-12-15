@@ -197,6 +197,14 @@
 
   <div class="timeline">
 
+    <div class="rel" id="r2026-12-15-save-and-unit-labels">
+      <div class="rel-head"><span class="rel-date">2026年12月15日</span><span class="rel-title">Web版：図面の保存と寸法の表示を改善</span></div>
+      <div class="rel-card"><ul>
+        <li><span class="tag fix">修正</span><span>前回の図面の復元を見送った場合、その図面は上書きしません。新しい図面はJSONで保存できます。「この図面に置き換える」を選び、確認すると端末の保存を切り替えられます。</span></li>
+        <li><span class="tag fix">修正</span><span>寸法欄とグリッド間隔の表示を選んだ単位に揃えました。フィート・インチ表示で単位を書かない数値はインチとして扱います。保存する寸法はミリメートルのままです。</span></li>
+      </ul></div>
+    </div>
+
     <div class="rel" id="r2026-12-15-measurement-units">
       <div class="rel-head"><span class="rel-date">2026年12月15日</span><span class="rel-title">フィート・インチで図面を編集</span></div>
       <div class="rel-card"><ul>
@@ -438,6 +446,7 @@
       "Guide (English)",
       "New", "Improved", "Fixed", "Notes", "Some help and Pro information remains in English. Switching display language does not translate or change your plans or labels.",
       [
+         ["Web: safer saving and clearer units","If you skip restoring a saved plan, it stays on your device. Export new work as JSON, or choose Replace saved plan and confirm to save the new plan on the device instead.","Dimension fields and grid spacing now show your selected units. In feet and inches mode, a number without a unit means inches. Saved dimensions remain in millimetres."],
          ["Feet and inches in the planner","In the Web planner, switch Measurement units to feet, inches and square feet. Plans still save in millimetres. This switch is not available in the Android 0.9.0 release.","Invalid dimensions no longer change a fixture. The Web planner requests the selected paper size from the browser. Check the paper size in the print dialog."],
          ["Android 0.9.0 is available","{link}. Change the display language from the top bar without closing your plan. Eight languages beyond Japanese and English are available as editor previews. Some purchase and help text stays in Japanese or English.","Scale setup reads 4.5 m and 4,5 m as the same length. If a separator is ambiguous, the current scale is left unchanged.","Update on Google Play"],
          ["Ten display languages","Use Language in the Web planner header to preview Brazilian Portuguese, Korean, Simplified Chinese and Traditional Chinese. They join Japanese, English, French, Italian, Spanish and German.","Languages other than Japanese and English are previews. Some help and Pro information remains in English. Switching display language does not translate or change your plans or labels."],
@@ -457,6 +466,7 @@
       "Guide (en anglais)",
       "Nouveau", "Amélioré", "Corrigé", "À noter", "Certaines informations d’aide et sur Pro restent en anglais. Le changement de langue ne traduit ni ne modifie vos plans ou libellés.",
       [
+         ["Web : sauvegarde plus sûre et unités plus claires","Si vous ne restaurez pas le plan enregistré, il reste sur votre appareil. Exportez le nouveau plan en JSON, ou choisissez de remplacer le plan enregistré et confirmez.","Les champs de dimensions et le pas de la grille affichent les unités choisies. En mode pieds et pouces, un nombre sans unité est lu en pouces. Les dimensions restent enregistrées en millimètres."],
          ["Pieds et pouces dans le planificateur","Dans l’outil web, choisissez les pieds, pouces et pieds carrés dans Unités de mesure. Les plans restent enregistrés en millimètres. Cette option n’est pas disponible dans la version 0.9.0 pour Android.","Une dimension incorrecte ne modifie plus le mobilier. L’outil web transmet au navigateur le format de papier choisi. Vérifiez-le dans la boîte de dialogue d’impression."],
          ["La version Android 0.9.0 est disponible","{link}. Changez la langue depuis la barre supérieure sans fermer le plan. Huit langues, en plus du japonais et de l’anglais, sont disponibles en aperçu dans l’éditeur. Certaines informations d’achat et d’aide restent en japonais ou en anglais.","Lors du réglage de l’échelle, 4.5 m et 4,5 m représentent la même longueur. Une saisie ambiguë ne modifie pas l’échelle actuelle.","Mettre à jour sur Google Play"],
          ["Dix langues d’affichage","Dans l’en-tête de l’outil web, ouvrez Langue pour essayer le portugais du Brésil, le coréen et le chinois simplifié ou traditionnel, en plus du japonais, de l’anglais, du français, de l’italien, de l’espagnol et de l’allemand.","Les langues autres que le japonais et l’anglais sont proposées en aperçu. Certaines informations d’aide et sur Pro restent en anglais. Vos plans et libellés ne changent pas."],
@@ -476,6 +486,7 @@
       "Guida (in inglese)",
       "Novità", "Miglioria", "Corretto", "Nota", "Parte della guida e delle informazioni su Pro resta in inglese. Cambiare lingua non traduce né modifica piante o etichette.",
       [
+         ["Web: salvataggio più sicuro e unità più chiare","Se salti il ripristino, la pianta precedente rimane sul dispositivo. Esporta il nuovo lavoro in JSON oppure scegli di sostituire la pianta salvata e conferma.","I campi delle dimensioni e il passo della griglia mostrano le unità scelte. In modalità piedi e pollici, un numero senza unità è letto in pollici. Le dimensioni restano salvate in millimetri."],
          ["Piedi e pollici nell’editor","Nell’editor web, in Unità di misura puoi scegliere piedi, pollici e piedi quadrati. Le planimetrie si salvano ancora in millimetri. Questo selettore non è disponibile nella versione Android 0.9.0.","Una misura non valida non cambia più l’arredo. L’editor web chiede al browser di usare il formato di carta selezionato. Verificalo nella finestra di stampa."],
          ["Disponibile la versione Android 0.9.0","{link}. Puoi cambiare la lingua dalla barra in alto senza chiudere la pianta. Oltre al giapponese e all’inglese, nell’editor trovi otto lingue in anteprima. Parte delle informazioni su acquisti e assistenza resta in giapponese o in inglese.","Nella calibrazione della scala, 4.5 m e 4,5 m indicano la stessa lunghezza. Se il separatore è ambiguo, la scala non cambia.","Aggiorna su Google Play"],
          ["Dieci lingue per l’interfaccia","Apri Lingua nella barra in alto dell’editor web per provare portoghese brasiliano, coreano, cinese semplificato e cinese tradizionale, oltre a giapponese, inglese, francese, italiano, spagnolo e tedesco.","Le lingue diverse da giapponese e inglese sono in anteprima. Parte della guida e delle informazioni su Pro resta in inglese. Piante ed etichette non cambiano."],
@@ -495,6 +506,7 @@
       "Guía (en inglés)",
       "Nuevo", "Mejora", "Corregido", "Nota", "Parte de la ayuda y la información de Pro sigue en inglés. Cambiar el idioma no traduce ni modifica los planos ni sus rótulos.",
       [
+         ["Web: guardado más seguro y unidades más claras","Si omites la restauración, el plano anterior se conserva en el dispositivo. Exporta el trabajo nuevo como JSON o elige reemplazar el plano guardado y confirma.","Los campos de dimensiones y el espaciado de la cuadrícula muestran las unidades elegidas. En el modo de pies y pulgadas, un número sin unidad se interpreta en pulgadas. Las dimensiones se siguen guardando en milímetros."],
          ["Pies y pulgadas en el editor","En el editor web, elige pies, pulgadas y pies cuadrados en Unidades de medida. Los planos se siguen guardando en milímetros. Este selector no está disponible en Android 0.9.0.","Una medida no válida ya no cambia el mobiliario. El editor web solicita al navegador el tamaño de papel elegido. Compruébalo en el cuadro de impresión."],
          ["Disponible la versión 0.9.0 para Android","{link}. Cambia el idioma desde la barra superior sin cerrar el plano. El editor ofrece ocho idiomas en vista previa, además del japonés y el inglés. Parte de la información de compra y ayuda sigue en japonés o en inglés.","Al ajustar la escala, 4.5 m y 4,5 m equivalen a la misma longitud. Si el separador es ambiguo, se conserva la escala actual.","Actualizar en Google Play"],
          ["Diez idiomas de interfaz","Abre Idioma en la barra superior del editor web para probar portugués de Brasil, coreano, chino simplificado y chino tradicional, además de japonés, inglés, francés, italiano, español y alemán.","Salvo japonés e inglés, los idiomas están en vista previa. Parte de la ayuda y la información de Pro sigue en inglés. Los planos y rótulos no cambian."],
@@ -514,6 +526,7 @@
       "Anleitung (Englisch)",
       "Neu", "Verbessert", "Behoben", "Hinweis", "Einige Hilfe- und Pro-Informationen bleiben auf Englisch. Die Sprachwahl übersetzt oder ändert keine Pläne oder Beschriftungen.",
       [
+         ["Web: sichereres Speichern und klarere Maßeinheiten","Wenn du die Wiederherstellung überspringst, bleibt der vorige Plan auf dem Gerät. Exportiere den neuen Plan als JSON oder wähle Gespeicherten Plan ersetzen und bestätige.","Maßfelder und Rasterabstand zeigen die gewählten Einheiten. Im Fuß-Zoll-Modus gelten Zahlen ohne Einheit als Zoll. Die Maße werden weiter in Millimetern gespeichert."],
          ["Fuß und Zoll im Planer","Wählen Sie im Webplaner unter Maßeinheiten Fuß, Zoll und Quadratfuß. Die Pläne werden weiter in Millimetern gespeichert. Diese Auswahl ist in der Android-Version 0.9.0 nicht verfügbar.","Ungültige Maße ändern keine Einrichtung mehr. Der Webplaner übergibt dem Browser das gewählte Papierformat. Prüfen Sie das Format im Druckdialog."],
          ["Android-Version 0.9.0 verfügbar","{link}. Wechseln Sie die Anzeigesprache in der oberen Leiste, ohne den Plan zu schließen. Zusätzlich zu Japanisch und Englisch gibt es acht Sprachen als Vorschau im Editor. Einige Kauf- und Hilfetexte bleiben auf Japanisch oder Englisch.","Beim Einstellen des Maßstabs stehen 4.5 m und 4,5 m für dieselbe Länge. Bei einem mehrdeutigen Trennzeichen bleibt der Maßstab unverändert.","Bei Google Play aktualisieren"],
          ["Zehn Anzeigesprachen","Wählen Sie im Webplaner oben „Sprache“, um brasilianisches Portugiesisch, Koreanisch sowie vereinfachtes oder traditionelles Chinesisch zu testen. Japanisch, Englisch, Französisch, Italienisch, Spanisch und Deutsch sind ebenfalls verfügbar.","Außer Japanisch und Englisch sind alle Sprachen Vorschauen. Einige Hilfe- und Pro-Informationen bleiben auf Englisch. Pläne und Beschriftungen bleiben unverändert."],
@@ -533,6 +546,7 @@
       "Guia (em inglês)",
       "Novo", "Melhoria", "Corrigido", "Nota", "Parte da ajuda e das informações sobre o Pro continua em inglês. Mudar o idioma não traduz nem altera plantas ou rótulos.",
       [
+         ["Web: salvamento mais seguro e unidades mais claras","Se você pular a restauração, a planta anterior fica no dispositivo. Exporte a nova planta em JSON ou selecione Substituir planta salva e confirme.","Os campos de dimensões e o espaçamento da grade mostram as unidades escolhidas. No modo de pés e polegadas, números sem unidade são interpretados como polegadas. As dimensões continuam salvas em milímetros."],
          ["Pés e polegadas no editor","No editor web, escolha pés, polegadas e pés quadrados em Unidades de medida. As plantas continuam sendo salvas em milímetros. O seletor não está disponível na versão 0.9.0 para Android.","Medidas inválidas não alteram mais o mobiliário. O editor web solicita ao navegador o tamanho de papel selecionado. Confira o tamanho na janela de impressão."],
          ["Versão 0.9.0 disponível no Android","{link}. Troque o idioma na barra superior sem fechar a planta. Além de japonês e inglês, o editor oferece oito idiomas em prévia. Parte da ajuda e das informações de compra continua em japonês ou inglês.","Ao definir a escala, 4.5 m e 4,5 m representam a mesma medida. Se o separador for ambíguo, a escala atual é mantida.","Atualizar no Google Play"],
          ["Dez idiomas de exibição","Abra Idioma na barra superior do editor web para testar português do Brasil, coreano e chinês simplificado ou tradicional, além de japonês, inglês, francês, italiano, espanhol e alemão.","Os demais idiomas, além do japonês e do inglês, estão em prévia. Parte da ajuda e das informações sobre o Pro continua em inglês. Plantas e rótulos não mudam."],
@@ -552,6 +566,7 @@
       "사용 안내(영어)",
       "새 기능", "개선", "수정", "안내", "도움말과 Pro 안내 일부는 영어로 표시됩니다. 표시 언어를 바꿔도 도면과 입력한 라벨이 번역되거나 달라지지 않습니다.",
       [
+         ["웹: 저장 보호 및 측정 단위 표시 개선","복원을 건너뛰면 이전 도면이 기기에 남습니다. 새 작업은 JSON으로 내보내거나 ‘저장된 도면 교체’를 선택한 뒤 확인해 기기에 저장할 수 있습니다.","치수 입력란과 격자 간격에 선택한 단위가 표시됩니다. 피트·인치 모드에서는 단위 없는 숫자를 인치로 해석합니다. 치수는 계속 밀리미터로 저장됩니다."],
          ["도면 편집에서 피트와 인치 지원","웹 편집기의 측정 단위에서 피트, 인치, 제곱피트로 바꿀 수 있습니다. 도면은 계속 밀리미터로 저장됩니다. Android 0.9.0에서는 이 단위 전환을 사용할 수 없습니다.","잘못된 치수는 집기를 변경하지 않습니다. 웹 편집기는 브라우저에 선택한 용지 크기를 전달합니다. 인쇄 창에서도 용지 크기를 확인하세요."],
          ["Android 0.9.0 출시","{link}할 수 있습니다. 도면을 닫지 않고 상단에서 표시 언어를 바꿀 수 있습니다. 일본어와 영어 외 8개 언어는 편집기 미리보기입니다. 구매 및 도움말 일부는 일본어 또는 영어로 표시됩니다.","축척을 설정할 때 4.5 m와 4,5 m를 같은 길이로 처리합니다. 구분 기호가 모호하면 현재 축척을 유지합니다.","Google Play에서 업데이트"],
          ["표시 언어 10개 지원","웹 편집기 상단의 언어 메뉴에서 브라질 포르투갈어, 한국어, 중국어 간체와 번체를 미리 사용해 보세요. 일본어, 영어, 프랑스어, 이탈리아어, 스페인어, 독일어도 선택할 수 있습니다.","일본어와 영어 이외 언어는 미리보기입니다. 도움말과 Pro 안내 일부는 영어로 표시되며 도면과 라벨은 바뀌지 않습니다."],
@@ -571,6 +586,7 @@
       "指南（英文）",
       "新增", "改进", "修复", "说明", "部分帮助和 Pro 说明仍为英文。切换语言不会翻译或改动图纸及已输入的标签。",
       [
+         ["网页版：保护图纸并明确尺寸单位","跳过恢复时，之前的图纸会保留在此设备上。可将新图纸导出为 JSON，或选择“替换已保存图纸”并确认后保存新图纸。","尺寸输入框和网格间距会显示所选单位。英尺／英寸模式下，未标注单位的数字按英寸处理。图纸尺寸仍以毫米保存。"],
          ["图纸编辑支持英尺和英寸","在网页编辑器的度量单位中，可切换为英尺、英寸和平方英尺。图纸仍以毫米保存。Android 0.9.0 版没有此切换选项。","无效尺寸不会修改设施尺寸。打印时，网页编辑器会将所选纸张大小传给浏览器。请在打印窗口确认纸张大小。"],
          ["Android 版 0.9.0 已发布","可在{link}。无需关闭图纸，即可在顶部切换界面语言。除日语和英语外，编辑器还提供 8 种预览语言。部分购买和帮助内容仍以日语或英语显示。","设置比例时，4.5 m 和 4,5 m 表示相同的长度。如果无法判断分隔符的用途，当前比例保持不变。","Google Play 更新"],
          ["支持 10 种界面语言","在网页编辑器顶部打开语言菜单，试用巴西葡萄牙语、韩语、简体中文和繁体中文，此外也可使用日语、英语、法语、意大利语、西班牙语、德语。","除日语和英语外，其余语言为预览。部分帮助和 Pro 说明仍为英文，图纸和标签不变。"],
@@ -590,6 +606,7 @@
       "指南（英文）",
       "新增", "改進", "修正", "說明", "部分說明和 Pro 資訊仍為英文。切換語言不會翻譯或更改圖面及已輸入的標籤。",
       [
+         ["網頁版：保護圖面並清楚標示尺寸單位","略過還原時，先前的圖面會保留在此裝置上。可將新圖面匯出為 JSON，或選擇「替換已儲存圖面」並確認後儲存新的圖面。","尺寸輸入欄和格線間距會顯示選定的單位。英尺／英吋模式下，未標示單位的數字會視為英吋。圖面尺寸仍以毫米儲存。"],
          ["圖面編輯支援英呎與英吋","在網頁版編輯器的度量單位中，可切換為英呎、英吋和平方英呎。圖面仍以毫米儲存。Android 0.9.0 版沒有這個切換選項。","無效的尺寸不會改動設備。列印時，網頁版編輯器會把選定的紙張大小傳給瀏覽器。請在列印視窗再確認紙張大小。"],
          ["Android 版 0.9.0 已推出","可在{link}。不必關閉圖面，即可在畫面上方切換顯示語言。除了日文和英文，編輯器另提供 8 種語言的預覽。部分購買與說明內容仍會以日文或英文顯示。","設定比例尺時，4.5 m 與 4,5 m 代表相同的長度。如果無法判斷分隔符號的用途，會保留目前的比例尺。","Google Play 更新"],
          ["支援 10 種介面語言","從網頁版編輯器頂端的語言選單，試用巴西葡萄牙語、韓語、簡體中文與繁體中文，也可選擇日語、英語、法語、義大利語、西班牙語、德語。","除日語與英語外，其他語言皆為預覽。部分說明和 Pro 資訊仍為英文，圖面與標籤不受影響。"],
@@ -633,9 +650,9 @@
   document.querySelectorAll('[data-history-guide]').forEach(el => { el.href = 'en/#how-to'; el.hreflang = 'en'; });
   const language = locale === 'en' ? 'en-GB' : locale;
   const fmt = new Intl.DateTimeFormat(language, {year:'numeric', month:'short', day:'numeric', timeZone:'UTC'});
-  const ids = ['r2026-12-15-measurement-units','r2026-12-15-android-090','r2026-12-15-display-languages','r2026-12-13-pro','r2026-12-13-save','r2026-12-13','r2026-11-24'];
+  const ids = ['r2026-12-15-save-and-unit-labels','r2026-12-15-measurement-units','r2026-12-15-android-090','r2026-12-15-display-languages','r2026-12-13-pro','r2026-12-13-save','r2026-12-13','r2026-11-24'];
   const tags = [
-    [t[7],t[9]],[t[8],t[9]],[t[7],t[8]],[t[7],t[8]],[t[9],t[8]],[t[7],t[10]],[t[8]]
+    [t[9],t[9]],[t[7],t[9]],[t[8],t[9]],[t[7],t[8]],[t[7],t[8]],[t[9],t[8]],[t[7],t[10]],[t[8]]
   ];
   for (const [i,id] of ids.entries()) {
     const card = byId(id), entry = t[12][i];
