@@ -240,10 +240,10 @@ function trackEvent(name, params){
     </span>
   </a>
   <span class="top-sp"></span>
-  <label class="ui-language" translate="no"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg><span>言語 / Language</span><select class="ui-lang-choice" aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" selected lang="en">English</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="es" lang="es">Español</option><option value="de" lang="de">Deutsch</option></select></label>
+  <label class="ui-language" translate="no"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg><span>言語 / Language</span><select class="ui-lang-choice" aria-label="言語 / Language"><option value="ja" lang="ja">日本語</option><option value="en" selected lang="en">English</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="es" lang="es">Español</option><option value="de" lang="de">Deutsch</option><option value="pt-BR" lang="pt-BR">Português</option><option value="ko" lang="ko">한국어</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></select></label>
   <script>
     document.querySelector(".ui-lang-choice").addEventListener("change",function(){
-      if(["ja","en","fr","it","es","de"].includes(this.value))location.assign("../?lang="+this.value);
+      if(["ja","en","fr","it","es","de","pt-BR","ko","zh-Hans","zh-Hant"].includes(this.value))location.assign("../?lang="+this.value);
     });
   </script>
   <a class="btn outline" href="#pricing">Pricing</a>
