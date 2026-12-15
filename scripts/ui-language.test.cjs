@@ -51,7 +51,7 @@ test('editor keys, placeholders and supported markup are available in French, It
   assert.ok(Object.keys(ctx.pairs).length>=591);
   const widths=[...Object.values(ctx.pairs),...Object.values(ctx.extra)].map(row=>row.length);
   // Include both localized measurement-release strings.
-  assert.equal(widths.filter(n=>n===8).length,617);
+  assert.equal(widths.filter(n=>n===8).length,621);
   assert.equal(widths.filter(n=>n===4).length,39);
   for(const [key,translations] of [...Object.entries(ctx.pairs),...Object.entries(ctx.extra)]){
     assert.ok([4,8].includes(translations.length));
