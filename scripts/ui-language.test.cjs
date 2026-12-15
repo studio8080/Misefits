@@ -50,7 +50,8 @@ test('editor keys, placeholders and supported markup are available in French, It
   assert.deepEqual(Object.keys(ctx.pairs).sort(),Object.keys(ctx.en).sort());
   assert.ok(Object.keys(ctx.pairs).length>=591);
   const widths=[...Object.values(ctx.pairs),...Object.values(ctx.extra)].map(row=>row.length);
-  assert.equal(widths.filter(n=>n===8).length,609);
+  // 609 existing locale keys + the latest Web release title and summary.
+  assert.equal(widths.filter(n=>n===8).length,611);
   assert.equal(widths.filter(n=>n===4).length,39);
   for(const [key,translations] of [...Object.entries(ctx.pairs),...Object.entries(ctx.extra)]){
     assert.ok([4,8].includes(translations.length));

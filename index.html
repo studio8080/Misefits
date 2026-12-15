@@ -2795,6 +2795,8 @@ const I18N_OTHER_LABELS = {
   "Not yet available in your region": ["Indisponible dans votre région","Non disponibile nella tua regione","Aún no disponible en tu región","In Ihrer Region noch nicht verfügbar"],
   "MiseFits Pro is not yet available in your region.": ["MiseFits Pro n’est pas encore disponible dans votre région.","MiseFits Pro non è ancora disponibile nella tua regione.","MiseFits Pro aún no está disponible en tu región.","MiseFits Pro ist in Ihrer Region noch nicht verfügbar."],
   "What's new": ["Nouveautés","Novità","Novedades","Neuigkeiten","Novidades","새 소식","更新内容","更新內容"],
+  "More display languages": ["Plus de langues d’affichage","Più lingue nell’interfaccia","Más idiomas de interfaz","Mehr Anzeigesprachen","Mais idiomas de interface","화면 표시 언어 추가","新增界面语言","新增介面語言"],
+  "In the web planner, open Language to preview Brazilian Portuguese, Korean, Simplified Chinese and Traditional Chinese.": ["Dans le planificateur web, utilisez Langue pour découvrir le portugais du Brésil, le coréen et le chinois simplifié ou traditionnel.","Nell’editor web, scegli Lingua per provare il portoghese brasiliano, il coreano e il cinese semplificato o tradizionale.","En el editor web, abre Idioma para probar el portugués de Brasil, el coreano y el chino simplificado o tradicional.","Unter „Sprache“ kannst du im Web-Editor brasilianisches Portugiesisch, Koreanisch und vereinfachtes oder traditionelles Chinesisch testen.","No planejador web, abra Idioma para experimentar português do Brasil, coreano, chinês simplificado ou chinês tradicional.","웹 편집기의 언어 메뉴에서 브라질 포르투갈어, 한국어, 중국어 간체와 번체를 미리 써 볼 수 있습니다.","在网页版规划工具的“语言”菜单中，可试用巴西葡萄牙语、韩语、简体中文和繁体中文。","在網頁版規劃工具的「語言」選單中，可試用巴西葡萄牙語、韓語、簡體中文與繁體中文。"],
   "3 new Pro layouts and 9 fixtures": ["Pro : 3 modèles et 9 éléments en plus","Pro: 3 nuovi modelli e 9 arredi","Pro: 3 planos y 9 elementos nuevos","Pro: 3 neue Pläne und 9 Elemente","3 novos layouts Pro e 9 itens","새 Pro 배치도 3종과 집기 9종","新增 3 款 Pro 布局和 9 种设施","新增 3 款 Pro 配置與 9 種設備"],
   "Pro now has bakery, florist and takeaway layouts, plus 9 new fixtures.": ["Nouveaux plans pour boulangeries, fleuristes et vente à emporter, avec 9 éléments supplémentaires.","Nuove piante per panifici, fioristi e locali da asporto, con 9 arredi in più.","Pro añade planos de panadería, floristería y local de comida para llevar, además de 9 elementos nuevos.","Neu in Pro: Vorlagen für Bäckerei, Blumenladen und Imbiss sowie 9 weitere Elemente.","O Pro agora inclui layouts para padaria, floricultura e loja de comida para viagem, além de 9 novos itens.","Pro에 빵집, 꽃집, 포장 전문점 배치도와 새 집기 9종이 추가되었습니다.","Pro 新增了面包店、花店和外带餐饮店布局，以及 9 种设施。","Pro 新增麵包店、花店與外帶餐飲店配置，以及 9 種設備。"],
   "Notes (Japanese)": ["Détails (japonais)","Dettagli (giapponese)","Detalles (japonés)","Details (Japanisch)","Notas (em japonês)","안내(일본어)","说明（日语）","說明（日文）"],
@@ -6233,12 +6235,12 @@ function bindEvents(){
 (() => {
   // Latest major Web release: replace this single record and ensure the linked history entry exists.
   const release = {
-    version: '2026-12-13-pro-layouts',
-    history: 'releases.html#r2026-12-13-pro',
-    date: '2026-12-13',
-    title: { ja: 'Proに配置例3種・什器9点を追加', en: '3 new Pro layouts and 9 fixtures' },
-    ja: 'Proにパン店・花店・テイクアウト店の配置例と、什器9点を追加しました。',
-    en: 'Pro now has bakery, florist and takeaway layouts, plus 9 new fixtures.'
+    version: '2026-12-15-display-languages',
+    history: 'releases.html#r2026-12-15-display-languages',
+    date: '2026-12-15',
+    title: { ja: '表示言語を10言語に拡充', en: 'More display languages' },
+    ja: 'Web版の「言語」から、ポルトガル語（ブラジル）・韓国語・中国語（簡体字・繁体字）をプレビューできます。',
+    en: 'In the web planner, open Language to preview Brazilian Portuguese, Korean, Simplified Chinese and Traditional Chinese.'
   };
   if (!/^https?:$/.test(location.protocol) || window.MiseFitsNative?.isApp) return;
   const key = 'misefits-web:seen-release:' + release.version;
