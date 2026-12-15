@@ -46,3 +46,11 @@ test('true-scale mm sizing and the calibration warning are preserved',()=>{
   const prevented=launch('a4',800,500,{denom:20,block:'no scale'});
   assert.equal(prevented.created,0);assert.equal(prevented.printCount,0);assert.equal(prevented.hint,'no scale');
 });
+
+test('fixed-scale layouts do not request a print when they cannot fit the selected sheet',()=>{
+  for(const paper of ['a4','letter']){
+    const prevented=launch(paper,2000,1200,{denom:20});
+    assert.equal(prevented.created,0);assert.equal(prevented.printCount,0);
+    assert.match(prevented.hint,/用紙に収まりません/);
+  }
+});

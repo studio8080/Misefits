@@ -2812,6 +2812,8 @@ const I18N_OTHER_LABELS = {
   "Not yet available in your region": ["Indisponible dans votre région","Non disponibile nella tua regione","Aún no disponible en tu región","In Ihrer Region noch nicht verfügbar"],
   "MiseFits Pro is not yet available in your region.": ["MiseFits Pro n’est pas encore disponible dans votre région.","MiseFits Pro non è ancora disponibile nella tua regione.","MiseFits Pro aún no está disponible en tu región.","MiseFits Pro ist in Ihrer Region noch nicht verfügbar."],
   "What's new": ["Nouveautés","Novità","Novedades","Neuigkeiten","Novidades","새 소식","更新内容","更新內容"],
+  "Feet and inches in the planner": ["Pieds et pouces dans le planificateur", "Piedi e pollici nell’editor", "Pies y pulgadas en el editor", "Fuß und Zoll im Planer", "Pés e polegadas no editor", "도면 편집에서 피트와 인치 지원", "图纸编辑支持英尺和英寸", "圖面編輯支援英呎與英吋"],
+  "Switch Measurement units to feet, inches and square feet. Plans still save in millimetres.": ["Choisissez les pieds, pouces et pieds carrés dans Unités de mesure. Les plans restent enregistrés en millimètres.", "In Unità di misura puoi scegliere piedi, pollici e piedi quadrati. Le planimetrie si salvano ancora in millimetri.", "En Unidades de medida puedes elegir pies, pulgadas y pies cuadrados. Los planos se siguen guardando en milímetros.", "Wähle Fuß, Zoll und Quadratfuß unter Maßeinheiten. Die Pläne werden weiter in Millimetern gespeichert.", "Escolha pés, polegadas e pés quadrados em Unidades de medida. As plantas continuam sendo salvas em milímetros.", "측정 단위에서 피트, 인치, 제곱피트로 바꿀 수 있습니다. 도면은 계속 밀리미터로 저장됩니다.", "在度量单位中切换英尺、英寸和平方英尺。图纸仍以毫米保存。", "在度量單位中切換英呎、英吋和平方英呎。圖面仍以毫米儲存。"],
   "Ten display languages": ["Dix langues d’affichage","Dieci lingue per l’interfaccia","Diez idiomas de interfaz","Zehn Anzeigesprachen","Dez idiomas de exibição","표시 언어 10개 지원","支持 10 种界面语言","支援 10 種介面語言"],
   "Editor preview scope": ["Certaines informations d’aide et sur Pro restent en anglais. Le changement de langue ne traduit ni ne modifie vos plans ou libellés.","Parte della guida e delle informazioni su Pro resta in inglese. Cambiare lingua non traduce né modifica piante o etichette.","Parte de la ayuda y la información de Pro sigue en inglés. Cambiar el idioma no traduce ni modifica los planos ni sus rótulos.","Einige Hilfe- und Pro-Informationen bleiben auf Englisch. Die Sprachwahl übersetzt oder ändert keine Pläne oder Beschriftungen.","Parte da ajuda e das informações sobre o Pro continua em inglês. Mudar o idioma não traduz nem altera plantas ou rótulos.","도움말과 Pro 안내 일부는 영어로 표시됩니다. 표시 언어를 바꿔도 도면과 입력한 라벨이 번역되거나 달라지지 않습니다.","部分帮助和 Pro 说明仍为英文。切换语言不会翻译或改动图纸及已输入的标签。","部分說明和 Pro 資訊仍為英文。切換語言不會翻譯或更改圖面及已輸入的標籤。"],
   "Release notes": ["Notes de version","Note di rilascio","Notas de versión","Versionshinweise","Notas de versão","출시 노트","版本说明","版本說明"],
@@ -5788,11 +5790,21 @@ function printLayout(){
     if(reason){ showHint(reason, 5000); return; }
   }
   renderComposite((url,w,h,s)=>{
+    const orient = w>=h ? 'landscape':'portrait';
+    if(denom){
+      const [short,long]={a4:[210,297],a3:[297,420],a5:[148,210],letter:[215.9,279.4]}[paper];
+      const Landscape=orient==='landscape';
+      const dw=w*s.mmPerPixel/denom,dh=h*s.mmPerPixel/denom;
+      if(dw>(Landscape?long:short)-16 || dh>(Landscape?short:long)-16){
+        showHint(t('1:{s} では用紙に収まりません（必要 {w}×{h}mm）。',{s:denom,w:dw.toFixed(0),h:dh.toFixed(0)})
+          +t('用紙を大きくするか、縮尺の分母を大きくしてください。'),6000);
+        return;
+      }
+    }
     let f=document.getElementById('printFrame'); if(f) f.remove();
     f=document.createElement('iframe'); f.id='printFrame';
     f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
     document.body.appendChild(f);
-    const orient = w>=h ? 'landscape':'portrait';
     // 実寸スケールのときは mm 固定でサイズを指定する（自動フィットは従来どおり）
     const imgCss = denom
       ? `img{width:${((w*s.mmPerPixel)/denom).toFixed(2)}mm;height:${((h*s.mmPerPixel)/denom).toFixed(2)}mm;display:block;margin:0 auto}`
@@ -6538,12 +6550,12 @@ function bindEvents(){
 (() => {
   // Latest major Web release: replace this single record and ensure the linked history entry exists.
   const release = {
-    version: '2026-12-15-display-languages',
-    history: 'releases.html#r2026-12-15-display-languages',
+    version: '2026-12-15-measurement-units',
+    history: 'releases.html#r2026-12-15-measurement-units',
     date: '2026-12-15',
-    title: { ja: '表示言語を10言語に拡充', en: 'Ten display languages' },
-    ja: 'Web版の「言語」から、ポルトガル語（ブラジル）・韓国語・中国語（簡体字・繁体字）をプレビューできます。',
-    en: 'In the web planner, open Language to preview Brazilian Portuguese, Korean, Simplified Chinese and Traditional Chinese.'
+    title: { ja: 'フィート・インチで図面を編集', en: 'Feet and inches in the planner' },
+    ja: '「寸法の単位」でフィート・インチと平方フィートに切り替えられます。図面の保存はミリメートルのままです。',
+    en: 'Switch Measurement units to feet, inches and square feet. Plans still save in millimetres.'
   };
   if (!/^https?:$/.test(location.protocol) || window.MiseFitsNative?.isApp) return;
   const key = 'misefits-web:seen-release:' + release.version;
