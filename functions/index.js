@@ -23,6 +23,25 @@ const stripePriceId = defineString('STRIPE_PRICE_ID', { default: '' });
 // 同じ Stripe アカウント・同じ webhook で受けるので、どちらの Price に一致したかで控えメールの言語を決める。
 // 片方でも設定されていれば、どちらにも一致しない決済はキーを出さずに捨てる（MenuFits の決済を拾わないため）。
 const stripePriceIdEn = defineString('STRIPE_PRICE_ID_EN', { default: '' });
+// Optional comma-separated one-time prices on the existing international MiseFits
+// Stripe Product. Keep both legacy IDs available to delayed payments and retries.
+const stripePriceIdsEn = defineString('STRIPE_PRICE_IDS_EN', { default: '' });
+
+function parseAdditionalEnglishPrices(value, domesticPrice) {
+  const text = value.trim();
+  if (!text) return new Set();
+  const ids = text.split(',').map(id => id.trim());
+  // A malformed supplemental configuration can never replace the legacy allowlist.
+  if (ids.length > 24 || ids.some(id => !/^price_[A-Za-z0-9]{1,100}$/.test(id) || id === domesticPrice)) return new Set();
+  return new Set(ids);
+}
+
+function stripeProductId(price) {
+  const product = price?.product;
+  const id = typeof product === 'string' ? product : (product?.deleted ? null : product?.id);
+  return typeof id === 'string' && /^prod_[A-Za-z0-9]{1,100}$/.test(id) ? id : null;
+}
+
 // Managed Payments が越境販売の間接税を処理する国（docs.stripe.com/payments/managed-payments/tax-compliance、
 // 2026-09-25 時点）。これ以外の国（例：UAE）からの英語版の注文は、税務がこちらの責任になるので
 // licenses に outsideMpTax を立ててログに残す。見つけたら返金して案内する運用（AGENTS.md）。
@@ -207,14 +226,14 @@ exports.stripeWebhook = onRequest(
       return;
     }
 
-    // 対象Price IDのみ処理（MenuFits など同じアカウントの別商品への誤発行防止）。
-    // 日本語版（¥1,480・通常決済）と英語版（US$19・Managed Payments）のどちらに一致したかで言語を決める。
+    // Preserve the original price matches. Supplemental IDs must additionally match
+    // the one-time international product anchored by the original English Price.
     const priceJa = stripePriceId.value();
     const priceEn = stripePriceIdEn.value();
+    const extra = parseAdditionalEnglishPrices(stripePriceIdsEn.value(), priceJa);
     let lang = 'ja';
-    // Price ID が未設定（.env が反映されないデプロイなど）なら、ほかの商品の決済にキーを出さないよう止める。
-    // 500 を返すと Stripe が最大3日間再送するので、その間に設定を直してデプロイすれば取りこぼさない。
-    if (!priceJa && !priceEn) {
+    // No configured price: leave the normal Stripe retry path in place.
+    if (!priceJa && !priceEn && extra.size === 0) {
       console.error('STRIPE_PRICE_ID / STRIPE_PRICE_ID_EN are not configured; refusing to issue', session.id);
       res.status(500).send('price ids not configured');
       return;
@@ -225,9 +244,38 @@ exports.stripeWebhook = onRequest(
       if (has(priceEn)) {
         lang = 'en';
       } else if (!has(priceJa)) {
-        console.warn('checkout for an unrelated price ignored', session.id);
-        res.status(200).send('ignored (unrelated price)');
-        return;
+        const added = lineItems.data.find(li => li.price && extra.has(li.price.id));
+        if (!added) {
+          console.warn('checkout for an unrelated price ignored', session.id);
+          res.status(200).send('ignored (unrelated price)');
+          return;
+        }
+        const actualProduct = stripeProductId(added.price);
+        if (!priceEn || !actualProduct || !added.price.type) {
+          console.error('MiseFits: missing international price metadata');
+          res.status(503).send('international product temporarily unavailable');
+          return;
+        }
+        let expectedProduct;
+        try {
+          // Never fetch this extra metadata for a legacy purchase or a refund.
+          expectedProduct = stripeProductId(await stripe.prices.retrieve(priceEn));
+        } catch {
+          console.error('MiseFits: could not verify the international product for an additional price');
+          res.status(503).send('international product temporarily unavailable');
+          return;
+        }
+        if (!expectedProduct) {
+          console.error('MiseFits: missing international product metadata');
+          res.status(503).send('international product temporarily unavailable');
+          return;
+        }
+        if (actualProduct !== expectedProduct || added.price.type !== 'one_time') {
+          console.warn('MiseFits: additional price did not match the international one-time product');
+          res.status(200).send('ignored (unrelated price)');
+          return;
+        }
+        lang = 'en';
       }
     }
 
