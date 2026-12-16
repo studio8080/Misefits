@@ -333,7 +333,7 @@ function trackEvent(name, params){
           <li>One key for up to 5 devices, no account</li>
         </ul>
         <button class="btn pop" id="buyPro" type="button" style="display:none;">Buy MiseFits Pro — US$19</button>
-        <div class="soon" id="proSoon">Checkout for the English version is opening soon. Everything free already works — start planning now.</div>
+        <div class="soon" id="proSoon">If the Buy Pro button isn’t shown, you can still use the free version; see the Terms for purchase details.</div>
       </div>
     </div>
     <div class="note">US$19 is the total price — it includes GST/VAT where applicable, and no tax is added at checkout. Checkout is run by Stripe, and your order is sold through Link, LLC (Stripe's reseller), which is the merchant of record and handles local taxes. Pro is not yet offered in the EU/EEA, the UK, Switzerland or the UAE. See our <a href="terms.html">terms and refund policy</a>.</div>
@@ -398,7 +398,7 @@ function trackEvent(name, params){
   if(!PRO_PURCHASE_URL_EN) return;
   // 売らない地域（EU/EEA・英国・スイス・UAE）では購入ボタンを出さない（アプリの enRegionBlocked と同じ判定）
   try{ var tz = String(Intl.DateTimeFormat().resolvedOptions().timeZone);
-    if(tz.indexOf('Europe/') === 0 || tz === 'Asia/Dubai'){ soon.textContent = 'MiseFits Pro is not yet available in your region. The free version works everywhere.'; return; } }catch(e){}
+    if(tz.indexOf('Europe/') === 0 || tz === 'Asia/Dubai'){ soon.textContent = 'If the Buy Pro button isn’t shown, you can still use the free version; see the Terms for purchase details.'; return; } }catch(e){}
   btn.style.display = ''; soon.style.display = 'none';
   btn.addEventListener('click', function(){
     trackEvent('pro_buy_click', { feature:'landing', location:'en_pricing' });
