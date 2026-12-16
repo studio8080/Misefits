@@ -438,7 +438,7 @@
     <a href="guide.html">使い方</a>
     <a href="pro.html">Proガイド</a>
     <a href="faq.html">FAQ</a>
-    <a href="releases.html">リリースノート</a>
+    <a id="historyFooterLink" href="releases.html">リリースノート</a>
     <a href="privacy.html">プライバシー・免責</a>
     <a href="tokushoho.html">特定商取引法に基づく表記</a>
     <a href="https://menufits.kokokikaku.com/" target="_blank" rel="noopener">姉妹ツール MenuFits（メニュー表）</a>
@@ -660,6 +660,10 @@
   title('historyArchiveLabel', t[4]);
   title('historyOpen', t[5]);
   title('historyGuide', t[6]);
+  const footerHistory=byId('historyFooterLink');
+  footerHistory.textContent=t[0];
+  footerHistory.lang=footerHistory.hreflang=locale;
+  footerHistory.href='releases.html?lang='+encodeURIComponent(locale);
   byId('historyScope').hidden = byId('historyArchiveLabel').hidden = false;
   const planner = './?lang=' + encodeURIComponent(locale);
   document.querySelectorAll('[data-history-open]').forEach(el => { el.href = planner; });
