@@ -213,6 +213,14 @@
 
   <div class="timeline">
 
+  <aside class="rel rel-card" id="service-news" aria-labelledby="service-news-web">
+    <h2 id="service-news-web" data-service-copy="0">2026年12月17日：Webの案内を更新</h2>
+    <p><span data-service-copy="1">フランス語とイタリア語のWeb案内を公開しました。</span> <a href="fr/" hreflang="fr" lang="fr">Français</a> · <a href="it/" hreflang="it" lang="it">Italiano</a></p>
+    <p><span data-service-copy="3">飲食店のレイアウト紹介から、通路幅と席数を確認する手順へ直接進めます。</span> <a href="layout-restaurant.html" hreflang="ja" data-service-copy="8">飲食店のレイアウト（日本語）</a> · <a href="guide.html#check" hreflang="ja" data-service-copy="9">通路幅と席数（日本語）</a></p>
+    <h2 id="service-news-play" data-service-copy="4">2026年12月18日：Google Playの英語掲載を更新</h2>
+    <p><span data-service-copy="5">Google Playの英語版ストアで、短い説明文を更新しました。アプリ本体の更新ではありません。</span> <a href="https://play.google.com/store/apps/details?id=com.kokokikaku.misefits&amp;hl=en&amp;gl=JP" hreflang="en" data-service-copy="10">Google Play（英語）</a></p>
+  </aside>
+
     <div class="rel" id="r2026-12-15-save-and-unit-labels">
       <div class="rel-head"><span class="rel-date">2026年12月15日</span><span class="rel-title">Web版：図面の保存と寸法の表示を改善</span></div>
       <div class="rel-card"><ul>
@@ -649,6 +657,18 @@
     location.assign(url.href);
   });
   if (!t) return;
+  const serviceNotices = {
+    "en": {"0":"17 December 2026: Website guide updates","1":"The website now has French and Italian introduction pages.","3":"From the restaurant layout page, you can jump straight to the guide on checking aisle widths and seat counts.","4":"18 December 2026: English Google Play listing update","5":"We updated the short description on the English Google Play listing. The app itself hasn’t changed.","8":"Restaurant layouts (Japanese)","9":"Aisle widths and seat counts (Japanese)","10":"Google Play (English)"},
+    "fr": {"0":"17 décembre 2026 : mise à jour des guides du site","1":"Les pages de présentation du site sont disponibles en français et en italien.","3":"Depuis la page sur l’aménagement des restaurants, accédez directement au guide pour vérifier la largeur des allées et le nombre de places.","4":"18 décembre 2026 : mise à jour de la fiche Google Play en anglais","5":"La description courte de la fiche en anglais a été mise à jour sur Google Play. L’application elle-même ne change pas.","8":"Aménagement des restaurants (japonais)","9":"Largeur des allées et nombre de places (japonais)","10":"Google Play (anglais)"},
+    "it": {"0":"17 dicembre 2026: aggiornamento delle guide del sito","1":"Le pagine di presentazione del sito sono disponibili in francese e in italiano.","3":"Dalla pagina sulla disposizione dei ristoranti puoi accedere direttamente alla guida per controllare la larghezza dei passaggi e il numero di posti a sedere.","4":"18 dicembre 2026: aggiornamento della scheda Google Play in inglese","5":"Abbiamo aggiornato la descrizione breve della scheda in inglese su Google Play. L’app non è cambiata.","8":"Disposizione dei ristoranti (giapponese)","9":"Larghezza dei passaggi e numero di posti (giapponese)","10":"Google Play (inglese)"},
+    "es": {"0":"17 de diciembre de 2026: actualización de las guías web","1":"El sitio ya cuenta con páginas de presentación en francés e italiano.","3":"Desde la página de distribución de restaurantes puedes ir directamente a la guía para comprobar el ancho de los pasillos y el número de asientos.","4":"18 de diciembre de 2026: actualización de la ficha de Google Play en inglés","5":"Hemos actualizado la descripción breve de la ficha en inglés de Google Play. La aplicación no ha cambiado.","8":"Distribución de restaurantes (japonés)","9":"Ancho de los pasillos y número de asientos (japonés)","10":"Google Play (inglés)"},
+    "de": {"0":"17. Dezember 2026: Aktualisierte Anleitungen auf der Website","1":"Die Website bietet jetzt Einführungsseiten auf Französisch und Italienisch.","3":"Von der Seite zur Restaurantplanung gelangen Sie direkt zur Anleitung für Gangbreiten und Sitzplatzanzahl.","4":"18. Dezember 2026: Englischer Google-Play-Eintrag aktualisiert","5":"Die englische Kurzbeschreibung bei Google Play wurde aktualisiert. Die App selbst bleibt unverändert.","8":"Restaurantplanung (Japanisch)","9":"Gangbreiten und Sitzplätze (Japanisch)","10":"Google Play (Englisch)"},
+    "pt-BR": {"0":"17 de dezembro de 2026: atualização dos guias do site","1":"O site agora tem páginas de apresentação em francês e italiano.","3":"Na página de layout de restaurantes, você pode ir direto ao guia para conferir a largura dos corredores e o número de assentos.","4":"18 de dezembro de 2026: atualização na página em inglês do Google Play","5":"Atualizamos a descrição curta na página em inglês do Google Play. O aplicativo não mudou.","8":"Layout de restaurantes (japonês)","9":"Largura dos corredores e número de assentos (japonês)","10":"Google Play (inglês)"},
+    "ko": {"0":"2026년 12월 17일: 웹사이트 안내 업데이트","1":"프랑스어와 이탈리아어로 된 웹사이트 소개 페이지를 공개했습니다.","3":"음식점 배치 소개 페이지에서 통로 폭과 좌석 수를 확인하는 안내로 바로 이동할 수 있습니다.","4":"2026년 12월 18일: Google Play 영어 스토어 페이지 업데이트","5":"Google Play 영어 스토어 페이지의 짧은 설명을 업데이트했습니다. 앱 자체는 변경되지 않았습니다.","8":"음식점 배치(일본어)","9":"통로 폭과 좌석 수(일본어)","10":"Google Play(영어)"},
+    "zh-Hans": {"0":"2026年12月17日：网站指南更新","1":"网站已上线法语和意大利语介绍页面。","3":"现在可以从餐厅布局页面直接查看如何核对过道宽度和座位数量。","4":"2026年12月18日：Google Play 英语商店页面更新","5":"我们更新了 Google Play 英语商店页面的简短说明。应用本身未更新。","8":"餐厅布局（日语）","9":"过道宽度和座位数量（日语）","10":"Google Play（英语）"},
+    "zh-Hant": {"0":"2026年12月17日：網站指南更新","1":"網站已上線法文和義大利文介紹頁面。","3":"現在可以從餐廳配置頁面直接查看如何確認走道寬度與座位數。","4":"2026年12月18日：Google Play 英文商店頁面更新","5":"我們更新了 Google Play 英文商店頁面的簡短說明。應用程式本身沒有更新。","8":"餐廳配置（日文）","9":"走道寬度與座位數（日文）","10":"Google Play（英文）"}
+  };
+  document.querySelectorAll("#service-news [data-service-copy]").forEach(node => { node.textContent = serviceNotices[locale][node.dataset.serviceCopy]; });
   const byId = id => document.getElementById(id);
   const title = (id, text) => { byId(id).textContent = text; };
   document.title = t[0] + ' | MiseFits';
