@@ -62,12 +62,13 @@ test('editor keys, placeholders and supported markup are available in French, It
     }
   }
 });
-test('all preview locales keep the international regional checks, never create public alternate pages',()=>{
+test('editor preview locales keep international regional checks, with separate French and Italian introductions',()=>{
   for(const lang of ['fr','it','es','de','pt-BR','ko','zh-Hans','zh-Hant']){
     assert.equal(start({query:'?lang='+lang}).lang,lang);
     assert.equal(start({query:'?lang='+lang}).mode,'en');
     assert.equal(start({saved:lang,query:'?lang=ja',app:true}).lang,lang);
-    assert.doesNotMatch(html,new RegExp('hreflang="'+lang+'"'));
+    if (['fr','it'].includes(lang)) assert.ok(html.includes('hreflang="'+lang+'" href="https://misefits.kokokikaku.com/'+lang+'/"'));
+    else assert.doesNotMatch(html,new RegExp('hreflang="'+lang+'"'));
     assert.match(html,new RegExp('<option value="'+lang+'" lang="'+lang+'">'));
   }
   assert.match(html,/editorRobots.content=MF_UI_LANG==='ja'\?originalIndexing:'noindex,follow'/);
