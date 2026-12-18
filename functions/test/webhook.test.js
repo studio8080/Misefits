@@ -25,6 +25,14 @@ const mails = [];
 let mailFails = false;
 let lineItems = {};
 let listCalls = 0;
+let priceReads = 0;
+let priceThrows = false;
+let legacyEnglishProduct = 'prod_menuIntl';
+const regionalParam = 'STRIPE_PRICE_IDS_MENUFITS_EN';
+const regionalPrice = 'price_MenuRegionalOne';
+const regionalPrice2 = 'price_MenuRegionalTwo';
+const makeRegionalLine = (price = regionalPrice, product = 'prod_menuIntl', type = 'one_time') =>
+  ({ price: { id: price, product, type } });
 const fakes = {
   'firebase-functions/v2/https': { onRequest: (_o, fn) => fn },
   'firebase-functions/params': {
@@ -35,7 +43,16 @@ const fakes = {
   'firebase-admin/firestore': { getFirestore: () => fakeDb, FieldValue: { serverTimestamp: () => 'TS', arrayUnion: (x) => [x] } },
   stripe: function Stripe() { return {
     webhooks: { constructEvent: (body) => JSON.parse(body) },
-    checkout: { sessions: { listLineItems: async (id) => { listCalls++; return { data: (lineItems[id] || []).map((p) => ({ price: { id: p } })) }; } } },
+    checkout: { sessions: { listLineItems: async (id) => {
+      listCalls++;
+      return { data: (lineItems[id] || []).map((p) => typeof p === 'string' ? { price: { id: p } } : p) };
+    } } },
+    prices: { retrieve: async (id) => {
+      priceReads++;
+      assert.equal(id, PRICES.STRIPE_PRICE_ID_MENUFITS_EN);
+      if (priceThrows) throw new Error('temporary Stripe failure');
+      return { product: legacyEnglishProduct };
+    } },
   }; },
   nodemailer: { createTransport: () => ({ sendMail: async (m) => { if (mailFails && m.to !== 'studio@kokokikaku.com') throw new Error('smtp down'); mails.push(m); } }) },
 };
@@ -52,7 +69,7 @@ async function post(fn, event) {
 }
 const paid = (id, extra = {}) => ({ type: 'checkout.session.completed', data: { object: { id, mode: 'payment', payment_status: 'paid', payment_intent: 'pi_' + id, customer_details: { email: id + '@example.com', address: { country: 'JP' } }, ...extra } } });
 const count = (prefix) => Object.keys(store).filter((k) => k.startsWith(prefix)).length;
-const reset = () => { for (const k of Object.keys(store)) delete store[k]; mails.length = 0; mailFails = false; params = { ...PRICES }; listCalls = 0; };
+const reset = () => { for (const k of Object.keys(store)) delete store[k]; mails.length = 0; mailFails = false; params = { ...PRICES }; listCalls = 0; priceReads = 0; priceThrows = false; legacyEnglishProduct = 'prod_menuIntl'; lineItems = {}; };
 
 (async () => {
   let passed = 0;
@@ -147,6 +164,155 @@ const reset = () => { for (const k of Object.keys(store)) delete store[k]; mails
     assert.equal(await call('menufitsIssueLicense', { session_id: 'a/b' }), 400);
     assert.equal(await call('menufitsVerifyLicense', { key: 'x/y' }), 400);
     assert.equal(await call('menufitsVerifyLicense', { key: 'MNPRO-ABCD-EFGH-JKMN', device: '../x' }), 400);
+  });
+
+
+  const menuFn = 'menufitsStripeWebhook';
+  const lic = 'menufitsLicenses/';
+  const ses = 'menufitsSessions/';
+  const domestic = PRICES.STRIPE_PRICE_ID_MENUFITS;
+  const english = PRICES.STRIPE_PRICE_ID_MENUFITS_EN;
+  const buyer = { customer_details: { address: { country: 'AU' }, email: 'fixture@example.com' } };
+  const send = (id, props = {}) => post(menuFn, paid(id, { ...buyer, ...props }));
+  const refund = (id, fully) => post(menuFn, {
+    type: 'charge.refunded',
+    data: { object: { refunded: fully, payment_intent: 'pi_' + id } },
+  });
+  const issue = async id => {
+    let code; let value;
+    await fns.menufitsIssueLicense({ query: { session_id: id } }, {
+      set() {}, status(n) { code = n; return this; }, json(b) { value = b; },
+    });
+    return { code, value };
+  };
+
+  await t('regional: an extra ID is opt-in and unrelated items stay ignored by default', async () => {
+    lineItems.cs_disabled = [makeRegionalLine()];
+    const response = await send('cs_disabled');
+    assert.equal(response.status, 200);
+    assert.equal(response.body, 'ignored (unrelated price)');
+    assert.equal(priceReads, 0);
+    assert.equal(count(lic), 0);
+    assert.equal(mails.length, 0);
+  });
+
+  await t('regional: legacy Japan and international orders keep their language without a Price lookup', async () => {
+    params[regionalParam] = regionalPrice;
+    priceThrows = true;
+    lineItems.cs_oldjp = [domestic];
+    lineItems.cs_olden = [english];
+    assert.equal((await send('cs_oldjp')).status, 200);
+    assert.equal((await send('cs_olden')).status, 200);
+    assert.equal(store[lic + store[ses + 'cs_oldjp'].licenseKey].lang, 'ja');
+    assert.equal(store[lic + store[ses + 'cs_olden'].licenseKey].lang, 'en');
+    assert.equal(priceReads, 0);
+  });
+
+  await t('regional: accept multiple same-product one-time IDs, expanded or unexpanded, and English email', async () => {
+    params[regionalParam] = ' ' + regionalPrice + ', ' + regionalPrice2 + ',' + regionalPrice + ' ';
+    lineItems.cs_reg1 = [makeRegionalLine()];
+    lineItems.cs_reg2 = [makeRegionalLine(regionalPrice2, { id: 'prod_menuIntl' })];
+    assert.equal((await send('cs_reg1')).status, 200);
+    assert.equal((await send('cs_reg2')).status, 200);
+    assert.equal(priceReads, 2);
+    assert.equal(count(lic), 2);
+    assert.ok(mails.every(m => m.subject === 'Your MenuFits Pro license key'));
+    assert.equal(store[lic + store[ses + 'cs_reg2'].licenseKey].lang, 'en');
+  });
+
+  await t('regional: other products are rejected even if an administrator adds their ID', async () => {
+    params[regionalParam] = regionalPrice;
+    lineItems.cs_badproduct = [makeRegionalLine(regionalPrice, 'prod_miseIntl')];
+    const response = await send('cs_badproduct');
+    assert.equal(response.body, 'ignored (unrelated price)');
+    assert.equal(count(lic), 0);
+    assert.equal(mails.length, 0);
+  });
+
+  await t('regional: additional recurring prices or unlisted items do not issue a license', async () => {
+    params[regionalParam] = regionalPrice;
+    lineItems.cs_recur = [makeRegionalLine(regionalPrice, 'prod_menuIntl', 'recurring')];
+    lineItems.cs_otherreg = [makeRegionalLine(regionalPrice2)];
+    assert.equal((await send('cs_recur')).body, 'ignored (unrelated price)');
+    assert.equal((await send('cs_otherreg')).body, 'ignored (unrelated price)');
+    assert.equal(count(lic), 0);
+  });
+
+  await t('regional: invalid lists and a domestic overlap never disable the legacy paths', async () => {
+    for (const [i, input] of [regionalPrice + ',bad', regionalPrice + ',,' + regionalPrice2, regionalPrice + ',' + domestic].entries()) {
+      params[regionalParam] = input;
+      lineItems['cs_badc' + i] = [makeRegionalLine()];
+      lineItems['cs_stilljp' + i] = [domestic];
+      assert.equal((await send('cs_badc' + i)).body, 'ignored (unrelated price)');
+      assert.equal((await send('cs_stilljp' + i)).body, 'ok');
+    }
+    assert.equal(priceReads, 0);
+    assert.equal(count(lic), 3);
+  });
+
+  await t('regional: a temporary Stripe Price lookup error is retriable and keeps each order exact-once', async () => {
+    params[regionalParam] = regionalPrice;
+    priceThrows = true;
+    lineItems.cs_temp = [makeRegionalLine()];
+    assert.equal((await send('cs_temp')).status, 503);
+    assert.equal(count(ses), 0);
+    assert.equal(count(lic), 0);
+    assert.equal(mails.length, 0);
+    priceThrows = false;
+    await Promise.all([send('cs_temp'), send('cs_temp')]);
+    assert.equal((await send('cs_temp')).body, 'already processed');
+    assert.equal(count(ses), 1);
+    assert.equal(count(lic), 1);
+    assert.equal(mails.length, 1);
+  });
+
+  await t('regional: unpaid checkout makes no request; paid async event completes the same order', async () => {
+    params[regionalParam] = regionalPrice;
+    lineItems.cs_delayed = [makeRegionalLine()];
+    assert.equal((await send('cs_delayed', { payment_status: 'unpaid' })).body, 'ignored (not paid)');
+    assert.equal(listCalls, 0);
+    assert.equal(priceReads, 0);
+    const event = paid('cs_delayed', buyer);
+    event.type='checkout.session.async_payment_succeeded';
+    assert.equal((await post(menuFn, event)).body, 'ok');
+    assert.equal(count(lic), 1);
+  });
+
+  await t('regional: missing Price metadata requests retry instead of losing a paid order', async () => {
+    params[regionalParam] = regionalPrice;
+    lineItems.cs_incomplete = [{price:{id:regionalPrice}}];
+    assert.equal((await send('cs_incomplete')).status,503);
+    assert.equal(count(ses),0);
+    assert.equal(count(lic),0);
+  });
+  await t('regional: an unfinished processing claim reuses the same license key', async () => {
+    params[regionalParam] = regionalPrice;
+    const id='cs_test_RegionalReissue1234';
+    const key='MNPRO-RESU-MEDK-EYAA';
+    lineItems[id] = [makeRegionalLine()];
+    store[ses + id] = { licenseKey:key, claimedAt:Date.now() - 5 * 60 * 1000 };
+    assert.equal((await send(id)).body, 'ok');
+    assert.equal(store[ses + id].licenseKey,key);
+    assert.equal(count(lic),1);
+    assert.equal(mails.length,1);
+    assert.match(mails[0].text,/RESU-MEDK-EYAA/);
+  });
+
+  await t('regional: past Checkout key pickup and refunds do not depend on the new price list', async () => {
+    params[regionalParam] = regionalPrice;
+    const id='cs_test_RegionalFixture01234';
+    lineItems[id] = [makeRegionalLine()];
+    assert.equal((await send(id)).body, 'ok');
+    const existing=store[ses + id].licenseKey;
+    params[regionalParam] = '';
+    priceThrows = true;
+    priceReads = 0;
+    assert.deepEqual(await issue(id),{code:200,value:{found:true,key:existing}});
+    assert.equal((await refund(id,false)).status,200);
+    assert.notEqual(store[lic+existing].revoked,true);
+    assert.equal((await refund(id,true)).body,'ok (refund recorded)');
+    assert.equal(store[lic+existing].revoked,true);
+    assert.equal(priceReads,0);
   });
 
   console.log(`\n${passed} tests passed`);

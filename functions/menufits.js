@@ -31,6 +31,22 @@ const menufitsPriceId = defineString('STRIPE_PRICE_ID_MENUFITS', { default: '' }
 // どちらの Price に一致したかで控えメールの言語を決める。片方でも設定されていれば、
 // どちらにも一致しない決済はキーを出さずに捨てる（MiseFits の決済を拾わないため）。
 const menufitsPriceIdEn = defineString('STRIPE_PRICE_ID_MENUFITS_EN', { default: '' });
+// Optional comma-separated one-time prices on the same international MenuFits product.
+// Keep both legacy values even after links rotate: delayed payments and retries still use them.
+const menufitsExtraPriceIdsEn = defineString('STRIPE_PRICE_IDS_MENUFITS_EN', { default: '' });
+
+function parseAdditionalEnglishPrices(value, domesticPrice) {
+  const text = value.trim();
+  if (!text) return [];
+  const ids = text.split(',').map(id => id.trim());
+  if (ids.length > 24 || ids.some(id => !/^price_[A-Za-z0-9]{1,100}$/.test(id) || id === domesticPrice)) return null;
+  return [...new Set(ids)];
+}
+
+function stripeProductId(price) {
+  const product = price?.product;
+  return typeof product === 'string' ? product : product?.id;
+}
 // **以下2つの国リストは index.js（MiseFits）と同じ内容にそろえること。**
 // Managed Payments が越境販売の間接税を処理する国（docs.stripe.com/payments/managed-payments/tax-compliance、
 // 2026-09-25 時点）。これ以外（例：UAE）からの英語版の注文は税務がこちらの責任になるので印を付けて返金する。
@@ -224,9 +240,8 @@ exports.menufitsStripeWebhook = onRequest(
       return;
     }
 
-    // 同じStripeアカウントで MiseFits も売っているので、Price ID の一致は
-    // 「念のため」ではなく**必須の切り分け**。どちらも未設定なら素通しになる点に注意。
-    // 日本語版（¥1,480・通常決済）と英語版（US$19・Managed Payments）のどちらに一致したかで言語を決める。
+    // Only named MenuFits prices grant a license. The legacy IDs determine the same ja/en emails
+    // as before. Optional international prices must also belong to the existing English product.
     const priceJa = menufitsPriceId.value();
     const priceEn = menufitsPriceIdEn.value();
     let lang = 'ja';
@@ -242,8 +257,36 @@ exports.menufitsStripeWebhook = onRequest(
       if (has(priceEn)) {
         lang = 'en';
       } else if (!has(priceJa)) {
-        res.status(200).send('ignored (unrelated price)');
-        return;
+        const extra = parseAdditionalEnglishPrices(menufitsExtraPriceIdsEn.value(), priceJa);
+        if (extra === null || (!priceEn && extra.length > 0)) {
+          console.warn('menufits: invalid additional international price configuration; legacy prices only');
+        }
+        const added = priceEn && extra && lineItems.data.find(li => li.price && extra.includes(li.price.id));
+        if (!added) {
+          res.status(200).send('ignored (unrelated price)');
+          return;
+        }
+        // The extra list alone is not sufficient: avoid crossing into another product if an ID
+        // was misconfigured. This additional read is not used for legacy sessions or refunds.
+        let expectedProduct;
+        try {
+          expectedProduct = stripeProductId(await stripe.prices.retrieve(priceEn));
+        } catch {
+          console.error('menufits: could not verify the international product for an additional price');
+          res.status(503).send('international product temporarily unavailable');
+          return;
+        }
+        const actualProduct = stripeProductId(added.price);
+        if (!expectedProduct || !actualProduct || !added.price.type) {
+          res.status(503).send('international product temporarily unavailable');
+          return;
+        }
+        if (actualProduct !== expectedProduct || added.price.type !== 'one_time') {
+          console.warn('menufits: additional price did not match the international one-time product');
+          res.status(200).send('ignored (unrelated price)');
+          return;
+        }
+        lang = 'en';
       }
     }
 
