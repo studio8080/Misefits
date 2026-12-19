@@ -2258,7 +2258,7 @@ const I18N_PREVIEW = {
   "PDF/画像を読み込む": ["Importer un PDF ou une image","Carica PDF o immagine","Cargar PDF o imagen","PDF oder Bild laden","Abrir PDF ou imagem","PDF 또는 이미지 불러오기","加载 PDF 或图片","載入 PDF 或圖片"],
   "白紙から": ["Feuille vierge","Da zero","Desde cero","Ohne Vorlage","Começar do zero","처음부터 만들기","从零开始","從頭開始"],
   "サイズ指定で作成": ["Saisir les dimensions","Inserisci dimensioni","Indicar medidas de la sala","Raummaße eingeben","Inserir medidas do ambiente","공간 크기 입력","输入房间尺寸","輸入房間尺寸"],
-  "📘 はじめての方へ：使い方ガイド": ["📘 Pour commencer : guide rapide","📘 Per iniziare: guida rapida","📘 ¿Primera vez? Consulta la guía rápida","📘 Neu hier? Zur Kurzanleitung","📘 Primeira vez? Veja o guia rápido","📘 처음이신가요? 빠른 시작 가이드","📘 第一次使用？查看快速入门指南","📘 第一次使用？查看快速入門指南"],
+  "📘 はじめての方へ：使い方ガイド": ["📘 Guide détaillé (en anglais)","📘 Guida dettagliata (in inglese)","📘 ¿Primera vez? Consulta la guía rápida","📘 Neu hier? Zur Kurzanleitung","📘 Primeira vez? Veja o guia rápido","📘 처음이신가요? 빠른 시작 가이드","📘 第一次使用？查看快速入门指南","📘 第一次使用？查看快速入門指南"],
   "対応業種": ["Activités prises en charge","Settori supportati","Tipos de espacios","Einsatzbereiche","Tipos de espaço","공간 유형","适用场景","適用情境"],
   "飲食": ["Restauration","Ristorazione","Restaurante","Restaurant","Restaurante","음식점","餐厅","餐廳"],
   "美容": ["Salon","Salone","Salón","Salon","Salão de beleza","미용실","美容院","美容院"],
@@ -2899,6 +2899,22 @@ function captureUiLabels(root){
     for(const name of ['title','aria-label','placeholder']){
       const key=el.getAttribute(name);
       if(key && has(key)) labels.push(()=>el.setAttribute(name,t(key)));
+    }
+    if(el.matches('a.intro-guide[data-href-en]')){
+      const quick=document.createElement('a');
+      quick.className='intro-guide-local';
+      quick.hidden=true;
+      el.after(quick);
+      labels.push(()=>{
+        const locale=MF_UI_LANG;
+        const copy=locale==='fr'
+          ? ['Les trois premières étapes en français','fr/']
+          : locale==='it' ? ['I primi tre passaggi in italiano','it/'] : null;
+        quick.hidden=!copy;
+        quick.textContent=copy?.[0] || '';
+        if(copy){ quick.setAttribute('href',copy[1]); quick.lang=locale; }
+        else { quick.removeAttribute('href'); quick.removeAttribute('lang'); }
+      });
     }
     if(el.hasAttribute('data-href-en')){
       const ja=el.getAttribute('href');
