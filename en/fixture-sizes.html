@@ -611,6 +611,8 @@
         tr.style.display = hit ? '' : 'none'; if(hit) shown++;
       });
       sec.style.display = shown ? '' : 'none'; if(shown) any = true;
+      var jump = document.querySelector('a[href="#' + sec.id + '"]');
+      if(jump) jump.style.display = shown ? '' : 'none';
     });
     noRes.style.display = any ? 'none' : 'block';
   });
