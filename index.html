@@ -842,7 +842,7 @@ document.documentElement.lang=MF_UI_LANG;
 .sheet-item button{font:inherit;text-align:left;color:inherit;background:none;cursor:pointer;border:0;min-height:34px;padding:3px 6px}
 .sheet-item .x{min-width:32px;text-align:center}
 .sheet-item.active{box-shadow:inset 3px 0 var(--accent)}
-:is(#introToggle,.sheet-item button,.part):focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
+:is(#introToggle,#choosePdf,#chooseImg,.sheet-item button,.part):focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
 #drawingBar #gridView{display:grid;place-items:center;width:36px;padding:0;flex-shrink:0;color:var(--sub)}
 #drawingBar #gridView[aria-pressed=true]{color:var(--accent2);background:var(--accent-soft);border-color:#cfe4ff}
 .plan-open .page-foot{flex-wrap:nowrap;padding-block:6px}
@@ -1087,8 +1087,8 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
       <h3>図面シート</h3>
       <div class="sheet-list" id="sheetList"></div>
       <div class="row">
-        <label class="btn sm outline" style="cursor:pointer;">＋PDF<input type="file" id="addPdf" accept="application/pdf"></label>
-        <label class="btn sm outline" style="cursor:pointer;">＋画像<input type="file" id="addImg" accept="image/*"></label>
+        <button type="button" class="btn sm outline" id="choosePdf" onclick="document.getElementById('addPdf').click()">＋PDF</button><input type="file" id="addPdf" accept="application/pdf">
+        <button type="button" class="btn sm outline" id="chooseImg" onclick="document.getElementById('addImg').click()">＋画像</button><input type="file" id="addImg" accept="image/*">
         <button class="btn sm pop" onclick="createBlankSheet()">白紙作成</button>
       </div>
     </div>
