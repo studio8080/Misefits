@@ -996,7 +996,7 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
 <body>
 <header class="page-top">
   <h1 class="sr-only">MiseFits かんたん店舗レイアウトシミュレーター</h1>
-  <button class="menu-btn" id="menuBtn" onclick="toggleDrawer()" aria-label="メニュー">☰</button>
+  <button class="menu-btn" id="menuBtn" onclick="toggleDrawer()" aria-expanded="false" aria-label="メニュー">☰</button>
   <button class="brand" type="button" onclick="goHome()" title="ホームに戻る（作業中のシートは保持されます）" aria-label="ホームに戻る">
     <img class="brand-icon" src="assets/misefits-icon.png" alt="" width="50" height="50">
     <div class="brand-lockup">
@@ -5251,8 +5251,8 @@ function setupPinch(){
 }
 
 function toggleDrawer(){ document.querySelector('.sidebar').classList.contains('open')?closeDrawer():openDrawer(); }
-function openDrawer(){ document.querySelector('.sidebar').classList.add('open'); document.getElementById('backdrop').classList.add('show'); }
-function closeDrawer(){ document.querySelector('.sidebar').classList.remove('open'); document.getElementById('backdrop').classList.remove('show'); }
+function openDrawer(){ document.querySelector('.sidebar').classList.add('open'); document.getElementById('backdrop').classList.add('show'); document.getElementById('menuBtn').setAttribute('aria-expanded','true'); }
+function closeDrawer(){ document.querySelector('.sidebar').classList.remove('open'); document.getElementById('backdrop').classList.remove('show'); document.getElementById('menuBtn').setAttribute('aria-expanded','false'); }
 function isMobile(){ return window.matchMedia('(max-width:860px)').matches; }
 
 /* ================= キャンバスイベント ================= */
@@ -6195,6 +6195,9 @@ function bindEvents(){
     // トレース中は Enter で確定できると手数が減る
     if(e.key==='Enter'&&traceMode&&tracePts.length>=3){ finishTrace(); return; }
     if(e.isComposing || document.querySelector('dialog[open],.modal-backdrop.show')) return;
+    if(e.key==='Escape' && isMobile() && document.querySelector('.sidebar').classList.contains('open')){
+      e.preventDefault(); closeDrawer(); document.getElementById('menuBtn').focus({preventScroll:true}); return;
+    }
     if(e.key==='Escape' && document.body.classList.contains('drawing-focus')){
       setDrawingFocus(false); focusDrawing.focus(); return;
     }
