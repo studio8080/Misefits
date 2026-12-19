@@ -210,7 +210,7 @@
       <a href="#cat-16">Live &amp; events<span>7</span></a>
       <a href="#cat-17">Basic shapes<span>3</span></a>
   </div>
-  <div class="sz-nores" id="szNoRes">No matching items. Try another word.</div>
+  <div role="status" aria-atomic="true"><div class="sz-nores" id="szNoRes"></div></div>
 
   <section class="blk cat" id="cat-1">
     <h2>Building elements<span class="cat-count">10 items</span></h2>
@@ -615,6 +615,8 @@
       if(jump) jump.style.display = shown ? '' : 'none';
     });
     noRes.style.display = any ? 'none' : 'block';
+    var resultNotice = any ? '' : 'No matching items. Try another word.';
+    if (noRes.textContent !== resultNotice) noRes.textContent = resultNotice;
   });
 })();
 </script>
