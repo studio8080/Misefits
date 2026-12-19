@@ -759,6 +759,8 @@
         if(show) shown++;
       });
       r.sec.style.display = shown ? '' : 'none';
+      var jump = document.querySelector('a[href="#' + r.sec.id + '"]');
+      if(jump) jump.style.display = shown ? '' : 'none';
       hits += q ? shown : 0;
     });
     noRes.style.display = (q && !hits) ? 'block' : 'none';
