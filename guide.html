@@ -201,6 +201,9 @@
     .next-step{padding:19px 16px;border-radius:14px;}
     .next-step h2{font-size:16px;}
   }
+  .guide-skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .guide-skip:focus{position:fixed;top:12px;left:12px;z-index:1500;width:auto;height:auto;clip-path:none;padding:9px 13px;border-radius:7px;background:#fff;color:#14283c;outline:3px solid #175182;text-decoration:underline;}
+  @media print{.guide-skip{display:none;}}
 </style>
 <script>
 /* アクセス解析（GA4）。測定IDが未設定のあいだは、外部への通信は一切発生しません。
@@ -241,6 +244,7 @@
 <link rel="stylesheet" href="assets/brand/koko-footer.css">
 </head>
 <body>
+<a class="guide-skip" href="#guide-content">ガイド本文へ移動</a>
 <header class="page-top">
   <a class="brand" href="./" aria-label="MiseFits トップへ">
     <img class="brand-icon" src="assets/misefits-icon.png" alt="" width="46" height="46">
@@ -258,7 +262,7 @@
 
   <div class="hero">
     <div class="kicker">使い方ガイド</div>
-    <h1>図面を読み込んで、縮尺を合わせて、置いてみる。</h1>
+    <h1 id="guide-content" tabindex="-1">図面を読み込んで、縮尺を合わせて、置いてみる。</h1>
     <p class="lead">MiseFitsは、<strong>お店や施設のレイアウトを実寸(mm)でざっくり検討する</strong>ためのブラウザツールです。ExcelやWordで図形を並べるより直感的に、CADより軽く使えます。インストールも登録も不要で、<strong>読み込んだ図面はブラウザの中だけで処理されます</strong>。このページでは、最初の1枚を作るまでの流れと、通路幅の確認や出力までをまとめています。</p>
   </div>
 
