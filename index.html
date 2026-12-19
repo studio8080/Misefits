@@ -3668,7 +3668,12 @@ function pickDrawingFile(){
 function filterLibrary(){
   const input=document.getElementById('librarySearch');
   const empty=document.getElementById('libraryEmpty');
-  const normalize=v=>v.normalize('NFKC').toLowerCase().replace(/[×✕]/g,'x');
+  const normalize=v=>{
+    const normalized=v.normalize('NFKC').toLowerCase().replace(/[×✕]/g,'x');
+    return MF_UI_LANG==='fr'
+      ? normalized.normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').replace(/\u2019/g,"'").normalize('NFC')
+      : normalized;
+  };
   const words=normalize(input?.value||'').trim().split(/\s+/).filter(Boolean);
   const q=words.length>0;
   let shown=0;
