@@ -3676,12 +3676,19 @@ function filterLibrary(){
   };
   const words=normalize(input?.value||'').trim().split(/\s+/).filter(Boolean);
   const q=words.length>0;
+  const looseMarks=MF_UI_LANG==='es' ? /[\u0301\u0308]/g
+    : MF_UI_LANG==='pt-BR' ? /[\u0300\u0301\u0302\u0303\u0308\u0327]/g : null;
+  const foldKeyboard=looseMarks ? s=>s.normalize('NFD').replace(/(\p{Script=Latin})(\p{M}+)/gu,
+    (_,letter,marks)=>letter+marks.replace(looseMarks,'')).normalize('NFC') : null;
+  const keyboardWords=foldKeyboard ? words.map(word=>foldKeyboard(word)===word ? word : '') : [];
   let shown=0;
   document.querySelectorAll('#library .cat').forEach(cat=>{
     let catShown=0;
     cat.querySelectorAll('.part').forEach(part=>{
       const terms=normalize(part.dataset.search);
-      const hit=words.every(word=>terms.includes(word));
+      let keyboardTerms;
+      const hit=words.every((word,i)=>terms.includes(word) || (!!keyboardWords[i]
+        && (keyboardTerms??=foldKeyboard(terms)).includes(keyboardWords[i])));
       part.style.display=hit?'':'none';
       if(hit){ catShown++; shown++; }
     });
