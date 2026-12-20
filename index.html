@@ -6272,8 +6272,8 @@ function bindEvents(){
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){ e.preventDefault(); redo(); return; }
     if(!e.ctrlKey&&!e.metaKey&&(e.key==='m'||e.key==='M')){ toggleMeasure(); e.preventDefault(); return; }
     if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key==='r'||e.key==='R')){ if(canvas.getActiveObject()){ rotateBy(e.shiftKey?-15:15); e.preventDefault(); } }
-    if(e.key==='['){ if(canvas.getActiveObject()){ rotateBy(-15); e.preventDefault(); } }
-    if(e.key===']'){ if(canvas.getActiveObject()){ rotateBy(15); e.preventDefault(); } }
+    if(e.key==='['&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ if(canvas.getActiveObject()){ rotateBy(-15); e.preventDefault(); } }
+    if(e.key===']'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ if(canvas.getActiveObject()){ rotateBy(15); e.preventDefault(); } }
     // 矢印キーで選択中のパーツを 10mm（Shift で 100mm）動かす
     const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     if(arrows[e.key] && !e.ctrlKey && !e.metaKey && !e.altKey){
