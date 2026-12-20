@@ -5460,7 +5460,19 @@ function sanitizeVerts(v){
   return out.length>=3 ? out.slice(0,500) : undefined;   // 頂点数にも上限を設ける
 }
 let projectImportEpoch=0, projectEditRevision=0;
-async function loadProjectData(data){
+const projectFileReplaceCopy = {
+  "ja": "編集中の図面を読み込むJSONで置き換えますか？ 元に戻す操作では、今の図面に戻れません。残すには、キャンセルして先にJSONで保存してください。",
+  "en": "Replace the current plan with this JSON file? Undo cannot bring the current plan back. To keep a copy, cancel and save it as JSON first.",
+  "fr": "Remplacer le plan en cours par ce fichier JSON ? La commande Annuler ne pourra pas rétablir le plan actuel. Pour en garder une copie, annulez puis enregistrez-le d’abord au format JSON.",
+  "it": "Sostituire il progetto attuale con questo file JSON? Il comando Annulla non può ripristinarlo. Per conservarne una copia, annulla e salvalo prima in formato JSON.",
+  "es": "¿Reemplazar el plano actual con este archivo JSON? Deshacer no recuperará el plano actual. Para conservar una copia, cancela y guárdalo primero como JSON.",
+  "de": "Den aktuellen Plan durch diese JSON-Datei ersetzen? Mit Rückgängig lässt er sich nicht wiederherstellen. Wenn du eine Kopie behalten möchtest, brich ab und speichere ihn zuerst als JSON-Datei.",
+  "pt-BR": "Substituir a planta atual por este arquivo JSON? A opção Desfazer não recupera a planta atual. Para guardar uma cópia, cancele e salve a planta como JSON primeiro.",
+  "ko": "이 JSON 파일로 현재 도면을 바꿀까요? 실행 취소로는 현재 도면을 되돌릴 수 없습니다. 사본을 남기려면 취소하고 먼저 JSON으로 저장하세요.",
+  "zh-Hans": "要用此 JSON 文件替换当前平面图吗？撤销无法恢复当前平面图。若要保留副本，请取消并先另存为 JSON。",
+  "zh-Hant": "要用這個 JSON 檔案取代目前的平面圖嗎？復原無法找回目前的平面圖。若要保留副本，請取消並先另存為 JSON。"
+};
+async function loadProjectData(data,{confirmManualReplace=false}={}){
   const importEpoch=++projectImportEpoch, editRevision=projectEditRevision;
   if(!data || !Array.isArray(data.sheets) || !data.sheets.length) throw new Error('Invalid project');
   const raw = data.sheets;
@@ -5489,6 +5501,7 @@ async function loadProjectData(data){
     if(importEpoch!==projectImportEpoch) return;
   }
   if(editRevision!==projectEditRevision) throw new Error('Project changed while validating import');
+  if(confirmManualReplace && project.sheets.length && !confirm(projectFileReplaceCopy[MF_UI_LANG])) return;
   flushLayout();
   cancelSheetLoad();
   if(!autosaveFailed) layoutStatus('');
@@ -6211,7 +6224,7 @@ function bindEvents(){
   document.getElementById('addImg').addEventListener('change',e=>{ if(e.target.files[0]) handleImageFile(e.target.files[0]); e.target.value=''; });
   document.getElementById('loadProj').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return;
     const r=new FileReader();
-    r.onload=async x=>{ try{ await loadProjectData(JSON.parse(x.target.result)); }catch(err){ alert(t('読み込みに失敗しました')); } };
+    r.onload=async x=>{ try{ await loadProjectData(JSON.parse(x.target.result),{confirmManualReplace:true}); }catch(err){ alert(t('読み込みに失敗しました')); } };
     r.onerror=()=>alert(t('読み込みに失敗しました'));
     r.readAsText(f); e.target.value=''; });
 
