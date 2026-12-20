@@ -6049,6 +6049,17 @@ function flushLayout(){
 }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushLayout(); });
 window.addEventListener('pagehide',flushLayout);
+window.addEventListener('storage',event=>{
+  if(event.storageArea!==localStorage || (event.key!=='layoutSim' && event.key!==null) ||
+     lastLayoutStorageRaw===undefined || previousLayoutProtected) return;
+  try{ if(localStorage.getItem('layoutSim')===lastLayoutStorageRaw) return; }catch(e){ return; }
+  if(saveTimer!==null && !suppressAutosave){
+    previousLayoutProtected=true;
+    layoutStatus(PROTECTED_LAYOUT_STATUS);
+  }else if(!autosaveFailed && currentLayoutStatus==='端末に保存済み'){
+    layoutStatus('');
+  }
+});
 window.addEventListener('beforeunload',event=>{
   if(!previousLayoutProtected && saveTimer!==null && lastLayoutStorageRaw!==undefined){
     try{
