@@ -5464,7 +5464,8 @@ async function loadProjectData(data){
   const importEpoch=++projectImportEpoch, editRevision=projectEditRevision;
   if(!data || !Array.isArray(data.sheets) || !data.sheets.length) throw new Error('Invalid project');
   const raw = data.sheets;
-  const sheets = raw.map(sanitizeSheet).filter(s=>s.image);
+  const kept = raw.map((s, sourceIndex)=>({sheet:sanitizeSheet(s),sourceIndex})).filter(({sheet})=>sheet.image);
+  const sheets = kept.map(({sheet})=>sheet);
   if(!sheets.length) throw new Error('No readable sheets');
   const dropped = raw.length - sheets.length;
   // Decode the incoming backgrounds and fixtures before replacing the open project.
@@ -5495,7 +5496,8 @@ async function loadProjectData(data){
   project.active=-1; renderSheetList();
   if(project.sheets.length){
     const a=Number(data.active);
-    const t=(Number.isInteger(a)&&a>=0&&a<project.sheets.length)?a:0;
+    const retainedIndex = Number.isInteger(a) ? kept.findIndex(({sourceIndex})=>sourceIndex===a) : -1;
+    const t = retainedIndex<0 ? 0 : retainedIndex;
     switchSheet(t);
   } else {
     canvas.clear(); canvas.backgroundColor='#fff'; canvas.setBackgroundImage(null,canvas.renderAll.bind(canvas));
