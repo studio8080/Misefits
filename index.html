@@ -6032,6 +6032,7 @@ uiChoice.addEventListener('change',()=>{
 let saveTimer=null, latestSaveTimer=null, layoutRecoveryRaw=null;
 let autosaveFailed=false, autosaveWarned=false;
 let previousLayoutProtected=false;
+let lastLayoutStorageRaw;
 const PROTECTED_LAYOUT_STATUS='前回の図面を保護中。現在の図面は未保存';
 let currentLayoutStatus='';
 function layoutStatus(label){
@@ -6049,6 +6050,14 @@ function flushLayout(){
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushLayout(); });
 window.addEventListener('pagehide',flushLayout);
 window.addEventListener('beforeunload',event=>{
+  if(!previousLayoutProtected && saveTimer!==null && lastLayoutStorageRaw!==undefined){
+    try{
+      if(localStorage.getItem('layoutSim')!==lastLayoutStorageRaw){
+        previousLayoutProtected=true;
+        layoutStatus(PROTECTED_LAYOUT_STATUS);
+      }
+    }catch(e){}
+  }
   if(previousLayoutProtected && project.sheets.length){ event.preventDefault(); event.returnValue=''; }
 });
 function autosave(){
@@ -6069,11 +6078,18 @@ function persistProject(replaceProtected=false){
   saveTimer=latestSaveTimer=null;
   if(previousLayoutProtected && replaceProtected!==true){ layoutStatus(PROTECTED_LAYOUT_STATUS); return false; }
   try{
+    if(replaceProtected!==true && lastLayoutStorageRaw!==undefined && localStorage.getItem('layoutSim')!==lastLayoutStorageRaw){
+      previousLayoutProtected=true;
+      layoutStatus(PROTECTED_LAYOUT_STATUS);
+      return false;
+    }
     if(layoutRecoveryRaw!==null){
       localStorage.setItem('layoutSim-recovery',layoutRecoveryRaw);
       layoutRecoveryRaw=null;
     }
-    localStorage.setItem('layoutSim', JSON.stringify(serializeProject()));
+    const serialized=JSON.stringify(serializeProject());
+    localStorage.setItem('layoutSim', serialized);
+    lastLayoutStorageRaw=serialized;
     previousLayoutProtected=false;
     autosaveFailed=autosaveWarned=false;
     layoutStatus('端末に保存済み');
@@ -6105,7 +6121,7 @@ function serializeProject(){
     comparisonGroup:s.comparisonGroup, comparisonVariant:s.comparisonVariant })) };
 }
 function tryRestore(){
-  let raw=null; try{ raw=localStorage.getItem('layoutSim'); }catch(e){}
+  let raw=null; try{ raw=localStorage.getItem('layoutSim'); lastLayoutStorageRaw=raw; }catch(e){}
   if(raw){
     try{ const data=JSON.parse(raw);
       if(!data || !Array.isArray(data.sheets)) throw Error('Invalid saved project');
