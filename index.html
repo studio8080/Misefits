@@ -1059,7 +1059,7 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
       <div class="intro-label">MISEFITS WORKSPACE</div>
       <p>飲食店、美容室、教室、物販、クリニック、オフィスから、会議室、貸会場、宿泊、ギャラリー、イベントスペースまで、小さな現場のレイアウト検討に使えます。</p>
       <div class="start-cards">
-        <button class="start-card" onclick="pickDrawingFile()"><b>図面から</b><span>PDF/画像を読み込む</span></button>
+        <button class="start-card" onclick="pickDrawingFile(this)"><b>図面から</b><span>PDF/画像を読み込む</span></button>
         <button class="start-card" onclick="createBlankSheet()"><b>白紙から</b><span>サイズ指定で作成</span></button>
       </div>
       <a class="intro-guide" href="guide.html" data-href-en="en/#how-to">📘 はじめての方へ：使い方ガイド</a>
@@ -1432,6 +1432,14 @@ html[lang="zh-Hant"] .ui-preview [lang="zh-Hant"]{display:inline}
   </div>
 </div>
 
+<dialog class="modal" id="drawingPickerDialog" lang="en" aria-labelledby="drawingPickerTitle" style="width:min(440px,calc(100% - 32px));margin:auto;border:1px solid #cbd5e1">
+  <h2 id="drawingPickerTitle">Choose a floor plan file</h2>
+  <div class="modal-actions">
+    <button type="button" class="btn" data-drawing-file="addPdf" autofocus>PDF</button>
+    <button type="button" class="btn" data-drawing-file="addImg">Image</button>
+    <button type="button" class="btn ghost" data-drawing-file="">Cancel</button>
+  </div>
+</dialog>
 <div class="modal-backdrop" id="shapeModalBackdrop">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shapeModalTitle">
     <div class="modal-head"><b id="shapeModalTitle">白紙シートを作成</b>
@@ -3676,7 +3684,27 @@ function buildLibrary(){
   filterLibrary();
 }
 
-function pickDrawingFile(){
+function pickDrawingFile(trigger){
+  const dialog=document.getElementById('drawingPickerDialog');
+  if(MF_UI_LANG==='en' && typeof dialog?.showModal==='function'){
+    if(dialog.open) return;
+    dialog.onclose=()=>{ if(trigger?.isConnected && trigger.getClientRects().length) trigger.focus(); };
+    for(const button of dialog.querySelectorAll('[data-drawing-file]')){
+      button.onclick=()=>{
+        dialog.close();
+        const target=button.dataset.drawingFile;
+        if(target) document.getElementById(target).click();
+      };
+    }
+    dialog.onkeydown=e=>{
+      if(e.key!=='Tab') return;
+      const buttons=dialog.querySelectorAll('[data-drawing-file]');
+      const first=buttons[0], last=buttons[buttons.length-1];
+      if(e.shiftKey && document.activeElement===first){e.preventDefault(); last.focus();}
+      else if(!e.shiftKey && document.activeElement===last){e.preventDefault(); first.focus();}
+    };
+    try{ dialog.showModal(); return; }catch(e){}
+  }
   const usePdf=confirm(t('PDFを読み込みますか？\nOK: PDF / キャンセル: 画像'));
   document.getElementById(usePdf?'addPdf':'addImg').click();
 }
