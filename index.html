@@ -3931,6 +3931,7 @@ const SHAPE_DEFAULTS = {
 };
 let shapeState = { type:'rect', ...SHAPE_DEFAULTS.rect };
 let shapeModalOpen = false;
+let shapeModalTrigger = null;
 
 function rectVerts(W,D){ return [[0,0],[W,0],[W,D],[0,D]]; }
 // L字: 全体 W×D の指定コーナーから nw×nd を欠き取る（原点は左上、Yは下向き）
@@ -4121,15 +4122,24 @@ function bindFreeShapeEditor(){
 }
 
 function openShapeModal(){
-  if(project.active>=0 && isMobile()) closeDrawer();
+  shapeModalTrigger = document.activeElement;
+  if(project.active>=0 && isMobile()) {
+    if(shapeModalTrigger?.closest('.sidebar')) shapeModalTrigger = document.getElementById('menuBtn');
+    closeDrawer();
+  }
   shapeState = { type:'rect', ...SHAPE_DEFAULTS.rect };
   document.getElementById('shapeModalBackdrop').classList.add('show');
   shapeModalOpen=true;
   syncShapeForm(); renderShapePreview();
+  document.querySelector("#shapeModalBackdrop .modal-head button").focus();
 }
 function closeShapeModal(){
   document.getElementById('shapeModalBackdrop').classList.remove('show');
   shapeModalOpen=false;
+  const trigger = shapeModalTrigger;
+  shapeModalTrigger = null;
+  if(trigger?.isConnected && trigger.getClientRects().length) trigger.focus({preventScroll:true});
+  else (isMobile() ? document.getElementById("menuBtn") : document.querySelector('button.btn.sm.pop[onclick="createBlankSheet()"]'))?.focus({preventScroll:true});
 }
 function pickShape(type){
   if(type==='free' && !isPro()){
@@ -6250,6 +6260,14 @@ function bindEvents(){
     if(e.key==='Escape'&&document.getElementById('proModalBackdrop').classList.contains('show')){ closeProModal(); return; }
     if(e.key==='Escape'&&document.getElementById('memoModalBackdrop').classList.contains('show')){ closeMemoEditor(); return; }
     if(e.key==='Escape'&&shapeModalOpen){ closeShapeModal(); return; }
+    if(e.key==='Tab' && !e.isComposing && shapeModalOpen && !document.querySelector('#proModalBackdrop.show,#memoModalBackdrop.show')){
+      const dialog = document.querySelector('#shapeModalBackdrop .modal');
+      const controls = [...dialog.querySelectorAll('button,input,select,textarea,a[href]')].filter(el=>!el.disabled && el.tabIndex>=0 && el.getClientRects().length);
+      const first=controls[0], last=controls.at(-1), active=document.activeElement;
+      if(first && (!dialog.contains(active) || (!e.shiftKey && active===last) || (e.shiftKey && active===first))){
+        e.preventDefault(); (e.shiftKey ? last : first).focus(); return;
+      }
+    }
     // トレース中は Enter で確定できると手数が減る
     if(e.key==='Enter'&&traceMode&&tracePts.length>=3){ finishTrace(); return; }
     if(e.isComposing || document.querySelector('dialog[open],.modal-backdrop.show')) return;
