@@ -81,7 +81,7 @@
           "name": "Can I import the floor plan my landlord or agent sent me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Load the PDF (the first page is used) or a JPG/PNG, then set the scale by clicking both ends of a dimension you know and typing its length in mm. If the plan is on a later PDF page, export that page as an image first."
+            "text": "Yes. Load the PDF (the first page is used) or a JPG/PNG, then set the scale by clicking both ends of a dimension you know and entering its length with a unit, such as 1200 mm or 12 ft 6 in. Without a unit, the app reads the number as millimetres in metric mode or inches in ft/in mode. If the plan is on a later PDF page, export that page as an image first."
           }
         },
         {
@@ -363,7 +363,7 @@
 
   <section class="blk" id="dim">
     <h2>Table, booth and kitchen equipment sizes</h2>
-    <p>These are the default sizes in the MiseFits fixture library. Real products vary by manufacturer, so once you have chosen a specific table or fridge, type its width and depth in mm in the app to override the default. Inches are rounded to the nearest whole inch.</p>
+    <p>These are the default sizes in the MiseFits fixture library. Real products vary by manufacturer, so once you have chosen a specific table or fridge, enter its width and depth in the app to override the default, using a unit suffix such as <code>1200 mm</code> or <code>12 ft 6 in</code>. Inches are rounded to the nearest whole inch.</p>
 <div class="dim-wrap">
 <table class="dim">
 <thead><tr><th>Fixture</th><th>Size in mm (inches)</th><th>What to watch when placing it</th></tr></thead>
@@ -417,8 +417,8 @@
   <section class="blk" id="steps">
     <h2>Planning your layout in MiseFits</h2>
     <ol class="steps">
-      <li><b>Load your floor plan or start blank.</b> Load the PDF or image your landlord or agent sent you (for a PDF, the first page is used). No plan yet? Choose "New blank" and enter the width and depth in mm.</li>
-      <li><b>Calibrate the scale from one known dimension.</b> Use "Set scale", click the two ends of a length you trust, such as the shopfront width, and type it in mm. Everything after this depends on it, so use the longest reliable dimension you have.</li>
+      <li><b>Load your floor plan or start blank.</b> Load the PDF or image your landlord or agent sent you (for a PDF, the first page is used). No plan yet? Choose "New blank" and enter the width and depth with units, such as <code>1200 mm</code> or <code>12 ft 6 in</code>.</li>
+      <li><b>Calibrate the scale from one known dimension.</b> Use "Set scale", click the two ends of a length you trust, such as the shopfront width, and enter the length with its unit. A number without a unit means millimetres in metric mode or inches in ft/in mode. Everything after this depends on it, so use the longest reliable dimension you have.</li>
       <li><b>Place the kitchen first.</b> From "Kitchen &amp; plumbing", place your equipment and check there is working space in front of each item.</li>
       <li><b>Fill the dining area.</b> From "Restaurant &amp; café", place tables, counters and booths. Drag to move, use the handles to rotate, or type exact sizes.</li>
       <li><b>Measure the aisles.</b> Press <code>M</code> (or use Measure) and click two points. If a gap shows red, drop a table or turn it and measure again.</li>
@@ -449,7 +449,7 @@
       <p>No. MiseFits runs in your browser with no sign-up, and your plan is processed and auto-saved on your own device. To move a project to another device, save it as JSON and open it there.</p>
     </details>
     <details class="qa"><summary>Can I import the floor plan my landlord or agent sent me?</summary>
-      <p>Yes. Load the PDF (the first page is used) or a JPG/PNG, then set the scale by clicking both ends of a dimension you know and typing its length in mm. If the plan is on a later PDF page, export that page as an image first.</p>
+      <p>Yes. Load the PDF (the first page is used) or a JPG/PNG, then set the scale by clicking both ends of a dimension you know and entering its length with a unit, such as 1200 mm or 12 ft 6 in. Without a unit, the app reads the number as millimetres in metric mode or inches in ft/in mode. If the plan is on a later PDF page, export that page as an image first.</p>
     </details>
     <details class="qa"><summary>Can I see the area in square feet?</summary>
       <p>Yes. Choose ft / in / sq ft under Measurement units to enter or display US customary measurements. Metric is the default (mm / m²), and plans are always saved in millimetres.</p>
