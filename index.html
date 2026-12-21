@@ -3755,7 +3755,13 @@ function renderSheetList(){
       switchSheet(i);
       el.querySelector('.active .nm')?.focus({preventScroll:true});
     };
-    d.querySelector('.x').onclick=(e)=>{e.stopPropagation();removeSheet(i);};
+    d.querySelector('.x').onclick=(e)=>{
+      e.stopPropagation();
+      const restore = e.detail===0 && document.activeElement === e.currentTarget;
+      if(!removeSheet(i) || !restore) return;
+      const next = el.querySelector('.active .nm') || document.querySelector('.start-card[onclick="createBlankSheet()"]');
+      next?.focus({preventScroll:true});
+    };
     el.appendChild(d);
   });
   document.getElementById('emptyState').style.display = project.active<0 ? 'flex':'none';
@@ -3837,6 +3843,7 @@ function removeSheet(i){
   if(project.active<0){ canvas.clear(); canvas.backgroundColor='#fff'; canvas.setBackgroundImage(null,canvas.renderAll.bind(canvas)); }
   else { const t=project.active; project.active=-1; switchSheet(t); }
   renderSheetList(); updateScaleBox(); updateWorkStatus(); updateHistoryBtns(); autosave();
+  return true;
 }
 
 function syncActiveObjects(){
