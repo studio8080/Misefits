@@ -5877,7 +5877,7 @@ function buildPDF(cb){
     const scaleTxt = denom ? `Scale: 1:${denom} (true scale)`
       : (s.calibrated ? `Scale: 1px = ${s.mmPerPixel.toFixed(3)} mm` : 'Scale: not calibrated');
     const note=scaleTxt
-      + `   |   Fixtures: ${sm.items}   Seats: ${sm.seats}   Fixture area: ${m2(sm.areaMm2).toFixed(2)} m2`;
+      + `   |   Fixtures: ${sm.items}   Seats: ${sm.seats}   Fixture area: ${displayUnits==='imperial' ? window.MFUnits.formatSquareFeet(sm.areaMm2,2) : m2(sm.areaMm2).toFixed(2)+' m2'}`;
     try{ pdf.text(note, margin, ph-3); }catch(e){}
     cb(pdf.output('blob'), (s.name||'layout')+'.pdf');
   });
