@@ -3686,8 +3686,23 @@ function buildLibrary(){
 
 function pickDrawingFile(trigger){
   const dialog=document.getElementById('drawingPickerDialog');
-  if(MF_UI_LANG==='en' && typeof dialog?.showModal==='function'){
+  if(['en','fr','it'].includes(MF_UI_LANG) && typeof dialog?.showModal==='function'){
     if(dialog.open) return;
+    const localized = {
+      fr: ['Choisir un fichier de plan', 'Image', 'Annuler'],
+      it: ['Scegli un file della planimetria', 'Immagine', 'Annulla']
+    }[MF_UI_LANG];
+    if(localized){
+      dialog.lang=MF_UI_LANG;
+      dialog.querySelector('#drawingPickerTitle').textContent=localized[0];
+      dialog.querySelector('[data-drawing-file="addImg"]').textContent=localized[1];
+      dialog.querySelector('[data-drawing-file=""]').textContent=localized[2];
+    } else {
+      dialog.lang='en';
+      dialog.querySelector('#drawingPickerTitle').textContent='Choose a floor plan file';
+      dialog.querySelector('[data-drawing-file="addImg"]').textContent='Image';
+      dialog.querySelector('[data-drawing-file=""]').textContent='Cancel';
+    }
     dialog.onclose=()=>{ if(trigger?.isConnected && trigger.getClientRects().length) trigger.focus(); };
     for(const button of dialog.querySelectorAll('[data-drawing-file]')){
       button.onclick=()=>{
