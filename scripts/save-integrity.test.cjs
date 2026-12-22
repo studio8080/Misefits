@@ -22,9 +22,9 @@ test('a readable import replaces the document only after validation succeeds',as
  const h=harness();await h.run({active:0,sheets:[{name:'Incoming',image:'data:image/png;base64,good',objects:[]}]});assert.equal(h.project.sheets[0].name,'Incoming');
 });
 test('continuous edits reach a durable save within the maximum delay',()=>{
- const timers=new Map();let next=0,now=0;const written=[];
+ const timers=new Map(), stored=new Map();let next=0,now=0;const written=[];
  const c=vm.createContext({setTimeout(fn,delay){timers.set(++next,{at:now+delay,fn});return next},clearTimeout:id=>timers.delete(id),
-  suppressAutosave:false,projectEditRevision:0,historyPush(){},window:{addEventListener(){}},document:{getElementById:()=>({classList:{toggle(){}},textContent:'',hidden:false})},t:v=>v,showHint(){},serializeProject:()=>({edit:now}),localStorage:{setItem(k,v){written.push({now,v})}}});
+  suppressAutosave:false,projectEditRevision:0,historyPush(){},window:{addEventListener(){}},document:{getElementById:()=>({classList:{toggle(){}},textContent:'',hidden:false})},t:v=>v,showHint(){},serializeProject:()=>({edit:now}),localStorage:{getItem(k){return stored.get(k)??null;},setItem(k,v){stored.set(k,v);written.push({now,v})}}});
  const code=html.slice(html.indexOf('let saveTimer=null,'),html.indexOf('// 保存用の素データ'));
  vm.runInContext(code.replace(/document\.addEventListener[^\n]+\n/,'').replace(/window\.addEventListener[^\n]+\n/,''),c);
  for(now=0;now<=1560;now+=130){for(const [id,t]of [...timers])if(t.at<=now){timers.delete(id);t.fn()}vm.runInContext('autosave()',c)}
