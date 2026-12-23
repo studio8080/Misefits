@@ -5550,6 +5550,18 @@ const projectFileReplaceCopy = {
   "zh-Hans": "要用此 JSON 文件替换当前平面图吗？撤销无法恢复当前平面图。若要保留副本，请取消并先另存为 JSON。",
   "zh-Hant": "要用這個 JSON 檔案取代目前的平面圖嗎？復原無法找回目前的平面圖。若要保留副本，請取消並先另存為 JSON。"
 };
+const projectImportUnverifiedCopy={
+  ja:'保存結果を確認できません。編集中の図面は開いたままです。JSONで控えを保存してください。',
+  en:'Could not verify the save. The current plan remains open. Download a JSON copy.',
+  fr:'Impossible de vérifier l’enregistrement. Le plan actuel reste ouvert. Téléchargez une copie JSON.',
+  it:'Impossibile verificare il salvataggio. Il progetto attuale resta aperto. Scarica una copia JSON.',
+  es:'No se pudo verificar el guardado. El plano actual sigue abierto. Descarga una copia JSON.',
+  de:'Das Speichern konnte nicht überprüft werden. Der aktuelle Plan bleibt geöffnet. Laden Sie eine JSON-Kopie herunter.',
+  'pt-BR':'Não foi possível verificar o salvamento. A planta atual continua aberta. Baixe uma cópia em JSON.',
+  ko:'저장 결과를 확인할 수 없습니다. 현재 도면은 열린 상태입니다. JSON 사본을 다운로드하세요.',
+  'zh-Hans':'无法确认保存结果。当前图纸仍处于打开状态。请下载 JSON 副本。',
+  'zh-Hant':'無法確認儲存結果。目前圖面仍保持開啟。請下載 JSON 備份。'
+};
 async function loadProjectData(data,{confirmManualReplace=false}={}){
   const importEpoch=++projectImportEpoch, editRevision=projectEditRevision;
   if(!data || !Array.isArray(data.sheets) || !data.sheets.length) throw new Error('Invalid project');
@@ -5579,22 +5591,28 @@ async function loadProjectData(data,{confirmManualReplace=false}={}){
     if(importEpoch!==projectImportEpoch) return;
   }
   if(editRevision!==projectEditRevision) throw new Error('Project changed while validating import');
-  if(confirmManualReplace && project.sheets.length && !confirm(projectFileReplaceCopy[MF_UI_LANG])) return;
+  const replacingOpenProject=confirmManualReplace && project.sheets.length>0;
+  if(replacingOpenProject && !confirm(projectFileReplaceCopy[MF_UI_LANG])) return;
   flushLayout();
+  const a=Number(data.active);
+  const retainedIndex = Number.isInteger(a) ? kept.findIndex(({sourceIndex})=>sourceIndex===a) : -1;
+  const target = retainedIndex<0 ? 0 : retainedIndex;
+  // Keep the current project and undo history until a replacement has been saved and read back.
+  if(replacingOpenProject && !persistProject(false,serializeProject(sheets,target))){
+    if(previousLayoutProtected) showHint(t(PROTECTED_LAYOUT_STATUS),7000);
+    alert(t('読み込みに失敗しました')); return;
+  }
   cancelSheetLoad();
-  if(!autosaveFailed) layoutStatus('');
+  if(!autosaveFailed && !replacingOpenProject) layoutStatus('');
   project.sheets = sheets;
   project.active=-1; renderSheetList();
   if(project.sheets.length){
-    const a=Number(data.active);
-    const retainedIndex = Number.isInteger(a) ? kept.findIndex(({sourceIndex})=>sourceIndex===a) : -1;
-    const t = retainedIndex<0 ? 0 : retainedIndex;
-    switchSheet(t);
+    switchSheet(target);
   } else {
     canvas.clear(); canvas.backgroundColor='#fff'; canvas.setBackgroundImage(null,canvas.renderAll.bind(canvas));
   }
   updateWorkStatus(); updateScaleBox();
-  persistProject();
+  if(!replacingOpenProject && !persistProject()) return;
   showHint(dropped ? t('プロジェクトを読み込みました（{n}件のシートは形式が不正なため除外）',{n:dropped}) : t('プロジェクトを読み込みました'));
 }
 // 現在のシート（図面＋什器、グリッド無し）を合成してPNGのdataURLを生成
@@ -6175,10 +6193,11 @@ function autosave(){
 // localStorage への実保存。成否の通知（⚠バッジとヒント）をここに集約する。
 // autosave の遅延保存と goHome の即時保存の両方から呼ぶこと。片方だけ素の
 // setItem を書くと、容量超過で失敗しても警告が出ず、⚠バッジも実態とずれる。
-function persistProject(replaceProtected=false){
+function persistProject(replaceProtected=false,incoming=null){
   clearTimeout(saveTimer); clearTimeout(latestSaveTimer);
   saveTimer=latestSaveTimer=null;
   if(previousLayoutProtected && replaceProtected!==true){ layoutStatus(PROTECTED_LAYOUT_STATUS); return false; }
+  let incomingWritten=false;
   try{
     if(replaceProtected!==true && lastLayoutStorageRaw!==undefined && localStorage.getItem('layoutSim')!==lastLayoutStorageRaw){
       previousLayoutProtected=true;
@@ -6189,8 +6208,10 @@ function persistProject(replaceProtected=false){
       localStorage.setItem('layoutSim-recovery',layoutRecoveryRaw);
       layoutRecoveryRaw=null;
     }
-    const serialized=JSON.stringify(serializeProject());
+    const serialized=JSON.stringify(incoming===null ? serializeProject() : incoming);
     localStorage.setItem('layoutSim', serialized);
+    incomingWritten=incoming!==null;
+    if(incomingWritten && localStorage.getItem('layoutSim')!==serialized) throw Error('Project write not verified');
     lastLayoutStorageRaw=serialized;
     previousLayoutProtected=false;
     autosaveFailed=autosaveWarned=false;
@@ -6200,7 +6221,10 @@ function persistProject(replaceProtected=false){
     // 図面が大きいと localStorage の容量を超える。黙って失敗させず必ず知らせる
     autosaveFailed=true;
     layoutStatus('未保存');
-    if(!autosaveWarned){
+    if(incomingWritten){
+      autosaveWarned=true;
+      showHint(projectImportUnverifiedCopy[MF_UI_LANG]||projectImportUnverifiedCopy.en,7000);
+    }else if(!autosaveWarned){
       autosaveWarned=true;
       showHint(t('この端末に保存できません。JSONで控えを保存してください'), 7000);
     }
@@ -6212,9 +6236,9 @@ function replaceProtectedLayout(){
   if(confirm(t('端末に保存されている図面を、この図面で置き換えますか？'))) persistProject(true);
 }
 // 保存用の素データ（_hist などの内部プロパティは保存しない）
-function serializeProject(){
-  syncActiveObjects();
-  return { version:1, active:project.active, sheets:project.sheets.map(s=>({
+function serializeProject(sheets=project.sheets,active=project.active){
+  if(sheets===project.sheets) syncActiveObjects();
+  return { version:1, active, sheets:sheets.map(s=>({
     name:s.name, image:s.image, mmPerPixel:s.mmPerPixel, calibrated:!!s.calibrated,
     blank:!!s.blank, realW:s.realW, realH:s.realH,
     // 形状情報を落とすと、復元後にL字/コの字/自由形状の面積が「外接矩形の面積」に化けてしまう
