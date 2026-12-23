@@ -280,7 +280,7 @@ ${faqLd}
   <div class="chips">
       ${chips}
   </div>
-  <div class="sz-nores" id="szNoRes">No matching items. Try another word.</div>
+  <div role="status" aria-atomic="true"><div class="sz-nores" id="szNoRes"></div></div>
 ${sections.map((s) => s.html).join('\n')}
 
   <section class="blk" id="faq">
@@ -318,15 +318,27 @@ ${faqHtml}
   var cats = Array.prototype.slice.call(document.querySelectorAll('section.cat'));
   input.addEventListener('input', function(){
     var q = input.value.trim().toLowerCase(), any = false;
+    var dimensions = q.match(/^(\\d+)\\s*[x×]\\s*(\\d+)\\s*(mm|in)?$/);
     cats.forEach(function(sec){
       var catHit = sec.querySelector('h2').textContent.toLowerCase().indexOf(q) >= 0, shown = 0;
       sec.querySelectorAll('tbody tr').forEach(function(tr){
-        var hit = !q || catHit || tr.textContent.toLowerCase().indexOf(q) >= 0;
+        var fridgeHit = q === 'fridge' && tr.cells[0].textContent.trim().toLowerCase() === 'refrigerator';
+        var sizeHit = false;
+        if (dimensions) {
+          var imperial = dimensions[3] === 'in';
+          var displayed = tr.cells[imperial ? 2 : 1].textContent.replace(/[″\\s]/g, '').split('×');
+          sizeHit = displayed.length === 2 && displayed[0] === dimensions[1] && displayed[1] === dimensions[2];
+        }
+        var hit = !q || catHit || tr.textContent.toLowerCase().indexOf(q) >= 0 || fridgeHit || sizeHit;
         tr.style.display = hit ? '' : 'none'; if(hit) shown++;
       });
       sec.style.display = shown ? '' : 'none'; if(shown) any = true;
+      var jump = document.querySelector('a[href="#' + sec.id + '"]');
+      if(jump) jump.style.display = shown ? '' : 'none';
     });
     noRes.style.display = any ? 'none' : 'block';
+    var resultNotice = any ? '' : 'No matching items. Try another word.';
+    if (noRes.textContent !== resultNotice) noRes.textContent = resultNotice;
   });
 })();
 </script>
