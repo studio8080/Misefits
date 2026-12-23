@@ -213,6 +213,11 @@
 
   <div class="timeline">
 
+    <div class="rel" id="r2026-12-23-json-replace-save-readback" lang="ja">
+      <div class="rel-head"><time class="rel-date" datetime="2026-12-23">2026年12月23日</time><span class="rel-title" data-save-note-title>Web版：図面の置き換え時の編集内容を保護</span></div>
+      <div class="rel-card"><ul><li><span class="tag fix" data-save-note-tag>修正</span><span data-save-note-body>編集中の図面をJSONで置き換える際にブラウザへの保存を確認できない場合は、元の図面と操作履歴を残します。未保存の案内が出たら、必要に応じてJSONで控えを保存してください。</span></li></ul></div>
+    </div>
+
   <aside class="rel rel-card" id="service-news" aria-labelledby="service-news-web">
     <h2 id="service-news-web" data-service-copy="0">2026年12月17日：Webの案内を更新</h2>
     <p><span data-service-copy="1">フランス語とイタリア語のWeb案内を公開しました。</span> <a href="fr/" hreflang="fr" lang="fr">Français</a> · <a href="it/" hreflang="it" lang="it">Italiano</a></p>
@@ -955,6 +960,25 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
   else mount();
+})();
+</script>
+<script>
+/* Localized, Web-only save protection history entry. */
+(function () {
+  const copy = {"ja":["Web版：図面の置き換え時の編集内容を保護","編集中の図面をJSONで置き換える際にブラウザへの保存を確認できない場合は、元の図面と操作履歴を残します。未保存の案内が出たら、必要に応じてJSONで控えを保存してください。","修正"],"en":["Web: Protect edits when replacing a drawing","When replacing an open drawing from JSON, if browser storage cannot be confirmed, your current drawing and editing history stay in place. If you see a not-saved warning, export a JSON copy if needed.","FIXED"],"fr":["Web : protection lors du remplacement","Lors du remplacement d’un plan ouvert par un fichier JSON, si l’enregistrement dans le navigateur ne peut pas être confirmé, le plan en cours et l’historique des modifications restent en place. Si un avertissement de non-enregistrement apparaît, exportez une copie JSON si nécessaire.","CORRIGÉ"],"it":["Web: protezione durante la sostituzione","Quando sostituisci un disegno aperto con un file JSON, se il salvataggio nel browser non può essere confermato, il disegno corrente e la cronologia delle modifiche rimangono intatti. Se appare un avviso di mancato salvataggio, esporta una copia JSON se necessario.","CORRETTO"],"es":["Web: protección al sustituir","Al sustituir un plano abierto desde JSON, si no se puede confirmar el guardado en el navegador, el plano actual y el historial de edición se mantienen. Si aparece un aviso de que no se guardó, exporta una copia JSON si es necesario.","CORREGIDO"],"de":["Web: Bearbeitungen beim Ersetzen schützen","Beim Ersetzen einer geöffneten Zeichnung durch JSON gilt: Kann das Speichern im Browser nicht bestätigt werden, bleiben die aktuelle Zeichnung und der Bearbeitungsverlauf erhalten. Erscheint eine Warnung zum fehlgeschlagenen Speichern, exportieren Sie bei Bedarf eine JSON-Kopie.","KORRIGIERT"],"pt-BR":["Web: proteção ao substituir","Ao substituir um desenho aberto por JSON, se não for possível confirmar o salvamento no navegador, o desenho atual e o histórico de edição são mantidos. Se aparecer um aviso de que não foi salvo, exporte uma cópia JSON se necessário.","CORRIGIDO"],"ko":["웹: 도면 교체 중 편집 내용 보호","열려 있는 도면을 JSON으로 교체할 때 브라우저 저장 여부를 확인할 수 없으면 현재 도면와 편집 기록을 유지합니다. 저장되지 않았다는 안내가 나오면 필요에 따라 JSON 사본을 내보내세요.","수정"],"zh-Hans":["网页版：替换图纸时保护编辑内容","通过 JSON 替换正在编辑的图纸时，如果无法确认浏览器保存，当前图纸和编辑历史将保留。若出现未保存提示，请按需导出 JSON 副本。","修正"],"zh-Hant":["網頁版：替換圖面時保護編輯內容","透過 JSON 替換正在編輯的圖面時，若無法確認瀏覽器儲存，目前的圖面與編輯歷程將保留。若出現尚未儲存提示，請視需要匯出 JSON 副本。","修正"]};
+  const anchor = document.getElementById('r2026-12-23-json-replace-save-readback');
+  const entry = anchor;
+  function localize() {
+    const lang = Object.hasOwn(copy, document.documentElement.lang) ? document.documentElement.lang : 'ja';
+    const t = copy[lang];
+    entry.lang = lang;
+    entry.querySelector('[data-save-note-title]').textContent = t[0];
+    entry.querySelector('[data-save-note-body]').textContent = t[1];
+    entry.querySelector('[data-save-note-tag]').textContent = t[2];
+    entry.querySelector('time').textContent = new Intl.DateTimeFormat(lang,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date('2026-12-23'));
+  }
+  localize();
+  new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>
