@@ -41,8 +41,8 @@
     },
     /* オフィスコム（オフィス家具通販）… 店舗・オフィス什器の文脈が近い集客ページ用。素材ID 001（テキスト）。 */
     'officecom': {
-      heading: '什器の実物を探すなら',
-      lead: '机・椅子・収納など、店舗やオフィスの什器を20万点以上から探せます。サイズが決まっていれば、そのまま比較できます。',
+      heading: '図面に置いた机と実物の寸法を比べる',
+      lead: '幅と奥行きを商品ページで確かめたら、図面に戻って椅子を引いたときの通路幅も見ておきましょう。',
       tag:
         '<a href="https://px.a8.net/svt/ejp?a8mat=4BC36L+FUYT02+53JI+BWVTE" rel="nofollow">机や椅子などのオフィス家具通販【オフィスコム】</a>'
         + '<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BC36L+FUYT02+53JI+BWVTE" alt="">'
@@ -139,7 +139,9 @@
     var slots = document.querySelectorAll('[data-ad]');
     var disclosure = document.querySelector('[data-ad-disclosure]');
     var pro = isProUser();
-    var live = hasAnyTag() && !pro;
+    var blocked = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+    try { blocked = blocked || localStorage.getItem('misefitsAnalyticsOptOut') === '1'; } catch (e) { blocked = true; }
+    var live = hasAnyTag() && !pro && !blocked;
 
     if(live) injectStyle();
 
